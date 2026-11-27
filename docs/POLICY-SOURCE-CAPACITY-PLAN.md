@@ -1,52 +1,47 @@
-# Give the policy-source capacity one owner
+# Give two limits one owner each, then decide what they share
 
-Make a resize require one authored number, one explicit refresh and a signed boundary check. Implement the refactor at **262,143 bytes**. Use **2,000,000 bytes** in a disposable build to prove that a maintainer can change the allowance without hunting down literals.
+Two limits each get one authored number, one refresh command and a boundary check. Each has its own plan and its own implementation. The merge then shows what the two results share, and that comparison decides whether limit projection becomes shared machinery.
 
-The allowance counts final UTF-8 SBPL after augments, separately for each supplied policy, including each applying actor. Imported file contents are excluded. Storage needs one additional byte for the terminating NUL. The diagnostic compiler's input allowance and optional compiled-profile capture have separate owners. Changing which bytes count, when admission happens or which evidence survives calls for its own contract review. [Admission inventory](LIMITS.md#specimen-admission) · [Policy field statement](contract/11-policy.surface.md)
+| | Plan A | Plan B |
+| --- | --- | --- |
+| Limit | `policy_source` | `client_reply_retention` |
+| Plan | [Policy-source owner plan](POLICY-SOURCE-OWNER-PLAN.md) | [Reply-retention owner plan](REPLY-RETENTION-OWNER-PLAN.md) |
+| Authored in | C worker ABI header | Swift transport limits |
+| Projected to | Swift host and client, Rust receipt reader, manifest cell | Rust capture reader, Python capture reader, manifest cell |
+| Tests take the build's value from | Reviewed ABI golden, harvested from compiled C | Projected Python constant and compiled Swift constant |
+| Consequence at the boundary | Refusal, followed through help to the inventory row | Truncation, checked at the producer and both readers |
+| Boundary evidence | Signed live run | Constructed captures; no route produces a reply that large |
+| Production value | 262,143 | 96,468,992 |
+| Disposable resize | 2,000,000 | 100,000,000 |
 
-## 1. Carry the worker's allowance through the build
+## Why these two
 
-| Owner or consumer | Implementation work |
+The second limit has a different owner so the comparison cannot reduce to selecting one more definition from the ABI header. Of the 111 manifest rows, 23 name a header among their sources and 68 name only Swift. Like `policy_source`, `client_reply_retention` keeps hand copies in several languages and has an independent reader on the test side. It differs in owner language, in consequence and in having no terminator byte. [Manifest](limits.json)
+
+A second limit from the ABI header, such as `probe_steps`, was set aside. Both implementations would edit the same header, Swift layout and ABI golden, and the shared part would be the header reader plan A already has.
+
+## What both plans hold in common
+
+- **One command name.** Each plan provides `make refresh`. Its first step is that plan's single-purpose projection. The remainder regenerates the existing generators' outputs in dependency order and belongs to no particular limit.
+- **No projection factory.** Each projection selects one declaration by name and writes its named constants and one manifest cell.
+- **Agreed counts.** Each plan states its production and disposable byte counts by hand in its acceptance table. A refreshed projection cannot supply that statement.
+- **Unchanged routes.** Both manifest rows keep `route` at `"none"`.
+- **Production values.** Each branch lands at its production value. The resized builds are disposable.
+
+## Run the two implementations
+
+Start each implementation in its own worktree from the same commit. Builds and test executions in one checkout share the checkout lock. Give each executor its own plan and not this page or the other plan, so that neither works from the other's design. Each plan closes with a list of changed files marked authored, projected or regenerated, and of the production numerals that remain. [Test execution and worktrees](../tests/AGENTS.md#preserve-and-clean-up-output)
+
+## Decide the merge
+
+Compare the two closing lists first. Combine the authored changes from both branches, then regenerate once. Both branches change Swift sources under `runner/Sources`, so each regenerates worker identity, contract stamps and the limits tables. Do not merge generated outputs by hand. [Generator contracts](../tests/suites/source_drift/README.md#generator-contracts)
+
+| Question | What settles it |
 | --- | --- |
-| C worker | Author the inclusive payload maximum in the ABI header as `PW_POLICY_SOURCE_MAX_BYTES`. Derive `PW_SHM_POLICY_BYTES` as that value plus one. Use the payload maximum for admission and overflow diagnostics and the storage capacity for the buffer. [ABI header](../controller/tools/pw_probe_runner/pw_probe_runner_abi.h) · [Worker](../controller/tools/pw_probe_runner/pw_probe_runner.c) |
-| Swift host and client | Project the payload maximum into their shared Swift contract sources. Use it for ordinary and actor admission, receipt publication and receipt validation. Derive the host's `PWShmLayout.policyBytes` storage value from it. The client compiles the lifecycle evidence and reply checks without the host layout. [Target membership](../meson.build) · [Host layout](../runner/Sources/PWRunnerCore/CWorker.swift) · [Actor admission](../runner/Sources/PWRunnerCore/ActorPlan.swift) · [Receipt bound](../runner/Sources/PWRunnerCore/PWRunnerLifecycleEvidence.swift) |
-| Rust controller | Project the maximum into a typed constant for both counts in `policy_read_issues`. Keep the reader's independent checks for negative counts, disagreement with the host transfer and contradictory failure evidence. Validate against the admitted producer's contract. [Receipt reader](../controller/src/porcelain_admission.rs) |
-| Inventory and presentations | Project the `value` cell of `policy_source` into the existing manifest shape. Its unit, counting rule, consequence and destination remain authored. The existing generators feed LIMITS, REQUEST, RESPONSE and the failure contract. Both source-field spellings currently lead from `help run` to the admission table. The proposed inline entry can bind them to `policy.spec.sbpl_source` when that route is taken up. The guide's repair passage and the small emitted examples work at either size. [Manifest](limits.json) · [Field exports](request_fields.py) · [Proposed help entry](../records/limits-review/proposal.md) |
+| Which `make refresh` survives? | Both branches define it. Compare the generator order each derived and the stale checks each registered. Keep one chain with both projections ahead of it. A difference in order is a finding about a dependency one branch missed. |
+| Do the projections share code? | Compare the two owner readers and writers. If the common part is writing one manifest `value` by row ID, keep two small generators. Introduce shared machinery only for parts that are the same in both and would be needed by a third limit. |
+| Does the manifest still describe values, or receive them? | The manifest is a reviewed description that production code does not load. Each projected cell turns that row's value comparison into a check that the projection is current. Decide whether these two rows remain exceptions, with their coverage notes saying so, or whether projected values become the rule for limits with copies in more than one language. |
+| Where should test readers get a build's value? | Plan A sizes fixtures from a compiled-value golden. Plan B projects into the Python reader because no such golden exists for Swift constants. Decide whether a second golden is warranted or whether projection into test readers is acceptable in general. |
+| Did either resize need a hand repair? | Each plan treats one as a finding and fixes it before acceptance. A repair found in one branch may apply to the other. |
 
-Implement `make refresh-policy-source` as a single-purpose target. Its header reader selects `PW_POLICY_SOURCE_MAX_BYTES` by name and rejects a missing, duplicate or unrepresentable value. Its projection writes the Swift and Rust constants above and the `value` of the manifest row identified by `policy_source`. Reuse existing generator and printer helpers. Keep the test's `ABI_LIMITS` map independent so it can detect a wrong symbol or an off-by-one projection. Consider shared projection machinery when a second limit has concrete consumers. [Compiled-value comparison](../tests/suites/runner_abi_layout/limits.py)
-
-After the projections are current, refresh limit spans, interface exports and inventory, contract shapes and stamps, and worker identity in dependency order. Register the owning inputs with the read-only build checks. A stale projection should fail before compilation or signing and name the refresh command. A second refresh should produce no further diff. [Generator contracts](../tests/suites/source_drift/README.md#generator-contracts) · [Interface refresh](../controller/interface/README.md#commands) · [Worker identity](generate_worker_identity.py)
-
-Include the ABI golden in the refresh. Harvest `PW_SHM_POLICY_BYTES` with the existing compiled C printer. Update only that golden row for a resize and surface any unrelated geometry change for separate review. The layout test currently resolves expressions inside `PWShmLayout`. Teach it to resolve the shared Swift value and retain its comparison with compiled C. Historical contracts and saved results continue to use their own build's definitions. [Layout test](../tests/suites/runner_abi_layout/run.sh)
-
-## 2. Follow the signed refusal through help
-
-Keep `policy_source.route` at `"none"` (—) for this pilot. The test exercises the generic exit-2 link for a recognized field. A `"help"` cell advertises a registered field-specific answer, and `"inventory"` records a decision to make the inventory the sole destination. Promote the cell to `"help"` in the revision that ships and verifies the inline answer. [Inventory legend](LIMITS.md#how-to-read-the-tables) · [Route validation](generate_limits.py)
-
-Extend the exact-fit and one-over submissions already made by `failure_boundaries/admission`, retaining the multibyte cases. Size these fixtures from the matching build's reviewed ABI golden, subtracting one from the storage capacity. Measure the actual UTF-8 input independently. [Boundary case and existing help lookup](../tests/suites/failure_boundaries/check.py) · [ABI golden](../tests/fixtures/contract/abi_layout.txt)
-
-| Submission | Evidence to check |
-| --- | --- |
-| Exactly at the allowance | Ordinary `run` finishes at exit 0. In the final CLI envelope require both counts in `data.runner_result.runner_subprocess.worker_evidence.policy_read` to equal the measured length. This catches a worker transfer whose receipt a downstream reader rejects. |
-| One byte over | Require exit 1 and `bad_request`, the field, measured count, inclusive maximum and `utf8_bytes`, with no worker or steps. Copy the refused field into `help run`. Expect the recognized-field exit 2, then follow the emitted path and heading. Find the `policy_source` row in that section and compare its maximum and unit with the refusal. Use the matching checkout for a local link and the named tag for a release link. A matching numeral elsewhere cannot satisfy the check. |
-
-For an ordinary refusal the copied field is `policy.sbpl_source`. Exercise actor admission with one oversized applying actor among otherwise admissible policies. Its indexed field, for example `actors.1.sandbox.policy.sbpl_source`, should identify that actor and reach the same row. Assert the route, row and quantity so editorial changes to help and guide prose stay inexpensive.
-
-## 3. Replace fixed test inputs with the relationships they exercise
-
-- **Stale-document control.** Locate the unique `policy_source` row in the admission table and change its displayed value to one greater. Assert the cell actually changed and regeneration restores the original document. Keep the missing- and duplicate-marker controls. Today's replacement of the literal `262,143` can silently produce an empty edit. [Drift control](../tests/suites/source_drift/limits.py)
-- **Fixtures and readers.** Size the native overflow fixture relative to the buffer. Its fixed 300 KiB input would fit after the resize. Replace the shell assertions, independent Python receipt ceiling and malformed-receipt fixture's fixed boundary values with values from the matching ABI harvest or golden. Preserve separate expectations for a refused header, an overflowing read with no EOF receipt, and a completed read. Expected outcomes and receipt validation stay independent of the limits manifest and production validators. [Native fixture](../tests/suites/runner_c_worker_harness/harness.c) · [Shell checks](../tests/suites/runner_c_worker_harness/run.sh) · [Python reader](../tests/lib/consumer.py) · [Reader controls](../tests/suites/blackbox_e2e/checker_controls.py)
-- **FAQ replay.** Construct the padded profile one byte above the allowance using the tested app's source revision and ABI golden. Submit the identical bytes to its packaged `sbpl-check` and ordinary `run`. Require compiler acceptance, the measured one-over refusal and no worker. Keep the app/guide identity check and preserve historical observations with their original builds. [Replay](../records/limits-review/timing/replay.py) · [FAQ claim](QUESTIONS.md#can-policywitness-run-every-profile-that-libsandbox-accepts)
-
-## 4. Prove the next resize takes one edit
-
-Use the following agreed byte counts as the independent acceptance expectations for this pilot. The refreshed golden records what the header compiled to. A typo in the header can propagate consistently to the golden, inventory and help destination. Check the signed captures against these rows so that such a typo fails acceptance. Reuse the boundary case's captures when the independently measured input lengths match. Keep these two build-specific expectations in the acceptance record.
-
-| Signed build | Bytes ordinary `run` must accept, also required in both receipt counts | Bytes ordinary `run` must refuse | Maximum in refusal and linked inventory row |
-| --- | ---: | ---: | ---: |
-| Production refactor | 262,143 | 262,144 | 262,143 |
-| Disposable resize | 2,000,000 | 2,000,001 | 2,000,000 |
-
-1. Build and sign the refactor with the production allowance. Run the repository's limit-change verification, including the ABI, native policy-transfer cases, Swift and Rust readers, drift controls, signed admission case and affected black-box reader controls. Record the tested artifact identity, exact cases and outcomes. [Limit verification](../tests/AGENTS.md#verify-a-limit-change) · [Signed build](BUILD.md)
-2. In a disposable worktree change only the authored maximum to `2000000`. Before refreshing, demonstrate the stale check refuses the change without writing outputs. Run the refresh, inspect its diff, verify idempotence and produce a separately identified signed build. Any hand repair needed for this numeric edit is a finding. Fix the dependency in the refactor and repeat the trial from it.
-3. For each row, require the packaged compiler to accept the identical input PW refuses one byte over the allowance. Follow the refusal through help to the published maximum. Exercise the native overflow and reader controls on the resized build as well. Record both app identities, commands, measured lengths, result fields and help destinations before disposing of the worktree. Label disposable development captures accordingly. The implementation branch lands at **262,143**.
+Accept the merged `make refresh` when a second run produces no diff and the drift suite passes on the merged tree. Record the decisions from the table where the surviving generator and its checks are described, then retire the three plans.
