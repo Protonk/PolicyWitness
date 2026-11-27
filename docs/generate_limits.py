@@ -61,8 +61,8 @@ VALUE_OWNERS = {
 
 
 # The cell a route renders in **Where users find it**. Help routes come from the field entries.
-TIMING_CARDS = {"timing": "help result", "run_timeout": "help run", "verify_timeout": "help runner"}
-ROUTES = {"help": None, "inventory": "Inventory only", "none": "—", **TIMING_CARDS}
+ROUTES = {"help": None, "inventory": "Inventory only", "none": "—",
+          "run_timeout": "`help run`", "verify_timeout": "`help runner`"}
 
 
 def span_documents(root=ROOT):
@@ -211,8 +211,6 @@ def reference(ref):
 
 
 def render(limits):
-    _, heading, destination = publication.timing_section(ROOT)
-    guide_link = f"[{heading}]({destination.removeprefix('docs/')})"
     lines = [START]
     for section, title in SECTIONS.items():
         refuses = section == "admission"
@@ -225,10 +223,7 @@ def render(limits):
             cells = [f"{item['title']} (`{item['id']}`)", format_value(item["value"], item["unit"])]
             if refuses:
                 cells.append(item["refusal_field"])
-            route = item['user_route']
-            if item['route'] in TIMING_CARDS:
-                route = f"`{route}` · {guide_link}"
-            cells += [item['counting'] + " " + item['effect'], item['control'], route]
+            cells += [item['counting'] + " " + item['effect'], item['control'], item['user_route']]
             lines.append("| " + " | ".join(map(cell, cells)) + " |")
     return "\n".join(lines) + "\n\n" + END
 

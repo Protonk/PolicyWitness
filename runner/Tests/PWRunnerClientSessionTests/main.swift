@@ -110,14 +110,15 @@ func runClientSessionControls() throws -> Int {
             let requested = min(100, remaining)
             try check(f.jobs.count == before + 1, "one retry scheduled")
             try check(f.jobs.last?.0 == f.now + UInt64(requested) * 1_000_000, "requested delay")
-            // Service the scheduled callbacks late, as a descheduled client might.
+            // Run the retry before any overdue deadline tick can finish the session.
+            let retry = f.jobs.removeLast()
             f.now += UInt64(requested + 5) * 1_000_000
-            f.advance(0)
+            retry.2()
             if remaining > requested {
                 try check(f.connections.count == 2 &&
                     f.connectionTimes[1] - f.connectionTimes[0] == 105_000_000, "late retry with time left")
             } else {
-                try check(f.connections.count == 1 && f.frame.terminal == "xpc_timeout" &&
+                try check(f.connections.count == 1 && f.frames.count == 1 && f.frame.terminal == "xpc_timeout" &&
                     f.frame.submission.state == "not_invoked", "expiry before another connection")
             }
         }

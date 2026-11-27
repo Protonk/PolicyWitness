@@ -37,6 +37,34 @@ def run(pw, out, name, actions, overrides=None, expected_rc=0, session_state=Non
     return envelope, reply
 
 
+def shared_actor_collection(pw, out, target, validator):
+    read = json.loads(subprocess.check_output([pw, 'test-input', 'read', '--target', target]))
+    specimen = json.loads(subprocess.check_output([pw, 'example', 'extension']))
+    specimen['actors'] = [actor for actor in specimen['actors'] if actor['actor_id'] in ('Alice', 'Bob')]
+    specimen['phases'] = []
+    for actor in specimen['actors']:
+        actor['sandbox']['policy'] = read['policy']
+        name = actor['actor_id']
+        step = copy.deepcopy(read['probe_plan'][0])
+        step['step_id'] = name
+        step['sandbox_check']['operation'] = 'io_hang'
+        specimen['phases'].append(dict(phase_id=name, actor_id=name, actions=[step]))
+    envelope, reply = capture(pw, out, 'actor-pool', specimen, expected_rc=1,
+        controls=dict(validator_executable_path=str(validator), validator_total_timeout_ms=400),
+        scenario='phases.actor_pool')
+    alice, bob = reply['phases']
+    assert (alice['actor_id'], alice['collection_status']) == ('Alice', 'collected')
+    verdict, = alice['validator_subprocess']['records']
+    assert verdict['step_id'] == 'Alice' and verdict['rc'] == 0
+    assert (bob['actor_id'], bob['collection_status']) == ('Bob', 'budget_exhausted')
+    assert 'validator_subprocess' not in bob
+    assert envelope['result']['normalized_outcome'] == 'validator_no_reply'
+    bob_step, = [s for s in reply['steps'] if s['phase_id'] == bob['phase_id']]
+    attempt = bob_step['attempt']
+    assert attempt['result_source'] == 'worker' and attempt['rc'] == 0
+    assert attempt['fresh_read']['content_hex'] == target.read_bytes().hex()
+
+
 def main():
     pw, destination, *state = sys.argv[1:]
     session_state = json.loads(Path(state[0]).read_text()) if state else None
@@ -134,6 +162,8 @@ def run_targets(pw, out, target_dir, session_state):
     assert all(p['collection_status'] == 'budget_exhausted' and 'validator_subprocess' not in p for p in exhausted['phases'][1:])
     assert all(s['attempt']['rc'] == 0 for s in exhausted['steps'])
     assert all(s['comparison']['order'] == 'unestablished' for s in exhausted['steps'][1:])
+    if session_state is None:
+        shared_actor_collection(pw, out, stable, validator)
     _, cutoff = run(pw, out, 'byte_limit', [action('s0', stable, 'byte_flood')], {'validator_executable_path': str(validator)}, 1, session_state=session_state)
     child = cutoff['phases'][0]['validator_subprocess']
     assert child['stdout_collection_stop'] == 'byte_limit' and len(child['records']) == 1

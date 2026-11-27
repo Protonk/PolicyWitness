@@ -44,7 +44,7 @@ No. A deny prediction beside a successful attempt is reported as those two obser
 
 ## Can PolicyWitness run every profile that `libsandbox` accepts?
 
-No. For example, PW can exhaust its prediction allowance while a worker running an accepted profile continues its attempts. The guide explains how to read that result. [Which wait ended?](PolicyWitness.md#which-wait-ended) · [Limits inventory](LIMITS.md)
+No. PW bounds the UTF-8 byte length of the policy source it can send to a worker. Adding whitespace to a valid profile can take it over that bound without changing what the sandbox compiler accepts. PW refuses the oversized specimen before starting the worker. Even within that bound, a worker can run while PW loses its prediction. [Which wait ended?](PolicyWitness.md#which-wait-ended) · [Limits inventory](LIMITS.md)
 
 ## What versions of SBPL are supported?
 

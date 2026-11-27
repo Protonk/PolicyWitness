@@ -970,7 +970,7 @@
         "/result/normalized_outcome": "tool_error",
         "/result/ok": false,
         "/result/exit_code": 2,
-        "/data/specimen/request_path": "/no�"
+        "/data/specimen/request_path": "/no\ufffd"
       },
       "stderr": ""
     },

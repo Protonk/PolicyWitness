@@ -29,7 +29,7 @@ Select the published document and heading with a typed reference. Render the rel
 
 **0.3.9 acceptance.** Replay the documented reads on saved results. Check the duration calculation on a finished run and its empty output when stamps are missing. Check each timing claim against the owning control and the enclosing record, including `poll_stop_reason`, `grace_end`, `deadline_kind` and `setup_timeout` where applicable. Explain `acquisition_stop: attempt_limit` alongside `submission.state: not_invoked`. Follow `teardown_wait` and the final service observation to removal recovery. Verify the scripted help route on the extracted app, open the tagged heading and compare the staged standalone guide bytes with the signed publication receipt. Reproduce the delayed-create file observation on that app. [Acquisition stop](../RESPONSE.md#contract-transport-capture-acquisition_stop) · [Removal recovery](../PolicyWitness.md#use-an-external-runner) · [Release verification](../SIGNING.md#release-procedure)
 
-Credit a guide destination in **Where users find it** once its route and answer pass those checks. The 0.4.0 CLI transition then tests how a live agent discovers and uses this material on a Mac. [Live agent trials](../../CLI-TRANSITION-PLAN.md#live-agent-timing-trials)
+The 24 proposed guide destinations remain in the worksheet until the extracted release, tagged heading and staged bytes pass these checks. Then record the release receipt and promote the verified routes in the inventory. The two timeout cards already have independent CLI checks. The 0.4.0 CLI transition then tests how a live agent discovers and uses this material on a Mac. [Live agent trials](../../CLI-TRANSITION-PLAN.md#live-agent-timing-trials)
 
 ## Deliver one authored guide
 

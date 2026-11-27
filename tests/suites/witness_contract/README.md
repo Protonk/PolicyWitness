@@ -740,6 +740,8 @@ excluded query reports `query_not_requested` and the worker's PID, and its
 phase carries no validator subprocess. A final
 resolvable target requires a fresh validator record and `query_first`. The
 reply must retain one worker, distinct collections and all completed phases.
+On the built-in service, the actor-pool specimen holds Alice’s first validator open. Bob’s phase exhausts the shared pool and his worker reads the fixture. The case saves the request, controls, reply and process receipt.
+
 Mutations reject wrong phase association, borrowed records, duplicate IDs,
 wrong ordinal, broken completion sequence, a wrong action partition and malformed phase field types.
 
