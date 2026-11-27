@@ -38,7 +38,7 @@ Base help lists `runner`. Its card distinguishes registry inspection, a fixed ve
 
 Show `--timeout-ms <n>` with its default on both cards, 240,000 ms under `run` and 5,000 ms on the `runner verify` form. Move the governing option spelling, operand rule and per-command defaults into interface declarations used by parsing and help. Follow the effective timeout into the client invocation with the option omitted and supplied. Preserve run's refusal of zero and verify's clamp to 1 ms. In a disposable build, change only the verify default. Check its card and the timeout passed for an omitted option, then check the ordinary run still uses its own default. Verify the ordinary Swift client's fallback at its own entry point. [Run option](controller/src/interface/run_args.rs) · [Run default](controller/src/run_flow.rs) · [Verify parser and usage](controller/src/runner_commands.rs)
 
-From a saved timing result the 0.3.9 discovery route goes through base `help`, the existing `result` topic and one link on its bare card to “Which wait ended?” in the standalone release guide. Verify that route from the extracted app and account for each of the 29 timing limits before crediting a destination. The guide itself explains `attempt_limit` and points to removal recovery. Field lookup on `help result` remains 0.4.0 work. [Timing acceptance](docs/guide/USER-GUIDE-PLAN.md#timing-in-039)
+Carry out the timing unit in order. Audit all 29 timing limits against their clocks, result fields and controls, implement the two timeout declarations and cards, then write “Which wait ended?” in the standalone guide. Open with the interval a caller can calculate from a finished run. Teach a PW deadline where it changes what can run, what evidence survives or what to do next with a profile the compiler accepts. The guide explains `attempt_limit` and points to removal recovery. At staging, follow base `help` to the bare `result` card and its tagged guide reference, replay the saved-result checks, and observe the delayed create. [Timing work and acceptance](docs/guide/USER-GUIDE-PLAN.md#timing-in-039)
 
 A successful `runner remove` can leave cleanup pending. On `data.cleanup_retained: true` the reader keeps the bundle and ownership record, finds the pending record with `runner list`, and inspects service and plist ownership with `runner reconcile`. Once the resources are owned or absent they can retry removal with the recorded ID or service name. On `false` the service and plist were observed absent and the cleanup update was saved. The reader can discard staging. [Guide recipe](docs/PolicyWitness.md#use-an-external-runner) · [Removal contract](docs/RESPONSE.md#contract-installation-commands-recovery)
 
@@ -249,6 +249,18 @@ worthwhile where it helps a caller. The acceptance evidence is the decisions
 callers can now make. Keep an unresolved product question with its owner,
 such as checking a repaired specimen before authorizing its effects. That
 study retains its prototype, production costs and scope decision. [Admission study](runner/Sources/ADMISSION-CHECK-PLAN.md)
+
+### Live agent timing trials
+
+During 0.4.0, give an agent on a Mac the release app, its standalone guide, saved results and ordinary tasks. Let it choose the commands and discover the fields and passages itself. Keep the fixture notes and expected answers with the reviewer. Record the agent’s invocations, answer, evidence and next action.
+
+| Task | What the answer should establish |
+| --- | --- |
+| How long did this run take? | On a finished run, give a reproducible duration, units, fields and endpoints. On an envelope missing the client stamps, identify which interval is unavailable. |
+| The command timed out. Can I repeat the create? | Distinguish `not_invoked`, `invoked` and `unknown`. In the controlled delayed-create case, inspect the target after CLI return and use that independent observation in the retry decision. |
+| Did the sandbox prevent this operation? | From a phase with exhausted prediction time, identify whose allowance ended, find the released attempt and state what its surviving evidence supports about the operation. |
+
+Trace a missed field or an unsupported conclusion back to the help card, guide passage or underlying evidence. Record which change would help the next agent make the decision. The 0.3.9 staged checks supply the baseline for these trials. [Timing checks](docs/guide/USER-GUIDE-PLAN.md#timing-in-039)
 
 ## 0.4.0 Test Atlas
 
