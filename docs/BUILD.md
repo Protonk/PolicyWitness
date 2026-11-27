@@ -90,6 +90,22 @@ Commitments explained here:
 - [Other identities](CONTRACT.md#contract-identity-other) (`identity.other`).
 <!-- END GENERATED CONTRACT commitments_identity -->
 
+### Repair a stale generated copy
+
+Run the repair command from the repository root. For example, when Cargo reports
+`controller/interface/inventory.json is stale` after a command declaration changes, run
+`tests/lib/python.sh docs/generate_interface.py --refresh-inventory`. That mode
+compiles the interface definitions and renders the cards. The generator's
+`--check` mode can pass at this point because it reads the committed inventory.
+Inspect the inventory diff, run the repair a second time and verify the diff is
+unchanged. Rerun the build and check the affected command on the signed app.
+[Interface commands](../controller/interface/README.md#commands)
+
+A manifest edit can reach several generators. Follow the input from its
+authored source through the field exports and rendered documents it affects.
+Review a reported shape or layout change at its owning check before accepting
+a new golden. [Generator contracts](../tests/suites/source_drift/README.md#generator-contracts)
+
 ## One build in time
 
 What the order establishes. The admission, the lock and the documentation and

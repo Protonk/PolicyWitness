@@ -1,15 +1,17 @@
 # Refresh the build after a declaration changes
 
-The timing work gave the parser and the help card the same timeout declaration. Changing the verify default from 5,000 to 6,001 milliseconds in a disposable build moved the card, the client argument and the transport capture together. The ordinary run still used 240,000 milliseconds. The maintainer also had to regenerate the interface inventory before building. That last step is the part of a declaration change that the build workflow should make easier. [Timeout declaration](../controller/src/interface/run_args.rs) · [Recorded mutation](../controller/interface/mutations.json) · [Signed invocation check](../tests/suites/integration/timeout_cards.py)
+The timing work gave the parser and the help card the same timeout declaration. Changing the verify default exposed a separate build step. The maintainer had to regenerate the interface inventory before the signed build would reflect the edit. The build workflow should make that repair easy to find and verify. [Timeout declaration](../controller/src/interface/run_args.rs) · [Recorded mutation](../controller/interface/mutations.json) · [Signed invocation check](../tests/suites/integration/timeout_cards.py)
 
-## Prepare the existing workflow
+## Repairs verified with the existing tools
 
 For a change that reaches a generated file, a maintainer should be able to start at the stale-copy diagnostic, identify the authored input, refresh its consumers, and review the result before signing. The signed build already checks tracked copies without rewriting them. A refresh is an explicit maintainer action and its diff is available for review. [Build workflow](BUILD.md) · [Generator contracts](../tests/suites/source_drift/README.md#generator-contracts)
 
-The following preparation can land with the existing tools:
+| Edit in a disposable checkout | What detected it and what restored agreement |
+| --- | --- |
+| Verify timeout default increased in the interface declaration | The interface check passed on the committed inventory. Cargo refused the stale copy during `make build`. The command in its diagnostic, `tests/lib/python.sh docs/generate_interface.py --refresh-inventory`, changed only the inventory. Repeating it produced an identical tracked diff. After rebuilding, the verify card, client argv and transport capture all reported the increased default. Ordinary run and direct-client captures retained their original default. |
+| Inventory value for `extension_reference` changed from 63 to 64 in a documentation fixture | Refreshing the limit spans exposed a stale Rust field export. Refreshing the interface updated that export and the help inventory. Contract generation updated REQUEST and the public snapshot. Repeating the sequence preserved the diff. This fixture exercised documentation and export dependencies. |
 
-- Use the documented timeout change to check the repair instructions from a stale inventory through a clean second generation. Reconcile the Makefile help and the generator documentation wherever they send a maintainer to the wrong command. The interface inventory refresh invokes Cargo explicitly. Its ordinary check reads the committed inventory. [Makefile](../Makefile) · [Interface commands](../controller/interface/README.md#commands)
-- Record dependencies where following a check's suggested repair would leave another copy stale. For example, the limits generator refreshes authored scalar spans, the contract generator presents them in the technical documents, and the interface field export records a digest of its manifest input. Identify which changes require separate review of a shape or layout golden. Keep that account beside the existing generator instructions. [Contract generation](contract/README.md) · [Field exports](request_fields.py)
+`make help` now points to the repair procedure. The generator account gives the dependency order and identifies the review required for shape and layout goldens. The verification record identifies the signed artifacts and the measured observations used above. [Build repair procedure](BUILD.md#repair-a-stale-generated-copy) · [Generator contracts](../tests/suites/source_drift/README.md#generator-contracts) · [Verification record](../records/build-refresh/verification.json)
 
 ## Verify a maintainer refresh
 

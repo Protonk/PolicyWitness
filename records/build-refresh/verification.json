@@ -1,0 +1,82 @@
+{
+  "source_commit": "fe0d4be1dc3aeddb9f2424fbd3b3ce1c62c28906",
+  "reader": "tests/suites/integration/timeout_cards.py",
+  "reader_sha256": "5d0ad025fea729089bb9e4101c9a60f5cdcfeba6ce3fccb23acc4a9740eb9c7e",
+  "scope": "Developer ID builds in a disposable checkout. Signed observations use the timeout reader directly. Raw development captures are disposable.",
+  "timeout": {
+    "edit": "controller/src/interface/run_args.rs, Timeout::Verify default 5_000 to 6_001",
+    "stale_interface_check_exit": 0,
+    "stale_make_exit": 2,
+    "stale_cargo_exit": 101,
+    "diagnostic": "error: controller/interface/inventory.json is stale: the interface definitions or a help card changed. Regenerate with: tests/lib/python.sh docs/generate_interface.py --refresh-inventory",
+    "tracked_diff_before_and_after_refusal_sha256": "41cc1a605add9df5c7a0b666d281a7b9c3bd482e3b82fc4cd79e968e60248376",
+    "refresh": "tests/lib/python.sh docs/generate_interface.py --refresh-inventory",
+    "first_refresh_changed": [
+      "controller/interface/inventory.json"
+    ],
+    "tracked_diff_after_first_and_second_refresh_sha256": "ea598b1277d0d99a5e188fb034477ac07677ba4653bc59bc47d7d88250418f52",
+    "signed": {
+      "control": {
+        "build_contract": "development:2241c19ce672beb9939caf719b15526c52e07d69f5462cbb257cf7a24aea3b26",
+        "sha256": {
+          "policy-witness": "da411758c82c85113a2ffcb24aa02d8979e3ffe9d4b4bd29638241966b5b7c54",
+          "pw-runner-client": "33e1bc45cf7f6f57acef7222b600702280b825755f80396df3ffea9a681bea0d",
+          "PolicyWitness.zip": "bfdac63c2c1e236f8a131e8d1d37c8648dde270a40cf1db12dd21e8388b62cf5"
+        },
+        "verify_card_ms": 5000,
+        "verify_argv_ms": 5000,
+        "verify_capture_ms": 5000,
+        "ordinary_capture_ms": 240000,
+        "direct_client_capture_ms": 240000,
+        "direct_client_terminal": "runner_reply",
+        "verify_envelope_sha256": "751914ff39e58154d9ce1b9af87aede0bff8e3bc1f400c38f393fd6401df0192"
+      },
+      "refreshed": {
+        "build_contract": "development:1c708597ea74fbf67c3b80cf195db23b87374cef1eb82dbb2be183a123a5c04a",
+        "sha256": {
+          "policy-witness": "6b105a1ee7f556a25674adcd3d2b796bfd3200f00699cc6dc75e157f89c56393",
+          "pw-runner-client": "6a427ddf1f38055ecf28862ffca4c0f74a2fb2df93e07fa5e9bf5ac99589b6b6",
+          "PolicyWitness.zip": "7263cd1263b6dd1c4f5ed2f7c8644d8eacde37830696d79f8c50033afddc4491"
+        },
+        "verify_card_ms": 6001,
+        "verify_argv_ms": 6001,
+        "verify_capture_ms": 6001,
+        "ordinary_capture_ms": 240000,
+        "direct_client_capture_ms": 240000,
+        "direct_client_terminal": "runner_reply",
+        "verify_envelope_sha256": "55722d567e0dacc104c932e681ceedd11b9ee7c8ddda363b4835d990a77e8afa"
+      }
+    }
+  },
+  "scalar": {
+    "scope": "Generator rehearsal on the unmodified implementation",
+    "edit": "docs/limits.json, extension_reference.value 63 to 64",
+    "commands": [
+      "tests/lib/python.sh docs/generate_limits.py",
+      "tests/lib/python.sh docs/generate_interface.py --refresh-inventory",
+      "tests/lib/python.sh docs/generate_contract_stamps.py"
+    ],
+    "interface_check_after_limits_refresh_exit": 1,
+    "diagnostic": "interface: stale controller/src/interface/admission_fields.rs; run tests/lib/python.sh docs/generate_interface.py --refresh-inventory",
+    "changed": [
+      "controller/interface/inventory.json",
+      "controller/src/interface/admission_fields.rs",
+      "docs/LIMITS.md",
+      "docs/REQUEST.md",
+      "docs/contract/14-extensions.surface.md",
+      "docs/contract/public.json",
+      "docs/limits.json"
+    ],
+    "tracked_diff_after_first_and_second_pass_sha256": "79cd1152cdccfca532413d20821505ce6c6f8e7718628a262c82ac2a8104826d",
+    "checks_passed": [
+      "docs/generate_architecture.py --check",
+      "docs/generate_build.py --check",
+      "docs/generate_contract_stamps.py --check",
+      "docs/generate_footprint.py --check",
+      "docs/generate_interface.py --check",
+      "docs/generate_limits.py --check",
+      "docs/generate_porcelain.py --check",
+      "docs/generate_worker_identity.py --check"
+    ]
+  }
+}

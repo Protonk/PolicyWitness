@@ -182,9 +182,9 @@ Run from the repository root.
 
 | Command | Effect |
 | --- | --- |
-| `tests/lib/python.sh docs/generate_interface.py --check` | Writes nothing. Refuses an inconsistent inventory, a stale `joins.json` or `residue.json` and any residue addition. It does not run Cargo; the build script is the check that `inventory.json` matches the definitions. |
-| `tests/lib/python.sh docs/generate_interface.py` | Rewrites `joins.json` and `residue.json` from the committed inventory. Accepts residue reductions and refuses additions. |
-| `tests/lib/python.sh docs/generate_interface.py --refresh-inventory` | First replaces `inventory.json` from a build-script run in an isolated Cargo target directory, then the above. The build script's stale refusal names this command. |
+| `tests/lib/python.sh docs/generate_interface.py --check` | Checks the field and guide exports, committed inventory, joins and residue without writing. Cargo's build script checks whether the inventory matches the definitions compiled into the binary. |
+| `tests/lib/python.sh docs/generate_interface.py` | Requires current field and guide exports. Rewrites stale `joins.json` and `residue.json` from the committed inventory. Accepts residue reductions and refuses additions. |
+| `tests/lib/python.sh docs/generate_interface.py --refresh-inventory` | Computes the field and guide exports and renders a fresh inventory through Cargo in an isolated target directory. After validating the result, writes the changed exports, inventory, joins and residue. Use for a changed declaration, card or export input. |
 | `tests/lib/python.sh docs/generate_interface.py --refresh-residue` | Also accepts residue additions. Combine with `--refresh-inventory` after a definition change that adds members. |
 | `tests/lib/python.sh docs/generate_interface.py --refresh-residue --expand ENTRY` | Records that `ENTRY`, an `unenumerated` entry of the baseline that is gone, was replaced by the entries that are new. The record separates newly enumerated behavior from changed behavior. |
 

@@ -44,6 +44,7 @@
 #
 # Conventions
 #   Bare make prints this card; make build builds.
+#   For a stale generated copy, see docs/BUILD.md#repair-a-stale-generated-copy.
 #   Every target is phony; make tracks no outputs here.
 #   Python helpers run through tests/lib/python.sh, never the /usr/bin/python3 shim.
 #   Multi-line recipes run under one `set -eu` shell so $$release_evidence and

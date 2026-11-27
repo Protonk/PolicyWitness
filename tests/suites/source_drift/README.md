@@ -338,7 +338,26 @@ inconsistent inventory, and the controller's build script refuses an
 build and before signing. The build script also refuses a Rust field export
 whose recorded input digests differ from the files in the checkout. Only
 `--refresh-inventory` runs the build script and rewrites the inventory and
-the field exports.
+the field exports. That mode also refreshes the [guide section reference](../../../controller/interface/guide_section.rs) consumed by the result card.
+
+The Rust request-field export records the digest of the entire limits manifest.
+A manifest edit can therefore make the export stale even when every help entry
+keeps its wording. For a scalar used on a help entry, run these commands in
+order from the repository root.
+
+```sh
+tests/lib/python.sh docs/generate_limits.py
+tests/lib/python.sh docs/generate_interface.py --refresh-inventory
+tests/lib/python.sh docs/generate_contract_stamps.py
+```
+
+The first command updates authored spans, the second reads them for the field
+exports and inventory, and the third presents the contract statements. If a
+Swift source under `runner/Sources` changes, refresh worker identity after
+its final edit. Check each affected owner again after the last writer.
+Contract shape changes require an explicit `--refresh-shapes` and review of
+the diff. A compiled ABI layout mismatch produces a separate candidate for
+review at the layout check. [Field export inputs](../../../docs/request_fields.py) · [Contract generation](../../../docs/contract/README.md) · [Worker identity](../../../docs/generate_worker_identity.py) · [ABI layout check](../runner_abi_layout/README.md)
 
 The porcelain schema, [docs/porcelain.json](../../../docs/porcelain.json),
 is rendered by [docs/generate_porcelain.py](../../../docs/generate_porcelain.py).
