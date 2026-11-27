@@ -88,8 +88,6 @@ def load_limits(path: Path, root: Path = ROOT):
     seen = set()
     fields = {"id", "section", "title", "value", "unit", "counting", "effect",
               "control", "route", "sources", "checks", "behavior"}
-    guide_file, heading, destination = publication.timing_section(root)
-    guide_link = f"[{heading}]({guide_file}#{destination.split('#', 1)[1]})"
     for item in data["limits"]:
         # Admission rows also name the field a refusal reports, so a reader can
         # go from `admission_failure.field` to the row. Other sections have no
@@ -141,8 +139,6 @@ def load_limits(path: Path, root: Path = ROOT):
             raise ValueError(f"{ident}: route must be one of {sorted(ROUTES)} and agree with its help entries")
         item["user_route"] = ROUTES[item["route"]] or ", ".join(
             "`help run " + admission_key(f) + "`" for f in entries)
-        if item["route"] in TIMING_CARDS:
-            item["user_route"] = f"`{TIMING_CARDS[item['route']]}` · {guide_link}"
         require_test(ident, item["checks"])
         if not any(ref["kind"] == "value" for ref in item["checks"]):
             raise ValueError(f"{ident}: no implementation-value check owner")
@@ -215,6 +211,8 @@ def reference(ref):
 
 
 def render(limits):
+    _, heading, destination = publication.timing_section(ROOT)
+    guide_link = f"[{heading}]({destination.removeprefix('docs/')})"
     lines = [START]
     for section, title in SECTIONS.items():
         refuses = section == "admission"
@@ -227,7 +225,10 @@ def render(limits):
             cells = [f"{item['title']} (`{item['id']}`)", format_value(item["value"], item["unit"])]
             if refuses:
                 cells.append(item["refusal_field"])
-            cells += [item['counting'] + " " + item['effect'], item['control'], item['user_route']]
+            route = item['user_route']
+            if item['route'] in TIMING_CARDS:
+                route = f"`{route}` · {guide_link}"
+            cells += [item['counting'] + " " + item['effect'], item['control'], route]
             lines.append("| " + " | ".join(map(cell, cells)) + " |")
     return "\n".join(lines) + "\n\n" + END
 

@@ -55,6 +55,7 @@ def check(app, out):
         entitlements=dict(keys=[]), installed_at_unix_ms=1)]))
     env = dict(os.environ, PW_RUNNER_REGISTRY=str(registry))
     observed = {}
+    builtin_service = None
     for topic in ('run', 'runner'):
         card = invoke(out, topic + '-card', [pw, 'help', topic]).decode()
         section = card if topic == 'run' else card.split('\n  verify\n', 1)[1].split('\n  install\n', 1)[0]
@@ -72,14 +73,15 @@ def check(app, out):
                 assert result['result']['normalized_outcome'] == 'finished', (label, result['result'])
             client = result['data']['runner_client']
             argv = client['argv']
+            if topic == 'run' and name == 'omitted':
+                builtin_service = argv[-1]
             assert argv[argv.index('--timeout-ms') + 1] == str(expected), (label, argv)
             assert client['transport']['timeout_ms'] == expected, (label, client)
             observed[label] = expected
-    # A missing input returns a client capture immediately, before any connection.
-    raw = invoke(out, 'direct-client', [pw.with_name('pw-runner-client'), 'run', service, out / 'missing.json'],
-                 allow_failure=True)
+    # Enter the Swift client directly, with neither a timeout nor a controller deadline.
+    raw = invoke(out, 'direct-client', [pw.with_name('pw-runner-client'), 'run', builtin_service, request])
     direct = porcelain.decode_bound(raw, 'capture', contract)
-    assert direct['error']['reason'] == 'input_read_failed'
+    assert direct['terminal'] == 'runner_reply' and direct['submission']['state'] == 'invoked'
     assert direct['timeout_ms'] == observed['run-omitted']
     save(out / 'observed.json', dict(**observed, direct_client=direct['timeout_ms']))
 

@@ -19,10 +19,12 @@ RECORD = 'Contents/Resources/Evidence/publication.json'
 def timing_section(root):
     """Resolve the help card's section in the published standalone document."""
     import markdown_reader
-    section = markdown_reader.read(Path(root) / GUIDE).section('Which wait ended?', 2)
+    document = markdown_reader.read(Path(root) / GUIDE)
+    section = document.section('Which wait ended?', 2)
     if section is None:
         raise ValueError(f'{GUIDE}: missing timing section')
-    return Path(GUIDE).name, section.heading.text, f'{GUIDE}#{section.heading.anchor}'
+    anchor = document.anchors[document.headings.index(section.heading)]
+    return Path(GUIDE).name, section.heading.text, f'{GUIDE}#{anchor}'
 
 
 def frozen_guide(root):

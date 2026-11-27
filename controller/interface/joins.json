@@ -1840,7 +1840,6 @@
     "runner.removal",
     "runner.selector.service_name",
     "runner.unknown_form",
-    "runner.verify.option.timeout_ms",
     "runner_kind.byoxpc@install_option",
     "runner_kind.byoxpc@registry",
     "runner_kind.byoxpc@request_selector",
@@ -2243,6 +2242,15 @@
       "contract": "unchanged",
       "entry": "run.field_lookup",
       "id": "rename_field_lookup_operand",
+      "not_run": [],
+      "only_cases_moved": false
+    },
+    {
+      "card": "changed",
+      "cases": "failed",
+      "contract": "unchanged",
+      "entry": "runner.verify.option.timeout_ms",
+      "id": "verify_timeout_default",
       "not_run": [],
       "only_cases_moved": false
     }

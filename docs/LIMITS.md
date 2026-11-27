@@ -235,10 +235,10 @@ actor may exec.
   re-acquisition. The worker polling window `worker_sentinel_wait`, the
   validator deadline `validator_io_wait`, the release wait `worker_proceed_wait`
   and the per-worker exec budgets keep their own values. Actor form instead
-  uses one setup allowance and one schedule allowance shared by all actors. No
-  number here is an end-to-end runtime. The reply records the
-  client span in `data.runner_client.started_at_unix_ms` and
-  `ended_at_unix_ms`; an expired client wait yields `xpc_timeout`.
+  uses one setup allowance and one schedule allowance shared by all actors. The controller brackets its client process with
+  `data.runner_client.started_at_unix_ms` and `ended_at_unix_ms`. An expired
+  client wait yields `xpc_timeout`. The guide measures the observed interval
+  and follows the submission record to the retry decision. [Which wait ended?](PolicyWitness.md#which-wait-ended)
 - Actor setup and signed-code inspection precede schedule activation and share
   `actor_setup_allowance`. A termination dependency waits at most <!-- span limits.actor_termination_wait.value_unit -->5,000 milliseconds<!-- /span -->
   within the remaining execution allowance. Cleanup can outlast a
@@ -510,8 +510,8 @@ implements it, so that a premise can be reopened when the platform changes.
   `PW_EXEC_REAP_GRACE_MS`; descendants that leave the group are outside cleanup.
   The clock's documented sleep inclusion has not been observed across an actual
   system sleep here.
-- Nested timeouts. [`DEFAULT_TIMEOUT_MS`](../controller/src/run_flow.rs)
-  is the client wait. [`ActorScheduler`](../runner/Sources/PWRunnerCore/ActorScheduler.swift)
+- The [timeout declarations](../controller/src/interface/run_args.rs) select
+  the client allowance for a run or verification. [`ActorScheduler`](../runner/Sources/PWRunnerCore/ActorScheduler.swift)
   shares setup, collection, execution and lifetime allowances across actors;
   an explicit termination dependency charges its bounded wait to execution.
   Blocking native setup and cleanup calls can outlast their polling allowance.

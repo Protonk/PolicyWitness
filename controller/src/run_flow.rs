@@ -5029,14 +5029,25 @@ else:
             assert_eq!(wire["result"]["normalized_outcome"], "runner_failed");
             assert_eq!(wire["result"]["error"], "run did not complete successfully");
             assert_eq!(exit_code, 1);
-            // The card's remaining lines are the transport refusals, each false and 1.
+            // The result table is followed by the standalone guide reference.
+            let mut table = card.lines();
+            assert!(
+                table
+                    .next_back()
+                    .unwrap()
+                    .ends_with("docs/PolicyWitness.md#which-wait-ended")
+            );
+            assert_eq!(
+                table.next_back(),
+                Some("  PolicyWitness.md — Which wait ended?")
+            );
+            // The remaining table rows are the transport refusals, each false and 1.
             let fixed: Vec<String> = observed
                 .iter()
                 .filter(|row| row.5)
                 .map(|(_, _, outcome, ok, status, _)| format!("  {outcome} {ok} {status}"))
                 .collect();
-            let rest: Vec<&str> = card
-                .lines()
+            let rest: Vec<&str> = table
                 .skip(2)
                 .filter(|line| !fixed.iter().any(|known| known == line))
                 .collect();
