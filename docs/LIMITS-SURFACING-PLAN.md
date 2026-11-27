@@ -77,7 +77,7 @@ Review the whole mix for repeated explanations, overloaded cards and decisions t
 
 ## Publish the selected routes
 
-For the policy-source pilot, carry the worker's capacity through admission, receipt readers and the published inventory. Follow the generic help link from a signed refusal to the admission table. Promote this row from an em dash to a help destination in the revision that supplies and verifies the field-specific entry. [Policy-source capacity plan](POLICY-SOURCE-CAPACITY-PLAN.md)
+For policy source, carry the worker's capacity through admission, receipt readers and the published inventory. Follow the generic help link from a signed refusal to the admission table. Promote this row from an em dash to a help destination in the revision that supplies and verifies the field-specific entry. [Policy-source owner plan](POLICY-SOURCE-OWNER-PLAN.md)
 
 Keep the routing decision with each limit in [limits.json](limits.json). Extend the [limits generator](generate_limits.py) to validate that metadata and render **Where users find it** in each of the five inventory tables. Use a specific destination a reader can follow, such as a guide heading, a help invocation or a result field with its containing path. Use **Inventory only** when the reference is the sole route. Keep drafts and deferred additions in the review record. Enter a new destination in the column when it works in the same revision. Preserve each row's counting rule, consequence, control and supporting checks.
 
