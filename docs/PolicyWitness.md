@@ -37,6 +37,36 @@ For those six bytes the answer is `66697273740a`. To try your own policy, edit `
 
 For a refusal, start with [repairing a specimen](#repairing-a-refused-specimen). For a lost reply, start with [deciding whether to repeat the run](#deciding-whether-to-repeat-a-run).
 
+## Which wait ended?
+
+How long did this run take? On the saved result from your first read, this prints the milliseconds the controller spent launching the runner client, delivering its input and collecting its output.
+
+```sh
+/usr/bin/jq '.data.runner_client | (.ended_at_unix_ms | numbers) - (.started_at_unix_ms | numbers)' "$PW_WORK/result.json"
+```
+
+Report that interval with its endpoints. The first stamp precedes launch. The second follows output collection and completion of the request writer. Both read the Mac’s wall clock, so a clock adjustment can give a negative difference. If either stamp is missing, the command prints nothing. For the client session itself, subtract `started_continuous_ns` from `ended_continuous_ns` in `data.runner_client.transport` when `clock_available` is true and both readings exist. These are nanoseconds on a continuous clock that includes system sleep. To measure the whole CLI invocation, including specimen preparation and writing the envelope, time the command through its return.
+
+**Did PW submit the specimen?** `help run` and `help runner` show the default client allowance for a run and a verification. A longer `--timeout-ms` gives the client longer to acquire a host and receive its reply. The controller starts one deadline before launching the client. A fresh connection after an occupied host or a reserve RPC timeout spends what remains. A reservation’s `lease_ms` covers the unused slot until acceptance. An external runner also has launchd pacing between fresh hosts. If `transport.acquisition_stop` is `attempt_limit`, the client opened all <!-- span limits.reservation_attempts.value -->256<!-- /span --> permitted acquisition attempts and stopped with time potentially left. Read `data.runner_client.submission`. With `not_invoked` this client never called for execution. With `invoked` or `unknown`, inspect the affected resource before repeating an effect. The [delayed create](#deciding-whether-to-repeat-a-run) shows a file appearing after CLI return.
+
+**Was a prediction collected?** A profile can compile and a worker can act even when PW runs out of time to collect predictions. Ordinary phases share one allowance for planning and validator collection. In an actor run the same pool spans all actors. An earlier phase’s `validator_subprocess.records` can retain answers even when its I/O deadline ended collection. Compare `stdout_collection_stop`, `read_error` and the query bytes written with those expected. To find what actually ran in each later phase whose allowance ran out, read the attempts with that phase ID.
+
+```sh
+/usr/bin/jq '.data.runner_result | .steps as $steps | .phases[]?
+  | select(.collection_status == "budget_exhausted") | .phase_id as $id
+  | $steps[] | select(.phase_id == $id) | {phase_id, step_id, attempt}' "$PW_WORK/result.json"
+```
+
+On the finished first read there are no such phases. On an exhausted phase, a worker-sourced attempt describes what the worker observed after release. A missing prediction supplies no verdict about the profile. A `clock_unavailable` collection status identifies a failed timing observation.
+
+**How far did the worker get?** Under `data.runner_result`, an ordinary run has `runner_subprocess` and actors have their own `subprocess`. At `policy_transfer_timeout`, inspect the host’s accepted write count and the worker’s policy read, if published. An incomplete policy can stop the worker before compilation. A false `ready_byte_received` means the host missed its readiness hint. Look for later worker publications. In an ordinary run, `poll_stop_reason: sentinel_deadline` ends the host’s publication wait, which excludes synchronous validator collection. Read the retained steps. A worker that times out waiting for phase release refuses that phase’s actions. Earlier publications survive.
+
+In an actor run, `schedule.setup_wait` covers setup for the group. An actor with `setup_status: setup_timeout` can subsequently publish that it applied its policy and still be ineligible for activation. After setup, serial visits share `schedule.execution_wait`. Inspect the affected phase and `schedule.cancelled` to see which visits PW reached. A timed-out `termination_gate` leaves the dependent phase unactivated even if cleanup later reaps the source. All actors also share a continuous lifetime cutoff that counts time parked, time spent collecting predictions and sleep. The worker checks it at boundaries, so a native call can return later. For an extension transfer, `host_timeout` on the source worker’s event means it stopped waiting for the host. `recipient_timeout` on the host’s receipt means the host stopped waiting for the recipient. Check the receipt and the recipient’s [subsequent read](#which-reader-received-the-file-grant) before inferring access.
+
+**Did a child finish?** For an exec attempt, `exec_observation.collection.deadline_kind` identifies the spawned child’s allowance (`child`) or the remaining per-worker allowance (`plan`). If the worker runs out before spawn, the attempt can report `exec_failed` with `ETIMEDOUT` and no child PID. After spawn, check the observed leader exit and EOF on each pipe separately. Read `exec_observation.reap.stop_reason` and `last_wait` for the final wait. A wait returning the leader PID supplies its exit status. For a worker, `grace_end: exhausted` ends the host’s exit grace. A validator has its own `exit_grace_wait` after collection. Read `termination_request` for the signal requested and `reaped` for whether the host observed that child end. An unconfirmed reap leaves its ending unresolved. Cleanup can take additional time.
+
+After `runner remove`, a retained cleanup record can carry an after-action observation. Its `teardown_wait.waited_ms` counts the requested polling intervals. A service check can happen with zero wait. Use the final service observation and `data.cleanup_retained` to decide whether to keep staging and [continue removal](#use-an-external-runner).
+
 ## Responsibilities
 
 - **Describe the run you intend.** Write each field name once per JSON object and give each step a distinct, nonempty ID. To [reproduce a run](#handing-a-run-to-someone-else), save the command, specimen and result, along with any imported policies and fixture files it used.
@@ -277,6 +307,6 @@ The table gives the release that last changed each part of the public contract.
 | `reply` | The host report | unreleased |
 | `request` | Saved specimens and runner selection | unreleased |
 | `steps` | Predictions, attempts and comparison | v0.3.8 |
-| `transport` | Reservation, invocation and client capture | v0.3.8 |
+| `transport` | Reservation, invocation and client capture | unreleased |
 | `wire` | Binary response primitives and validator record transport | v0.3.8 |
 <!-- END GENERATED CONTRACT STAMPS -->

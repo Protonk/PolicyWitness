@@ -1177,6 +1177,16 @@
       ],
       "test_owned_inputs": false
     },
+    "runner.verify.timeout_invalid": {
+      "ambiguous_rows": [],
+      "declared": [],
+      "entries": [
+        "command.runner",
+        "runner.form.verify",
+        "runner.verify.option.timeout_ms"
+      ],
+      "test_owned_inputs": false
+    },
     "test_input.h_flag": {
       "ambiguous_rows": [],
       "declared": [],
@@ -1788,6 +1798,7 @@
     }
   },
   "entries_no_case_reaches": [
+    "guide.timing",
     "result.admission_refusal",
     "result.admitted_unavailable",
     "runner.removal",
@@ -1802,6 +1813,7 @@
     "command.test_input",
     "command.version",
     "command.version_flag",
+    "guide.timing",
     "result.admission_refusal",
     "result.admitted_unavailable",
     "result.fields",
@@ -1828,6 +1840,7 @@
     "runner.removal",
     "runner.selector.service_name",
     "runner.unknown_form",
+    "runner.verify.option.timeout_ms",
     "runner_kind.byoxpc@install_option",
     "runner_kind.byoxpc@registry",
     "runner_kind.byoxpc@request_selector",

@@ -20,4 +20,8 @@ if [[ ${status} -ne 0 ]]; then
   test_fail "cargo test --test cli_contract failed" "{\"log_path\":\"${LOG_PATH}\"}"
 fi
 
+test_step "timeout_cards" "compare the card defaults with the client argv, transport capture and direct client fallback"
+test_check_python "${PW_TEST_ARTIFACTS}/timeout-cards.log" "timeout card differs from its client invocation" \
+  "${ROOT_DIR}/tests/suites/integration/timeout_cards.py" "${PW_APP_DIR}" "${PW_TEST_ARTIFACTS}/timeouts"
+
 test_pass "integration tests ok" "{\"log_path\":\"${LOG_PATH}\"}"

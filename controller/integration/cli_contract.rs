@@ -2218,6 +2218,10 @@ fn help_cards_agree_with_execution() {
             }
             (Some(value), None) => {
                 let option: &str = option.expect("a value follows its option");
+                let value = value
+                    .strip_prefix("default ")
+                    .and_then(|v| v.strip_suffix(" ms"))
+                    .unwrap_or(value);
                 let output = run_pw(&bin, &[command, option, value]);
                 let envelope: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
                 assert_eq!(
@@ -2229,7 +2233,7 @@ fn help_cards_agree_with_execution() {
             (None, _) => {
                 let item = line.strip_prefix("  ").expect("an option or lookup form");
                 if item.starts_with('-') {
-                    option = Some(item);
+                    option = item.split_whitespace().next();
                     lookup = None;
                 } else {
                     // The printed form, less its operand, takes each key beneath it.
@@ -2376,7 +2380,21 @@ fn help_needs_no_app_home_or_registry() {
                 "{state}: {tail:?}"
             );
             assert_eq!(output.stderr, reference.stderr, "{state}: {tail:?}");
-            assert_eq!(output.stdout, reference.stdout, "{state}: {tail:?}");
+            let expected = if tail.first().is_some_and(|topic| topic == "result") {
+                let corpus = interface_corpus();
+                let template = corpus["cases"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .find(|case| case["id"] == "help.result")
+                    .unwrap()["stdout"]
+                    .as_str()
+                    .unwrap();
+                expected_help_output(unbundled, template).into_bytes()
+            } else {
+                reference.stdout.clone()
+            };
+            assert_eq!(output.stdout, expected, "{state}: {tail:?}");
         }
     }
     std::fs::set_permissions(&unwritable, std::fs::Permissions::from_mode(0o700)).unwrap();

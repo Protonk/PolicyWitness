@@ -559,7 +559,7 @@
   },
   "reservation_limits": {
     "client_rpc_wait": {
-      "control": "Flag `--timeout-ms`, floored at 1 ms; values above this default are permitted.",
+      "control": "Flag `--timeout-ms` on `run` requires a positive millisecond count.",
       "counting": "One absolute client allowance, including helper launch/stdin delivery, reservation acquisition and the execution reply wait. Direct helper invocation starts after reading input.",
       "effect": "Overall expiry reports xpc_timeout with the captured submission state. Acquisition may stop earlier at its attempt bound. Expiry after invocation does not establish nonexecution or cancel host work; worker/validator budgets remain separate.",
       "unit": "milliseconds",
@@ -580,9 +580,9 @@
       "value": 5000
     },
     "reservation_retry_delay": {
-      "control": "Fixed minimum.",
-      "counting": "Minimum delay between a failed/occupied attempt and another connection, within the remaining allowance.",
-      "effect": "No delay after a successful grant. Scheduling may take longer; neither waiting nor progress renews the deadline.",
+      "control": "Fixed retry interval, shortened by the remaining allowance.",
+      "counting": "Requested delay before reconnecting after abandoned acquisition, capped by the remaining client allowance rounded up to milliseconds.",
+      "effect": "A callback can run later. At the original deadline the client stops without opening another connection. A grant requires no retry.",
       "unit": "milliseconds",
       "value": 100
     },

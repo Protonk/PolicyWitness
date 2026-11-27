@@ -25,7 +25,7 @@ use crate::evidence::{self, EvidenceManifest};
 use crate::interface::commands::Command;
 use crate::interface::result::{Disposition, Label, Refusal, Selection, select};
 use crate::interface::run_args::{
-    self, Control, ControlValue, Form, RunOption, Token, Value as OptionValue,
+    self, Control, ControlValue, Form, RunOption, Timeout, Token, Value as OptionValue,
 };
 use crate::interface::runner_kind::Reader;
 use crate::json_contract;
@@ -40,7 +40,6 @@ use crate::runner_select::{
     RunnerConnectionKind, parse_runner_selector_value, resolve_runner_target_with_registry,
     runner_provenance_from_target, strip_runner_selector,
 };
-const DEFAULT_TIMEOUT_MS: u64 = 240_000;
 
 /// `data` of a `kind: "run"` envelope: the dossier plus the execution records.
 /// Execution keys are present on every run envelope; an uncollected record is
@@ -435,7 +434,7 @@ enum Arguments {
 fn parse_arguments(args: &[OsString], form: Form) -> Arguments {
     let mut parsed = Parsed {
         request_path: None,
-        timeout_ms: DEFAULT_TIMEOUT_MS,
+        timeout_ms: Timeout::Run.default_ms(),
         runner_mode_arg: None,
         controls: Vec::new(),
     };
@@ -497,11 +496,8 @@ fn parse_arguments(args: &[OsString], form: Form) -> Arguments {
         let spelling = option.def().spelling;
         let value = args.get(idx + 1);
         match (option, option.def().value) {
-            (RunOption::TimeoutMs, OptionValue::Milliseconds { min }) => {
-                let Some(value) = value
-                    .and_then(|s| s.to_string_lossy().parse::<u64>().ok())
-                    .filter(|value| *value >= min)
-                else {
+            (RunOption::TimeoutMs, OptionValue::Milliseconds(timeout)) => {
+                let Some(value) = timeout.parse(value) else {
                     return Arguments::Error(None, format!("invalid value for {spelling}"));
                 };
                 parsed.timeout_ms = value;
@@ -520,7 +516,7 @@ fn parse_arguments(args: &[OsString], form: Form) -> Arguments {
             }
             // The option table pairs each option with the value its field holds.
             (RunOption::TimeoutMs, OptionValue::Kind(_))
-            | (RunOption::RunnerMode, OptionValue::Milliseconds { .. }) => {
+            | (RunOption::RunnerMode, OptionValue::Milliseconds(_)) => {
                 unreachable!("{spelling} carries another option's value rule")
             }
         }
@@ -958,7 +954,7 @@ mod tests {
             specimen: specimen(),
             policy_check: None,
             actor_policy_checks: None,
-            timeout_ms: Some(DEFAULT_TIMEOUT_MS),
+            timeout_ms: Some(Timeout::Run.default_ms()),
             runner_client: None,
             runner_result: Some(reply.clone()),
             request_failure: None,
@@ -1012,7 +1008,7 @@ mod tests {
             specimen: specimen(),
             policy_check: None,
             actor_policy_checks: None,
-            timeout_ms: Some(DEFAULT_TIMEOUT_MS),
+            timeout_ms: Some(Timeout::Run.default_ms()),
             runner_client: Some(client_run(runner.as_ref())),
             runner_result: runner.map(fixture_reply),
             request_failure: None,
@@ -1024,7 +1020,7 @@ mod tests {
             specimen: specimen(),
             policy_check: None,
             actor_policy_checks: None,
-            timeout_ms: Some(DEFAULT_TIMEOUT_MS),
+            timeout_ms: Some(Timeout::Run.default_ms()),
             runner_client: Some(crate::runner_client::test_client_run_bytes(Some(raw))),
             runner_result: Some(reply),
             request_failure: None,
@@ -2243,7 +2239,7 @@ else:
             .map(|row| (row["id"].as_str().unwrap(), row["value"].as_u64().unwrap()))
             .collect();
         let actual = std::collections::BTreeMap::from([
-            ("client_rpc_wait", DEFAULT_TIMEOUT_MS),
+            ("client_rpc_wait", Timeout::Run.default_ms()),
             (
                 "controller_output",
                 crate::utils::RUNNER_CAPTURE_BYTES as u64,
@@ -3516,7 +3512,7 @@ else:
             // entry's bundle_id, which no file under the app root carries.
             assert_eq!(call.service_name, SERVICE_ID);
             assert!(matches!(call.connection, RunnerConnectionKind::XpcService));
-            assert_eq!(call.timeout_ms, DEFAULT_TIMEOUT_MS);
+            assert_eq!(call.timeout_ms, Timeout::Run.default_ms());
             let delivered: Value = serde_json::from_str(&call.request).unwrap();
             assert_eq!(delivered, forwarded_request_value(&request));
             let (wire, exit_code) = envelope_of(&observed.output);
@@ -5373,7 +5369,7 @@ else:
                             envelope: Some(sbpl_check_envelope()),
                         },
                     }]),
-                    timeout_ms: Some(DEFAULT_TIMEOUT_MS),
+                    timeout_ms: Some(Timeout::Run.default_ms()),
                     runner_client: Some(RunnerClientRun {
                         argv: vec!["constructed-client".into()],
                         started_at_unix_ms: 1_000,

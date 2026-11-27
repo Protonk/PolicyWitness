@@ -40,6 +40,8 @@ the checkout path. The public inventory records the revision-independent
 destination and body. The card prints the lookup form from the help and topic
 spellings and the declared operand, with the keys beneath it.
 
+The two client timeout lines read the same command-specific timeout declarations as the parsers. The result card selects a section of the standalone guide. The interface generator resolves its heading in the publication source, and exports its filename, title and anchor in [guide_section.rs](guide_section.rs). The inventory retains a revision-independent reference. The build supplies the same documentation base it uses for request fields.
+
 The renderer has one branch per card. `RUN_OPTION` selects the run card's
 option and its reader supplies the admitted words. `RESULT_FIELDS` selects
 the result columns in order. For each invocation the example card reads the

@@ -526,7 +526,7 @@ the consequence for retained records and supported assessments.
 | `reply` | The host report | unreleased |
 | `request` | Saved specimens and runner selection | unreleased |
 | `steps` | Predictions, attempts and comparison | v0.3.8 |
-| `transport` | Reservation, invocation and client capture | v0.3.8 |
+| `transport` | Reservation, invocation and client capture | unreleased |
 | `wire` | Binary response primitives and validator record transport | v0.3.8 |
 <!-- END GENERATED CONTRACT STAMPS -->
 

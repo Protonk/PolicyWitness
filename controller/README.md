@@ -83,6 +83,10 @@ These misses, extra operands and non-UTF-8 field arguments exit 2 with empty
 stdout.
 The other topics ignore additional arguments. Help reads no request, registry,
 host state or network. A failed write or flush exits 2.
+`help result` points to “Which wait ended?” in the standalone guide. Its filename and heading also work offline.
+
+`help run` and the `verify` form on `help runner` show the client timeout option and its command-specific default.
+
 `help runner` lists the management commands and record selectors. Its removal rows explain which exit-0 result permits discarding staging and how to recover a retained record.
 `--help` and `-h` are ordinary arguments everywhere: each command refuses them
 as it refuses any argument it does not take, and the word `help` after a

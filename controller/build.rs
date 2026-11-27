@@ -117,17 +117,34 @@ fn main() {
     }
     println!("cargo:rerun-if-changed={COMMITTED_INVENTORY}");
 
+    for name in [
+        "interface/cards.rs",
+        "interface/guide_section.rs",
+        "interface/inventory.rs",
+        "src/interface",
+    ] {
+        println!("cargo:rerun-if-changed={name}");
+    }
     let out = PathBuf::from(std::env::var_os("OUT_DIR").expect("cargo sets OUT_DIR"));
     let package = PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").unwrap());
     check_field_sources(package.parent().unwrap());
     write_field_help(&out);
     let rendered =
         cards::render_all().unwrap_or_else(|error| stop(&format!("help cards: {error}")));
+    let result = cards::render(
+        Some(interface::commands::Topic::Result),
+        &documentation_base(),
+    )
+    .unwrap_or_else(|error| stop(&format!("result card: {error}")));
     for card in &rendered {
         write(
             &out.join("help")
                 .join(format!("{}.txt", inventory::card_name(card.topic))),
-            &card.text,
+            if card.topic == result.topic {
+                &result.text
+            } else {
+                &card.text
+            },
         );
     }
     let fresh = inventory::render(&rendered);

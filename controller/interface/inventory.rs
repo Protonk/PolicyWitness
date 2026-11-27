@@ -16,8 +16,8 @@ use crate::interface::result::{
     Class, Disposition, Host, Label, Outcome, Refusal, Row, Selection, select,
 };
 use crate::interface::run_args::{
-    Control, ControlValue, FLAG_PREFIX, Form, RunOption, TERMINATOR, Token, Value as OptionValue,
-    classify,
+    Control, ControlValue, FLAG_PREFIX, Form, RunOption, TERMINATOR, Timeout, Token,
+    Value as OptionValue, classify,
 };
 use crate::interface::runner::{Removal, RunnerForm, Selector};
 use crate::interface::runner_kind::{Reader, Rule, Word};
@@ -82,6 +82,8 @@ pub fn card_name(topic: Option<Topic>) -> String {
 fn reference_id(reference: &Reference) -> String {
     match reference {
         Reference::RequestField(entry) => format!("run.field.{}", entry.id),
+        Reference::GuideSection(_) => "guide.timing".into(),
+        Reference::VerifyTimeout => "runner.verify.option.timeout_ms".into(),
         Reference::FieldLookup => FIELD_LOOKUP.into(),
         Reference::Command(command) => id(command),
         Reference::Topic(topic) => id(topic),
@@ -317,6 +319,15 @@ fn runner_entries(command: Command) -> Vec<Value> {
         &[],
         json!({"command": id(&command)}),
     )];
+    entries.push(entry(
+        reference_id(&Reference::VerifyTimeout),
+        ADMITS,
+        reader("controller/src/runner_commands.rs", "fn cmd_runner_verify("),
+        &[Timeout::SPELLING],
+        json!({"form": id(&RunnerForm::Verify), "operand": Timeout::OPERAND,
+            "default_label": Timeout::Verify.default_label(), "default_ms": Timeout::Verify.default_ms(),
+            "zero_ms": Timeout::Verify.parse(Some(&"0".into()))}),
+    ));
     for &form in RunnerForm::ALL {
         let tail = if form.takes_arguments() {
             if form == RunnerForm::Status {
@@ -397,9 +408,15 @@ fn run_entries() -> Vec<Value> {
     }
     for option in RunOption::ALL.iter().copied() {
         let def = option.def();
-        let value = match def.value {
-            OptionValue::Milliseconds { min } => json!({"milliseconds": {"min": min}}),
-            OptionValue::Kind(reader_id) => json!({"runner_kind_reader": snake(&reader_id)}),
+        let relationships = match def.value {
+            OptionValue::Milliseconds(timeout) => {
+                json!({"command": run, "operand": Timeout::OPERAND,
+                "default_label": timeout.default_label(), "default_ms": timeout.default_ms(),
+                "value": {"milliseconds": {"min": timeout.minimum_input()}}})
+            }
+            OptionValue::Kind(reader_id) => {
+                json!({"command": run, "value": {"runner_kind_reader": snake(&reader_id)}})
+            }
         };
         let kind = match classify(def.spelling, Form::Run) {
             Token::Option(found) if found == option => ADMITS,
@@ -410,7 +427,7 @@ fn run_entries() -> Vec<Value> {
             kind,
             run_parser(),
             &[def.spelling],
-            json!({"command": run, "value": value}),
+            relationships,
         ));
     }
     // A control is an argument of the one form whose rule is `run`'s with
@@ -737,6 +754,11 @@ pub fn render(rendered: &[Rendered]) -> String {
         })
         .collect();
 
+    let section = cards::guide_section::TIMING;
+    let guide_id = reference_id(&Reference::GuideSection(section));
+    known.push(guide_id.clone());
+    let guide_section = json!({"id": guide_id, "file": section.file, "heading": section.heading,
+        "destination": section.destination, "cards": cards_referencing(&guide_id, rendered)});
     let removal_id = "runner.removal";
     known.push(removal_id.into());
     let removal = json!({"id": removal_id, "field": Removal::FIELD,
@@ -762,6 +784,7 @@ pub fn render(rendered: &[Rendered]) -> String {
         "result": result,
         "examples": examples,
         "removal": removal,
+        "guide_section": guide_section,
         "cards": cards,
     });
     let mut text = serde_json::to_string_pretty(&document).expect("the inventory serializes");

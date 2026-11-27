@@ -16,6 +16,15 @@ SHA256 = '1e886e4ab5ccaf9aa73fe9c7d6e47e87bcf37d3d3c8caf2e093f38bced97d64d'
 RECORD = 'Contents/Resources/Evidence/publication.json'
 
 
+def timing_section(root):
+    """Resolve the help card's section in the published standalone document."""
+    import markdown_reader
+    section = markdown_reader.read(Path(root) / GUIDE).section('Which wait ended?', 2)
+    if section is None:
+        raise ValueError(f'{GUIDE}: missing timing section')
+    return Path(GUIDE).name, section.heading.text, f'{GUIDE}#{section.heading.anchor}'
+
+
 def frozen_guide(root):
     raw = (Path(root) / GUIDE).read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA256:

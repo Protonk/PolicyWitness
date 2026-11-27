@@ -23,6 +23,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import markdown_reader
 import request_fields
+import publication
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = 'controller/interface'
@@ -31,7 +32,8 @@ RESIDUE = DIRECTORY + '/residue.json'
 JOINS = DIRECTORY + '/joins.json'
 MUTATIONS = DIRECTORY + '/mutations.json'
 CASES = 'controller/integration/interface_cases.json'
-OUTPUTS = (INVENTORY, RESIDUE, JOINS, request_fields.SWIFT, request_fields.RUST)
+GUIDE_EXPORT = DIRECTORY + '/guide_section.rs'
+OUTPUTS = (GUIDE_EXPORT, INVENTORY, RESIDUE, JOINS, request_fields.SWIFT, request_fields.RUST)
 GENERATOR_NAME = 'docs/generate_interface.py'
 KINDS = ('admits', 'refuses_always', 'discards', 'alias', 'unenumerated')
 CHECKS = ('card', 'contract', 'cases')
@@ -49,24 +51,25 @@ def read_json(root, name):
 
 def input_paths(root):
     """Every path a default or check run reads."""
-    return sorted({GENERATOR_NAME, *OUTPUTS, MUTATIONS, CASES, *request_fields.INPUTS,
+    return sorted({GENERATOR_NAME, *OUTPUTS, MUTATIONS, CASES, *request_fields.INPUTS, publication.GUIDE, 'docs/publication.py',
                    *markdown_reader.source_files(root)})
 
 
-def built_inventory(root, rust_export):
+def built_inventory(root, exports):
     """The inventory a build-script run writes, from an isolated Cargo output directory."""
     target = os.environ.get('PW_INTERFACE_TARGET_DIR')
     with tempfile.TemporaryDirectory(prefix='pw-interface-') as scratch:
         package = root / 'controller'
-        export = root / request_fields.RUST
-        if not export.is_file() or export.read_text() != rust_export:
+        proposed = {name: exports[name] for name in (request_fields.RUST, GUIDE_EXPORT)}
+        if any(not (root / name).is_file() or (root / name).read_text() != value for name, value in proposed.items()):
             # Build the proposed export before publishing it or any other output.
             package = Path(scratch) / 'controller'
             for name in ('src', 'interface', 'integration'):
                 shutil.copytree(root / 'controller' / name, package / name)
             for name in ('Cargo.toml', 'Cargo.lock', 'build.rs'):
                 shutil.copy(root / 'controller' / name, package / name)
-            (package / export.relative_to(root / 'controller')).write_text(rust_export)
+            for name, value in proposed.items():
+                (package / Path(name).relative_to('controller')).write_text(value)
         command = ['cargo', 'check', '--offline', '--manifest-path', str(package / 'Cargo.toml'),
                    '--target', 'aarch64-apple-darwin', '--target-dir', target or scratch,
                    '--message-format=json', '--bin', 'policy-witness']
@@ -85,7 +88,7 @@ def built_inventory(root, rust_export):
 def all_ids(inventory):
     ids = [entry['id'] for entry in inventory['entries']]
     ids += [row['id'] for row in inventory['result']['rows']]
-    ids += [inventory['removal']['id'], 'result.fields', *(doc['id'] for doc in inventory['examples'])]
+    ids += [inventory['guide_section']['id'], inventory['removal']['id'], 'result.fields', *(doc['id'] for doc in inventory['examples'])]
     return ids
 
 
@@ -99,7 +102,7 @@ def card_tokens(inventory, name):
         if reference in known:
             definition = known[reference]
             supplied.update(definition['spellings'])
-            for key in ('description', 'operand'):
+            for key in ('description', 'operand', 'default_label'):
                 supplied.update(definition['relationships'].get(key, '').split())
         elif reference == inventory['removal']['id']:
             supplied.add(inventory['removal']['field'])
@@ -116,6 +119,10 @@ def card_tokens(inventory, name):
             if isinstance(host, dict):
                 supplied.add(host['is'])
             supplied.update([json.dumps(outputs['ok']), json.dumps(outputs['exit_code'])])
+        elif reference == inventory['guide_section']['id']:
+            section = inventory['guide_section']
+            supplied.update((section['file'] + ' — ' + section['heading']).split())
+            supplied.add('{doc_base}' + section['destination'])
         elif reference == 'result.fields':
             supplied.update(field['name'] for field in inventory['result']['fields'])
         elif reference in examples:
@@ -190,7 +197,7 @@ def validate(inventory):
         for token in text.split():
             if token not in supplied:
                 problems.append(f'card {name}: token {token!r} comes from no referenced entry')
-    for record in [*inventory['entries'], *inventory['result']['rows'], *inventory['examples'], inventory['removal'],
+    for record in [*inventory['entries'], *inventory['result']['rows'], *inventory['examples'], inventory['removal'], inventory['guide_section'],
                    {'id': 'result.fields', 'cards': inventory['result']['cards']}]:
         if sorted(record['cards']) != sorted(set(referenced.get(record['id'], []))):
             problems.append(f'{record["id"]}: its cards disagree with the cards that reference it')
@@ -260,6 +267,14 @@ def argument_text(argument, errors='strict'):
         return None
 
 
+def admits_milliseconds(value, minimum=0):
+    """The u64 decimal syntax shared by both command-line timeout operands."""
+    if not isinstance(value, str) or not re.fullmatch(r'\+?[0-9]+', value):
+        return False
+    digits = value.lstrip('+0') or '0'
+    return len(digits) <= 20 and minimum <= int(digits) < 2**64
+
+
 def run_arguments(tail, entries, form=None):
     """The entries `run`'s argument rule reaches in `tail`; `form` names the form whose controls are admitted too."""
     options = {entry['spellings'][0]: entry for entry in entries.values() if entry['id'].startswith('run.option.')}
@@ -313,10 +328,7 @@ def run_arguments(tail, entries, form=None):
             if not word or word['kind'] not in ('admits', 'alias'):
                 break
         elif 'milliseconds' in rule:
-            # Rust's u64 parser accepts ASCII decimal digits and an optional +.
-            if (not isinstance(value, str) or not re.fullmatch(r'\+?[0-9]+', value)
-                    or len(value.lstrip('+0')) > 20
-                    or not rule['milliseconds']['min'] <= int(value.lstrip('+0') or '0') <= 2**64 - 1):
+            if not admits_milliseconds(value, rule['milliseconds']['min']):
                 break
         else:
             raise ValueError(f'no case derivation for option value rule: {rule}')
@@ -378,8 +390,18 @@ def exercised(arguments, inventory):
             if form['relationships']['takes_selector']:
                 selectors = {entry['spellings'][0]: entry['id'] for entry in entries.values()
                              if entry['id'].startswith('runner.selector.')}
+                options = {entry['spellings'][0]: entry['id'] for entry in entries.values()
+                           if entry['id'].startswith('runner.') and '.option.' in entry['id']
+                           and entry['relationships'].get('form') == form['id']}
+                selectors.update(options)
                 while rest and argument_text(rest[0]) in selectors:
-                    reached.append(selectors[argument_text(rest[0])])
+                    spelling = argument_text(rest[0])
+                    reached.append(selectors[spelling])
+                    if spelling in options:
+                        value = argument_text(rest[1]) if len(rest) > 1 else None
+                        if not admits_milliseconds(value):
+                            rest = []
+                            break
                     rest = rest[2:]
             if rest or (form['relationships']['tail'] == 'unenumerated' and not form['relationships']['takes_selector']):
                 reached.append('tail.runner.' + form['id'].rsplit('.', 1)[1])
@@ -550,12 +572,17 @@ def main():
         if args.expand and not args.refresh_residue:
             raise ValueError('--expand records an expansion during --refresh-residue')
         exports = request_fields.outputs(root)
+        file, heading, destination = publication.timing_section(root)
+        exports[GUIDE_EXPORT] = ('// Generated by docs/generate_interface.py from the published guide.\n'
+                                 'use super::GuideSection;\n\npub const TIMING: GuideSection = GuideSection {\n'
+                                 f'    file: {json.dumps(file)},\n    heading: {json.dumps(heading)},\n'
+                                 f'    destination: {json.dumps(destination)},\n}};\n')
         if not args.refresh_inventory:
             for name, value in exports.items():
                 path = root / name
                 if not path.is_file() or path.read_text() != value:
                     raise ValueError(f'stale {name}; run tests/lib/python.sh {GENERATOR_NAME} --refresh-inventory')
-        text = built_inventory(root, exports[request_fields.RUST]) if args.refresh_inventory else (root / INVENTORY).read_text()
+        text = built_inventory(root, exports) if args.refresh_inventory else (root / INVENTORY).read_text()
         inventory = json.loads(text)
         problems = validate(inventory)
         join_problems, report = joins(root, inventory)

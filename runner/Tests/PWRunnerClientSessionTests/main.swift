@@ -102,6 +102,26 @@ func runClientSessionControls() throws -> Int {
         current.fail(); old.fail(); f.advance(30_000)
         try check(f.frames.count == 1 && f.connections.count == 2, "no later replay")
     }
+    try test("retry requests the lesser delay and resamples the original deadline") {
+        for remaining in [150, 37] {
+            let f = SessionFixture(); f.start(timeout: UInt64(remaining))
+            let before = f.jobs.count
+            f.connections[0].respond("occupied")
+            let requested = min(100, remaining)
+            try check(f.jobs.count == before + 1, "one retry scheduled")
+            try check(f.jobs.last?.0 == f.now + UInt64(requested) * 1_000_000, "requested delay")
+            // Service the scheduled callbacks late, as a descheduled client might.
+            f.now += UInt64(requested + 5) * 1_000_000
+            f.advance(0)
+            if remaining > requested {
+                try check(f.connections.count == 2 &&
+                    f.connectionTimes[1] - f.connectionTimes[0] == 105_000_000, "late retry with time left")
+            } else {
+                try check(f.connections.count == 1 && f.frame.terminal == "xpc_timeout" &&
+                    f.frame.submission.state == "not_invoked", "expiry before another connection")
+            }
+        }
+    }
     try test("controls select the experimental call, which carries the request unchanged") {
         let request = Data("specimen bytes".utf8)
         // Delivered as given, whatever the bytes are: the host admits or refuses them.

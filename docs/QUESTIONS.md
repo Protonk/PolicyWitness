@@ -44,7 +44,7 @@ No. A deny prediction beside a successful attempt is reported as those two obser
 
 ## Can PolicyWitness run every profile that `libsandbox` accepts?
 
-No. PolicyWitness has its own limits, documented in the [limits inventory](LIMITS.md).
+No. For example, PW can exhaust its prediction allowance while a worker running an accepted profile continues its attempts. The guide explains how to read that result. [Which wait ended?](PolicyWitness.md#which-wait-ended) · [Limits inventory](LIMITS.md)
 
 ## What versions of SBPL are supported?
 
@@ -65,10 +65,6 @@ The host closes query collection before releasing the worker to perform that pha
 ## Can PolicyWitness collect sandbox-denial logs?
 
 No. Earlier versions included a best-effort unified-log observer. The observer and its former PolicyWitness integration are archived at [Protonk/Observer](https://github.com/Protonk/Observer). The archive is unmaintained.
-
-## How long does a run take?
-
-It depends on the specimen. Subtract `data.runner_client.started_at_unix_ms` from `data.runner_client.ended_at_unix_ms` to get the runner client’s elapsed wall-clock time in milliseconds. Clock adjustments can affect that difference. The whole command also includes the controller’s startup, preparation and output.
 
 ## Can I evaluate specimens in parallel?
 

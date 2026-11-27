@@ -8,11 +8,21 @@ use serde::{Deserialize, Serialize};
 
 use crate::interface::commands::{Address, Command, Example, Topic};
 use crate::interface::result::{Disposition, Label, Outcome, Refusal, Row, select};
-use crate::interface::run_args::{RunOption, Value};
+use crate::interface::run_args::{RunOption, Timeout, Value};
 use crate::interface::runner::{Removal, RunnerForm, Selector};
 use crate::interface::runner_kind::{Reader, Rule, Word};
 use crate::json_contract::JsonResult;
 use crate::run_result::run_result;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct GuideSection {
+    pub file: &'static str,
+    pub heading: &'static str,
+    pub destination: &'static str,
+}
+
+#[path = "guide_section.rs"]
+pub mod guide_section;
 
 /// A field of the run result, by its place in `JsonResult`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -38,6 +48,8 @@ pub const RUN_OPTION: RunOption = RunOption::RunnerMode;
 pub enum Reference {
     RequestField(crate::interface::field_help::Entry),
     FieldLookup,
+    GuideSection(GuideSection),
+    VerifyTimeout,
     Command(Command),
     Topic(Topic),
     Option(RunOption),
@@ -264,6 +276,12 @@ impl Output {
         self.lines.push(format!("{}{text}", "  ".repeat(depth)));
     }
 
+    fn timeout(&mut self, depth: usize, timeout: Timeout, reference: Reference) {
+        self.line(depth, &timeout.usage());
+        self.line(depth + 1, &timeout.default_label());
+        self.references.push(reference);
+    }
+
     fn runner_selectors(&mut self, depth: usize, form: RunnerForm) {
         for &selector in Selector::ALL {
             self.line(depth, &form.with_selector(selector, selector.operand()));
@@ -286,7 +304,7 @@ impl Output {
     }
 }
 
-fn render(card: Option<Topic>) -> Result<Rendered, String> {
+pub fn render(card: Option<Topic>, documentation_base: &str) -> Result<Rendered, String> {
     let mut out = Output {
         lines: Vec::new(),
         references: Vec::new(),
@@ -312,6 +330,7 @@ fn render(card: Option<Topic>) -> Result<Rendered, String> {
                     out.references.push(Reference::Word(word, reader));
                 }
             }
+            out.timeout(1, Timeout::Run, Reference::Option(RunOption::TimeoutMs));
             let lookup = [
                 Command::Help.def().spelling,
                 Topic::Run.address(),
@@ -362,6 +381,9 @@ fn render(card: Option<Topic>) -> Result<Rendered, String> {
                 out.references.push(Reference::RunnerForm(form));
                 out.line(1, form.spelling());
                 out.line(2, form.description());
+                if form == RunnerForm::Verify {
+                    out.timeout(2, Timeout::Verify, Reference::VerifyTimeout);
+                }
                 if form == RunnerForm::Remove {
                     out.references.push(Reference::Removal);
                     for &decision in Removal::ALL {
@@ -407,6 +429,10 @@ fn render(card: Option<Topic>) -> Result<Rendered, String> {
                     out.references.push(reference);
                 }
             }
+            let section = guide_section::TIMING;
+            out.line(1, &format!("{} — {}", section.file, section.heading));
+            out.line(1, &format!("{documentation_base}{}", section.destination));
+            out.references.push(Reference::GuideSection(section));
         }
     }
     if out.lines.is_empty() || out.lines.iter().any(|line| line.trim().is_empty()) {
@@ -440,9 +466,9 @@ pub fn render_all() -> Result<Vec<Rendered>, String> {
         }
         addresses.push(address);
     }
-    let mut cards = vec![render(None)?];
+    let mut cards = vec![render(None, "{doc_base}")?];
     for topic in Topic::ALL.iter().copied() {
-        cards.push(render(Some(topic))?);
+        cards.push(render(Some(topic), "{doc_base}")?);
     }
     let base: Vec<&str> = cards[0].text.lines().collect();
     if base != addresses {

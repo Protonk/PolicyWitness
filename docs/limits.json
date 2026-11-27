@@ -918,12 +918,12 @@
       "unit": "milliseconds",
       "counting": "Default allowance for the fixed runner verify specimen, shared by reservation acquisition and the execution reply wait.",
       "effect": "Overall expiry reports xpc_timeout with the captured submission state. Acquisition may stop earlier at its attempt bound. Expiry after invocation does not establish nonexecution or cancel host work; worker/validator budgets remain separate.",
-      "control": "Flag `--timeout-ms` on `runner verify`.",
-      "route": "none",
+      "control": "Flag `--timeout-ms` on `runner verify` accepts zero and uses one millisecond for it.",
+      "route": "verify_timeout",
       "sources": [
         {
-          "path": "controller/src/runner_commands.rs",
-          "symbol": "RUNNER_VERIFY_DEFAULT_TIMEOUT_MS"
+          "path": "controller/src/interface/run_args.rs",
+          "symbol": "pub const fn default_ms"
         },
         {
           "path": "runner/Clients/PWRunnerClient/PWRunnerClientSession.swift",
@@ -961,7 +961,7 @@
       "counting": "One absolute monotonic deadline per policy delivery starting immediately after spawn; partial writes and interrupted calls do not restart it. Actor delivery is also capped by the remaining aggregate setup allowance.",
       "effect": "Expiry closes the input pipe and enters host cleanup with policy_transfer_timeout and policy_transfer_deadline; no write errno is invented. The worker, reaching EOF, publishes the count it read beside the host's expected length and refuses a different length before compiling; an observed refusal takes worker-failure precedence.",
       "control": "Fixed; internal driver controls may shorten it.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/CWorker.swift",
@@ -999,7 +999,7 @@
       "counting": "Elapsed monotonic wait after successful policy delivery and readiness-pipe setup, capped for an actor by remaining setup allowance.",
       "effect": "Expiry can leave `runner_subprocess.ready_byte_received: false` while the run continues.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/CWorker.swift",
@@ -1031,7 +1031,7 @@
       "counting": "Elapsed monotonic publication wait for ordinary execution, starting after the readiness wait and excluding synchronous validator collection. Actor execution uses actor_execution_allowance instead.",
       "effect": "Expiry can yield `runner_timeout` with partial evidence and reported cleanup results.",
       "control": "Flag `--worker-timeout-ms` of `policy-witness test-input run`, a test control, replaces the ordinary default with a floor of 50 ms and no ceiling. It does not change the actor schedule allowance. `policy-witness run` has no flag for this value.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/CWorkerRequestPlanning.swift",
@@ -1069,7 +1069,7 @@
       "counting": "Minimum ordinary worker publication-wait allowance selected by the test control `--worker-timeout-ms` of `policy-witness test-input run`; zero and negative overrides select this floor.",
       "effect": "An override below this value is clamped before the ordinary worker input is built. Actor scheduling uses its own fixed allowance.",
       "control": "Fixed; a larger supplied override is used without a ceiling.",
-      "route": "none",
+      "route": "inventory",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/CWorkerRequestPlanning.swift",
@@ -1095,7 +1095,7 @@
       "counting": "One aggregate elapsed monotonic allowance starting before authority-region preparation and ending at setup disposition, including launches, policy delivery and readiness. Remaining setup caps each subwait.",
       "effect": "An actor whose setup is unresolved at expiry is stopped and reported `setup_timeout`; independent actors keep their own dispositions.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerActors.swift",
@@ -1131,7 +1131,7 @@
       "counting": "One elapsed monotonic allowance for the complete serial actor schedule after setup, excluding synchronous validator collection; not one allowance per actor.",
       "effect": "Expiry ends the current visit (`arrival_timeout` or `completion_timeout`) and cancels the remaining schedule; every earlier publication is retained.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerActors.swift",
@@ -1173,7 +1173,7 @@
       "counting": "One aggregate allowance for validator planning and synchronous collection across all actor phases. This is the actor counterpart of phase_collection_wait, not an additional pool.",
       "effect": "Exhaustion marks later phases `budget_exhausted`; earlier collections are retained.",
       "control": "Flag `--validator-total-timeout-ms` of `policy-witness test-input run`, a test control, can reduce it to at least 1 millisecond. `policy-witness run` has no flag for this value.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerActors.swift",
@@ -1203,7 +1203,7 @@
       "counting": "The worker's wait from a visit's arrival to the host's release of that visit's ordinal.",
       "effect": "Expiry refuses the visit with a published timing failure, as the single-worker release wait does.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerActors.swift",
@@ -1239,7 +1239,7 @@
       "counting": "Each worker custody-acknowledgement or transfer-answer wait uses sampled continuous time; each host recipient-acknowledgement wait uses elapsed monotonic time, also capped by remaining schedule allowance.",
       "effect": "Expiry is a transport observation (`timeout` custody or a `host_timeout`/`recipient_timeout` transfer status), never a native result.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "controller/tools/pw_probe_runner/pw_authority_region.h",
@@ -1275,7 +1275,7 @@
       "counting": "One absolute continuous-clock cutoff shared by all actors, calculated before setup. Parked waits, collection and system sleep advance this clock.",
       "effect": "An already-past cutoff refuses before policy reading; a worker that observes expiry at a checked activation, release or exchange wait reports a timing failure. Native calls and final cleanup can outlast it.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerActors.swift",
@@ -1311,7 +1311,7 @@
       "counting": "Elapsed monotonic wait for an unreaped worker after the host stores an exit request.",
       "effect": "Expiry requests `SIGKILL`. Termination and reap failures remain reported.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/CWorker.swift",
@@ -1343,7 +1343,7 @@
       "counting": "Sampled continuous time for each phase release after the worker arrives, converted once before application to a ceiling tick allowance. Continuous time includes system sleep.",
       "effect": "Expiry records the phase index and milliseconds and prevents its actions. An unusable sample, an earlier rejected sample or an unrepresentable plan exclusion records a local timing refusal with its reason instead; neither invents a native result or errno. Earlier published phase evidence remains.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "controller/tools/pw_probe_runner/pw_worker_timing.h",
@@ -1445,7 +1445,7 @@
       "counting": "Minimum deadline proposed from the test control `--validator-io-timeout-ms` of `policy-witness test-input run`.",
       "effect": "Smaller supplied values propose 50 ms; the reply mirrors the supplied value. The remaining aggregate collection allowance caps the effective deadline, including below this floor.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "inventory",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/CWorkerRequestPlanning.swift",
@@ -1471,7 +1471,7 @@
       "counting": "Default elapsed monotonic deadline for one phase’s query delivery and verdict collection, capped by the remaining aggregate collection allowance.",
       "effect": "Received verdicts survive an I/O timeout; cleanup results remain reported.",
       "control": "Flag `--validator-io-timeout-ms` of `policy-witness test-input run`, a test control, changes the proposed deadline, floored at 50 ms without a ceiling. The aggregate remainder can cap the effective deadline below that floor. `policy-witness run` has no flag for this value.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/ValidatorClient.swift",
@@ -1503,7 +1503,7 @@
       "counting": "Elapsed monotonic wait for validator exit after collection closes. Subsequent termination and final reap can overrun it.",
       "effect": "Expiry requests `SIGKILL`. Termination and reap failures remain reported.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/ValidatorClient.swift",
@@ -1535,7 +1535,7 @@
       "counting": "Continuous time after successful spawn, limited by the remaining `exec_attempt_budget`.",
       "effect": "Expiry fails the attempt while preserving any observed natural exit code. An unusable sample or unrepresentable child deadline ends observation as a local timing fault with no errno. Cleanup results remain reported; an observed leader exit does not establish that every descendant stopped.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "controller/tools/pw_probe_runner/pw_worker_timing.h",
@@ -1573,7 +1573,7 @@
       "counting": "Continuous time from each worker origin before setup, shared by that worker's exec steps. Includes setup and intervening work; excludes acknowledged release waits and, for actors, accepted parked activation waits. This per-worker budget is separate from the global actor schedule allowance.",
       "effect": "Exhaustion refuses a later spawn with `exec_failed` and `ETIMEDOUT`, no `child_pid` and no sandbox attribution. An unusable sample refuses spawn with no errno, or after spawn records a local timing fault beside any native error; after a rejected sample, later spawns are refused. Blocking spawn and non-exec operations may outlast this allowance.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "controller/tools/pw_probe_runner/pw_worker_timing.h",
@@ -1615,7 +1615,7 @@
       "counting": "Continuous-time allowance to confirm an exec child's exit after observation ends.",
       "effect": "Expiry, an unusable sample or a wait error leaves reaping unconfirmed and supplies no invented exit status; an unusable clock still permits the immediate exit check. Failed group termination leaves only an immediate exit check. This is not a total cleanup runtime limit.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "controller/tools/pw_probe_runner/pw_worker_timing.h",
@@ -1646,12 +1646,12 @@
       "unit": "milliseconds",
       "counting": "One absolute client allowance, including helper launch/stdin delivery, reservation acquisition and the execution reply wait. Direct helper invocation starts after reading input.",
       "effect": "Overall expiry reports xpc_timeout with the captured submission state. Acquisition may stop earlier at its attempt bound. Expiry after invocation does not establish nonexecution or cancel host work; worker/validator budgets remain separate.",
-      "control": "Flag `--timeout-ms`, floored at 1 ms; values above this default are permitted.",
-      "route": "none",
+      "control": "Flag `--timeout-ms` on `run` requires a positive millisecond count.",
+      "route": "run_timeout",
       "sources": [
         {
-          "path": "controller/src/run_flow.rs",
-          "symbol": "DEFAULT_TIMEOUT_MS"
+          "path": "controller/src/interface/run_args.rs",
+          "symbol": "pub const fn default_ms"
         },
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerAPI.swift",
@@ -1697,7 +1697,7 @@
       "counting": "Nominal wait for a removed BYOXPC service to disappear from launchd. The cleanup observation records the service checks and the wait.",
       "effect": "A service still listed at expiry retains its cleanup record with a warning; a later `runner remove` continues recovery.",
       "control": "Fixed. No wait when the removal issued no bootout.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "controller/src/runner_manager.rs",
@@ -1735,7 +1735,7 @@
       "counting": "Requested delay between service observations after this removal call successfully boots out a service that remains present.",
       "effect": "Each delay is charged to the nominal teardown allowance; absence, an unknown observation or budget exhaustion ends polling.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "inventory",
       "sources": [
         {
           "path": "controller/src/runner_manager.rs",
@@ -1767,7 +1767,7 @@
       "counting": "`ThrottleInterval` in every launchd plist that `runner install` generates. The host exits after each specimen and launchd starts the job at most once per interval; the wait is counted from the previous launch, not from the previous exit.",
       "effect": "The setting controls launch pacing, not a guaranteed request-delivery time. Without the key launchd uses its ten-second default. Acquisition reaching an occupied or retiring host can retry without sending the specimen.",
       "control": "Fixed in the generated plist. An installed plist can be edited by hand after `runner remove` and a fresh install; the registry's plist hash then differs and removal reports the ownership disagreement.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "controller/src/runner_manager.rs",
@@ -2420,7 +2420,7 @@
       "counting": "Cumulative monotonic planning and collection time across ordinary phases. Actor form uses the single actor_collection_allowance pool. Remaining allowance caps each validator I/O deadline; cleanup and scheduling can overrun it.",
       "effect": "After exhaustion, subsequent predictions are unavailable; the worker can still execute released attempts.",
       "control": "Flag `--validator-total-timeout-ms` of `policy-witness test-input run`, a test control, can reduce it to at least 1 millisecond. `policy-witness run` has no flag for this value.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/CWorkerRequestPlanning.swift",
@@ -3322,7 +3322,7 @@
       "counting": "Requested unused lease, capped by the host; the client requests no more than its remaining allowance.",
       "effect": "Expiry or owner disconnect retires the unused host. Submission checks expiry atomically and an old timer cannot terminate execution.",
       "control": "Fixed. No renewal.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerTransport.swift",
@@ -3354,7 +3354,7 @@
       "counting": "Maximum wait for one reserve reply, also bounded by the original overall client deadline.",
       "effect": "Expiry abandons and invalidates that connection; acquisition may continue without submitting a specimen.",
       "control": "Fixed per-attempt ceiling.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerTransport.swift",
@@ -3415,14 +3415,18 @@
       "title": "Reservation retry delay",
       "value": 100,
       "unit": "milliseconds",
-      "counting": "Minimum delay between a failed/occupied attempt and another connection, within the remaining allowance.",
-      "effect": "No delay after a successful grant. Scheduling may take longer; neither waiting nor progress renews the deadline.",
-      "control": "Fixed minimum.",
-      "route": "none",
+      "counting": "Requested delay before reconnecting after abandoned acquisition, capped by the remaining client allowance rounded up to milliseconds.",
+      "effect": "A callback can run later. At the original deadline the client stops without opening another connection. A grant requires no retry.",
+      "control": "Fixed retry interval, shortened by the remaining allowance.",
+      "route": "inventory",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerTransport.swift",
           "symbol": "retryDelayMs"
+        },
+        {
+          "path": "runner/Clients/PWRunnerClient/PWRunnerClientSession.swift",
+          "symbol": "schedule(min(PWRunnerTransportLimits.retryDelayMs"
         }
       ],
       "checks": [
@@ -3746,7 +3750,7 @@
       "counting": "Maximum wait before a dependent phase, additionally capped by the remaining execution allowance.",
       "effect": "Expiry leaves the dependent phase unactivated and cancels the remaining schedule. A later cleanup reap does not satisfy the expired gate.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "timing",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerActors.swift",
@@ -4272,7 +4276,7 @@
       "counting": "Minimum aggregate collection allowance for either execution form.",
       "effect": "Zero and negative validator_total_timeout_ms overrides select this floor before phase planning. The remaining aggregate allowance still controls whether a validator is invoked.",
       "control": "Fixed; larger overrides are capped at the owning execution form's aggregate collection allowance.",
-      "route": "none",
+      "route": "inventory",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/CWorkerRequestPlanning.swift",

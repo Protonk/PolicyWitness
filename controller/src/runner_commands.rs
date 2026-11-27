@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 
 use crate::app_layout::{BUNDLE_UNENTITLED_WORKER_REL, BUNDLE_VALIDATOR_REL, BUNDLE_WORKER_REL};
 use crate::bundle::read_bundle_info;
+use crate::interface::run_args::Timeout;
 use crate::interface::runner::{RunnerForm, Selector};
 use crate::interface::runner_kind::Reader;
 use crate::json_contract;
@@ -95,7 +96,7 @@ fn runner_usage() -> String {
                 " --bundle <path-to-xpc-bundle> [--kind byoxpc] [{service} <name>] [--scope user|system] [--identity <codesign-id>] [--entitlements <plist>] [--allow-adhoc] [--env KEY=VALUE] [--skip-bootstrap]"
             ),
             RunnerForm::Status => format!(" {selection}"),
-            RunnerForm::Verify => format!(" {selection} [--timeout-ms <n>]"),
+            RunnerForm::Verify => format!(" {selection} [{}]", Timeout::Verify.usage()),
             RunnerForm::Remove => format!(" {selection} [--skip-bootout]"),
             RunnerForm::List | RunnerForm::Validate | RunnerForm::Reconcile => String::new(),
         };
@@ -548,13 +549,6 @@ fn cmd_runner_status(args: &[OsString]) -> Result<i32, String> {
     Ok(0)
 }
 
-/// `runner verify` is meant to be a fast health check — most integrators call
-/// it defensively in teardown loops where a 4-minute default (the value used
-/// by `policy-witness run`) hangs the wrapper when the agent is gone. Keep
-/// the default short; callers waiting on a real cold-spawn can pass
-/// `--timeout-ms` explicitly.
-const RUNNER_VERIFY_DEFAULT_TIMEOUT_MS: u64 = 5_000;
-
 /// The fixed verification specimen: an allow-all policy with no probe steps.
 fn verify_request() -> Value {
     json!({
@@ -592,7 +586,7 @@ fn project_verify_typed_reply(runner_result: Option<&PWRunnerRunResult>) -> (Opt
 
 fn cmd_runner_verify(args: &[OsString]) -> Result<i32, String> {
     let mut selector = RecordSelector::default();
-    let mut timeout_ms: u64 = RUNNER_VERIFY_DEFAULT_TIMEOUT_MS;
+    let mut timeout_ms: u64 = Timeout::Verify.default_ms();
 
     let mut idx = 0;
     while idx < args.len() {
@@ -600,18 +594,13 @@ fn cmd_runner_verify(args: &[OsString]) -> Result<i32, String> {
             idx += 2;
             continue;
         }
-        let arg = args[idx].to_string_lossy();
-        match arg.as_ref() {
-            "--timeout-ms" => {
-                let value = args
-                    .get(idx + 1)
-                    .and_then(|s| s.to_string_lossy().parse::<u64>().ok())
-                    .ok_or_else(|| "invalid value for --timeout-ms".to_string())?;
-                timeout_ms = value.max(1);
-                idx += 2;
-            }
-            _ => return Err(format!("unknown argument: {arg}")),
+        if args[idx] != Timeout::SPELLING {
+            return Err(format!("unknown argument: {}", args[idx].to_string_lossy()));
         }
+        timeout_ms = Timeout::Verify
+            .parse(args.get(idx + 1))
+            .ok_or_else(|| format!("invalid value for {}", Timeout::SPELLING))?;
+        idx += 2;
     }
 
     let (_, registry) = load_registry_or_default()?;
@@ -652,7 +641,11 @@ fn cmd_runner_verify(args: &[OsString]) -> Result<i32, String> {
             }
             crate::run_flow::ReplyAdmission::Admitted => {
                 let (pid, outcome) = project_verify_typed_reply(runner_result.as_ref());
-                let code = if outcome == "finished" { 0 } else { 1 };
+                let code = if outcome == crate::interface::result::Label::Finished.spelling() {
+                    0
+                } else {
+                    1
+                };
                 (pid, outcome, code, None)
             }
         };
@@ -1009,7 +1002,7 @@ mod verify_tests {
         assert_eq!(owned[0]["id"], "runner_verify_wait");
         assert_eq!(
             owned[0]["value"].as_u64(),
-            Some(RUNNER_VERIFY_DEFAULT_TIMEOUT_MS)
+            Some(Timeout::Verify.default_ms())
         );
         assert_eq!(owned[0]["unit"], "milliseconds");
     }

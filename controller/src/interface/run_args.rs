@@ -10,11 +10,51 @@ enumerated!(
     }
 );
 
+/// The same millisecond operand has a different default and zero rule on each command.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Timeout {
+    Run,
+    Verify,
+}
+
+impl Timeout {
+    pub const SPELLING: &'static str = "--timeout-ms";
+    pub const OPERAND: &'static str = "<n>";
+
+    pub const fn default_ms(self) -> u64 {
+        match self {
+            Self::Run => 240_000,
+            Self::Verify => 5_000,
+        }
+    }
+
+    pub const fn minimum_input(self) -> u64 {
+        match self {
+            Self::Run => 1,
+            Self::Verify => 0,
+        }
+    }
+
+    pub fn parse(self, argument: Option<&std::ffi::OsString>) -> Option<u64> {
+        let value = argument?.to_str()?.parse::<u64>().ok()?;
+        (value >= self.minimum_input()).then(|| value.max(1))
+    }
+
+    pub fn usage(self) -> String {
+        format!("{} {}", Self::SPELLING, Self::OPERAND)
+    }
+
+    #[allow(dead_code)] // Only the build-time card and inventory read this label.
+    pub fn default_label(self) -> String {
+        format!("default {} ms", self.default_ms())
+    }
+}
+
 /// What follows an option.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Value {
-    /// A decimal count of milliseconds; a value below `min` is refused.
-    Milliseconds { min: u64 },
+    /// A decimal count of milliseconds governed by the command.
+    Milliseconds(Timeout),
     /// A word this reader of the runner-kind vocabulary admits.
     Kind(Reader),
 }
@@ -27,7 +67,7 @@ pub struct RunOptionDef {
 impl RunOption {
     pub const fn def(self) -> RunOptionDef {
         let (spelling, value) = match self {
-            RunOption::TimeoutMs => ("--timeout-ms", Value::Milliseconds { min: 1 }),
+            RunOption::TimeoutMs => (Timeout::SPELLING, Value::Milliseconds(Timeout::Run)),
             RunOption::RunnerMode => ("--runner-mode", Value::Kind(Reader::RunOption)),
         };
         RunOptionDef { spelling, value }

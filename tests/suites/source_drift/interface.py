@@ -63,6 +63,15 @@ class InterfaceInventoryTests(receipts.TestCase):
             self.assertIn(expected, result.stderr)
             self.assertEqual(fixture_inputs.snapshot(root), before, 'a refusal changed the checkout')
 
+    def test_guide_reference_requires_one_published_heading(self):
+        for replacement, diagnostic in [('## Other wait', 'missing timing section'),
+                                        ('## Which wait ended?\n\n## Which wait ended?', '2 sections titled')]:
+            with self.subTest(replacement=replacement):
+                root = self.fixture()
+                guide = root / 'docs/PolicyWitness.md'
+                guide.write_text(guide.read_text().replace('## Which wait ended?', replacement))
+                self.refused(root, diagnostic)
+
     def test_current_copies(self):
         result = self.command(ROOT, '--check')
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -135,7 +144,7 @@ class InterfaceInventoryTests(receipts.TestCase):
             data['result']['derived']['rows_sharing_outputs'].pop()
 
         def cards(data):
-            self.entry(data, 'run.option.timeout_ms')['cards'] = ['run']
+            self.entry(data, 'run.option.timeout_ms')['cards'] = []
 
         def newline(data):
             data['cards']['result']['text'] += '\n'

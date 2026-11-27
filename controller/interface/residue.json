@@ -116,7 +116,7 @@
       ]
     },
     "referenced_by_no_card": {
-      "count": 41,
+      "count": 40,
       "members": [
         "command.test_input",
         "command.version",
@@ -130,7 +130,6 @@
         "run.control.worker_post_apply_kill_signal",
         "run.control.worker_pre_ready_hang_ms",
         "run.control.worker_timeout_ms",
-        "run.option.timeout_ms",
         "run.request_path",
         "run.terminator",
         "run.unknown_flag",
@@ -211,6 +210,7 @@
     "example.document",
     "example.document.extension",
     "example.name.extension",
+    "guide.timing",
     "result.admission_refusal",
     "result.admitted_finished",
     "result.admitted_other",
@@ -250,6 +250,7 @@
     "runner.selector.id",
     "runner.selector.service_name",
     "runner.unknown_form",
+    "runner.verify.option.timeout_ms",
     "runner_kind.byoxpc@install_option",
     "runner_kind.byoxpc@registry",
     "runner_kind.byoxpc@request_selector",

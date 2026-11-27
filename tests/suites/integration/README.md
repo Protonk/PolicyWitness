@@ -36,9 +36,10 @@ Rust integration tests that exercise the CLI contract against a built app.
   addresses a card headed by that line, every option and word on the `run`
   card passes argument admission, and the `example` card's lines are the
   phases and attempts of the emitted specimen.
+- The timeout on each card is followed through the effective client argv and the Swift transport capture with the option omitted, explicit and zero. An isolated registry names an absent Mach service for verify. A direct client input-read failure exposes its ordinary default without opening a connection.
 - Help printed by the Cargo-built binary, which has no bundle around it, with
   no `HOME`, an absent or unwritable `HOME`, an absent registry and malformed
-  or non-UTF-8 tails, is byte-identical to the bundled binary's, with status 0
+  or non-UTF-8 tails, matches the bundled card with documentation references resolved for each binary’s stamp, with status 0
   and an empty stderr. The system does not run a copy of the bundle's signed
   executable outside its bundle, so that copy is not the specimen.
 - In a copy of the controller package, a changed interface definition and a
