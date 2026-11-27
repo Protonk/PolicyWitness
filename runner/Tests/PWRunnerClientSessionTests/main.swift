@@ -148,13 +148,15 @@ func runClientSessionControls() throws -> Int {
         f.advance(100); try check(f.connections.count == 2, "reacquire after cadence")
         old.respond("granted"); try check(old.submissions == 0, "timed-out grant cannot execute")
         f.connections[1].respond("granted"); f.connections[1].submissionReply?(true, Data())
-        try check(f.frame.attempts[0].error?.reason == "rpc_timeout", "retain RPC timeout")
+        try check(f.frame.attempts[0].outcome == "timeout" &&
+            f.frame.attempts[0].error?.reason == "rpc_timeout", "retain reserve timeout and its cause")
     }
     try test("attempt ceiling and absolute deadline independently bound acquisition") {
         let f = SessionFixture(); f.onReserve = { $0.respond("occupied") }; f.start(timeout: 60_000)
         f.advance(60_000)
         try check(f.connections.count == 256, "literal attempt bound")
-        try check(f.frame.acquisition_stop == "attempt_limit" && f.frame.terminal == "acquisition_failed", "attempt exhaustion terminal")
+        try check(f.frame.acquisition_stop == "attempt_limit" && f.frame.terminal == "acquisition_failed" &&
+            f.frame.submission.state == "not_invoked", "attempt exhaustion before submission")
         try check(f.connectionTimes.enumerated().allSatisfy { $0.element == 1_000_000_000 + UInt64($0.offset) * 100_000_000 }, "cadence observed for every attempt")
         let short = SessionFixture(); short.onReserve = { $0.respond("occupied") }; short.start(timeout: 250)
         short.advance(250)
