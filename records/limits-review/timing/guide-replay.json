@@ -1,0 +1,320 @@
+{
+  "build": {
+    "commit": "a1ee6ae72e045f0614ea74a5491d216159c05b29",
+    "contract": "development:2241c19ce672beb9939caf719b15526c52e07d69f5462cbb257cf7a24aea3b26",
+    "describe": "v0.3.8-30-ga1ee6ae7",
+    "number": "1706",
+    "version": "0.3.8"
+  },
+  "guide_sha256": "9025821e85395eab545ba129db15ca656ed446cbb7f1c1111158a59571673e5a",
+  "card": [
+    "PolicyWitness.md \u2014 Which wait ended?",
+    "Local: docs/PolicyWitness.md#which-wait-ended"
+  ],
+  "finished": {
+    "started_at_unix_ms": 1795751963369,
+    "ended_at_unix_ms": 1795751963428,
+    "elapsed_ms": 59,
+    "started_continuous_ns": 868027588300375,
+    "ended_continuous_ns": 868027638767208,
+    "timeout_ms": 240000,
+    "read_hex": "66697273740a",
+    "exhausted_phases": [],
+    "envelope_sha256": "c58f964ef15f58feb109bcde8c10e776ed2e807a672e927f410c218b61f42008"
+  },
+  "stamp_controls": {
+    "missing-start": {
+      "stamps": {
+        "ended_at_unix_ms": 5
+      },
+      "stdout": ""
+    },
+    "missing-end": {
+      "stamps": {
+        "started_at_unix_ms": 3
+      },
+      "stdout": ""
+    },
+    "reversed": {
+      "stamps": {
+        "started_at_unix_ms": 9,
+        "ended_at_unix_ms": 2
+      },
+      "stdout": "-7\n"
+    }
+  },
+  "collection_floor": {
+    "cli": {
+      "normalized_outcome": "validator_unavailable",
+      "exit_code": 1
+    },
+    "phase": {
+      "phase_id": "main",
+      "collection_status": "budget_exhausted"
+    },
+    "has_validator": false,
+    "read_hex": "66697273740a",
+    "attempt": {
+      "result_source": "worker",
+      "rc": 0
+    },
+    "envelope_sha256": "8ee4f1308654dd0010847a3c107238c6e503a47c2a05eb76340a9df0d54cee18"
+  },
+  "delayed_create": {
+    "outcome": "xpc_timeout",
+    "submission": "invoked",
+    "exists_after_return": false,
+    "later_hex": "78",
+    "envelope_sha256": "6727226aa6bbe094696e889a06f7a0c28878542afff159b187939080b8daf4d9"
+  },
+  "profile_capacity": {
+    "policy_sha256": "a9bcd847d47a007d60f2ed00c15a432cd5af89c063039bdd568a059a2f89a743",
+    "compile": {
+      "stage": "compile",
+      "ok": true,
+      "error": null
+    },
+    "cli": {
+      "normalized_outcome": "bad_request",
+      "exit_code": 1
+    },
+    "admission": {
+      "actual": 262144,
+      "field": "policy.sbpl_source",
+      "maximum": 262143,
+      "origin": "runner_host",
+      "unit": "utf8_bytes"
+    }
+  },
+  "actor_collection": {
+    "envelope_sha256": "d77b3d2e3ac33f4fe12c9f8ce843ff1df70f845a8e2b736e73bc9dad968f5461",
+    "cli": {
+      "normalized_outcome": "validator_no_reply",
+      "exit_code": 1
+    },
+    "first_phase": "Alice",
+    "first_verdict": {
+      "step_id": "Alice",
+      "rc": 0,
+      "operation": "io_hang"
+    },
+    "second_phase": "Bob",
+    "collection_status": "budget_exhausted",
+    "second_has_validator": false,
+    "attempt": {
+      "rc": 0,
+      "result_source": "worker"
+    },
+    "content_hex": "706861736520737461626c65207769746e6573730a"
+  },
+  "exec_deadlines": {
+    "envelope_sha256": "2b2d98744b8e1485b28ce4cbc954e32ad6f39c36da96d67b97a763743b001398",
+    "cli": {
+      "normalized_outcome": "finished",
+      "exit_code": 0
+    },
+    "steps": [
+      {
+        "step": "sleep-0",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 57365,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 57365,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-1",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 57369,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 57369,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-2",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 57371,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 57371,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-3",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 57384,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 57384,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-4",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 57410,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 57410,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-5",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 57411,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 57411,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-6",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 57742,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 57742,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-7",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 57823,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 57823,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-8",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 58266,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 58266,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-9",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 58372,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 58372,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-10",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 58498,
+        "deadline_kind": "child",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 58498,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-11",
+        "rc": -1,
+        "errno": null,
+        "result_source": "worker",
+        "child_pid": 58605,
+        "deadline_kind": "plan",
+        "leader_exit_observed": false,
+        "reap": {
+          "last_wait": {
+            "rc": 58605,
+            "status": 9
+          },
+          "stop_reason": "reaped"
+        }
+      },
+      {
+        "step": "sleep-12",
+        "rc": -1,
+        "errno": 60,
+        "result_source": "worker",
+        "outcome": "exec_failed",
+        "child_pid": 0
+      }
+    ],
+    "trailing_read_hex": "66697273740a"
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "summary": {
+    "run_id": "20261127T033700Z_5ace2139",
+    "cases": {
+      "pass": 99
+    },
+    "integrity": {
+      "unchanged": true,
+      "valid_before": true
+    },
+    "before_manifest_sha256": "48ddd65a7efeedd2a7a09b928f31e9dfbe62a75d73f33ff597ab02ea32518b63",
+    "after_manifest_sha256": "48ddd65a7efeedd2a7a09b928f31e9dfbe62a75d73f33ff597ab02ea32518b63",
+    "executable_sha256": "d235753392b33c4c8ab1fed7c0f7b80fa4530e6b9f47dedaebf598e667cd5433",
+    "commit": "a1ee6ae72e045f0614ea74a5491d216159c05b29",
+    "contract": "development:2241c19ce672beb9939caf719b15526c52e07d69f5462cbb257cf7a24aea3b26",
+    "run_directory": "timing-039-audited"
+  },
+  "artifacts_sha256": {
+    "runner_unit/pwrunner_core_unit_executable/artifacts/pwrunner_core_tests.log": "c5f4419075a3c50638c922f1926004b9bd6ef2ed05138a8b94478be75ce2d745",
+    "runner_unit/client_session_controls/artifacts/controls/execution/stdout": "10ab84fc4fb3cd212e17f7126142fa5db4d9a73b0abc4eab3ce4f98f529cca1d",
+    "unit/rust.unit/artifacts/cargo-test-bins.log": "9df76ca6a3bebc5085e2c80a1e69717bece03a0aaf1e86b031842eb90b5916e7",
+    "runner_unit/actor_handoff_mutations/artifacts/controls/c_baseline/run.log": "66f708048bfa3e01033925e57132e2104e090e20dfe7e7b7ee8250a4ad5cb733",
+    "runner_unit/pwrunner_core_unit_executable/artifacts/policy-transfer-timeout-envelope.json": "7446ef1a7e31f5c35560299aba5f399273fe7b35a7f574939a8ba562f190a549",
+    "runner_unit/pwrunner_core_unit_executable/artifacts/policy-transfer-refused-envelope.json": "efa4c588e37f8f5e84c2d0e318bc03c9b2dfcac2a773c1083b82dadd2d1f8684",
+    "runner_unit/pwrunner_core_unit_executable/artifacts/worker-clock-phase2-expiry-envelope.json": "5abd7fa7cbaebe38a9e6afcb669c9e4ac1cfb5d1f8657e7588359edc92262438",
+    "runner_unit/pwrunner_core_unit_executable/artifacts/actor-review-reader-controls.json": "b5b2fa2d33a5e5028fb82330b28aab051a84a740e7b355639b64bda03b4e9dc8",
+    "runner_c_worker_harness/activation_cutoff_past/artifacts/result.json": "542c253038824aec021a1882342107729eebe6b03d7c0f0c2b7b3b4135effc31",
+    "runner_c_worker_harness/activation_withheld_cutoff/artifacts/result.json": "86cf9607502dd2313c4ff19c732716e4f545dc42c9efb807090b555c65234f93",
+    "runner_c_worker_harness/exec_control_states/artifacts/production/run/stdout": "e7302b50ee22b4525117ad783ea355b4057cfa2b109597235ffd598480877cfb",
+    "witness_contract/phases/artifacts/aggregate/run.json": "61d1f9886603022c062b849ca032f03fa4cf47a67d328b09bc3ee7e408adcdbb"
+  },
+  "observations": {
+    "host_and_worker_controls": {
+      "path": "runner_unit/pwrunner_core_unit_executable/artifacts/pwrunner_core_tests.log",
+      "passed_assertions": [
+        "ok   lease limits, connection binding and terminal owner actions",
+        "ok   service expiry rearms early callbacks and cannot retire execution",
+        "ok   a ready byte that never arrives ends the wait at its allowance",
+        "ok   termination gate timeout cannot be repaired by final cleanup",
+        "ok   an exhausted execution allowance never activates an already prepared actor",
+        "ok   collection is excluded once but post-collection work can exhaust the release allowance",
+        "ok   the shared lifetime cutoff ends parked and released waits with published timing failures",
+        "ok   late application remains observed after setup timed out without permitting its phases",
+        "ok   exit waits that always time out end the grace by exhaustion and SIGKILL at the allowance",
+        "ok   surviving validator cannot publish after collection closes and worker proceeds",
+        "ok   proceed_wait_expire: collection held beyond expiry, late release retains verdict and cannot revive"
+      ]
+    },
+    "transport_controls": {
+      "path": "runner_unit/client_session_controls/artifacts/controls/execution/stdout",
+      "passed_assertions": [
+        "ok reservation RPC timeout abandons only acquisition",
+        "ok attempt ceiling and absolute deadline independently bound acquisition",
+        "ok retry requests the lesser delay and resamples the original deadline",
+        "ok late host result and error cannot beat an overdue timer"
+      ]
+    },
+    "launchd_controls": {
+      "path": "unit/rust.unit/artifacts/cargo-test-bins.log",
+      "passed_assertions": [
+        "test runner_manager::tests::bootout_waits_out_launchd_teardown_within_the_budget ... ok",
+        "test runner_manager::tests::documented_throttle_interval ... ok"
+      ]
+    },
+    "source_transfer": {
+      "path": "runner_unit/actor_handoff_mutations/artifacts/controls/c_baseline/run.log",
+      "passed_assertions": [
+        "late transfer answer kept with its own request",
+        "outbound publication remains immutable across timeout, next issue and worker cleanup"
+      ]
+    },
+    "policy_transfer_timeout": {
+      "path": "runner_unit/pwrunner_core_unit_executable/artifacts/policy-transfer-timeout-envelope.json",
+      "outcome": "runner_timeout",
+      "policy_transfer_timeout": {
+        "budget_ms": 100,
+        "bytes_expected": 200011,
+        "bytes_written": 65536,
+        "elapsed_ms": 101
+      },
+      "grace_end": "exhausted",
+      "reaped": true,
+      "termination_request": {
+        "rc": 0,
+        "signal": 9
+      },
+      "worker_policy_read": null
+    },
+    "policy_transfer_refused": {
+      "path": "runner_unit/pwrunner_core_unit_executable/artifacts/policy-transfer-refused-envelope.json",
+      "outcome": "runner_failed",
+      "policy_transfer_timeout": {
+        "budget_ms": 100,
+        "bytes_expected": 43,
+        "bytes_written": 28,
+        "elapsed_ms": 100
+      },
+      "grace_end": "reaped_during_grace",
+      "reaped": true,
+      "termination_request": null,
+      "worker_policy_read": {
+        "bytes_expected": 43,
+        "bytes_received": 28
+      }
+    },
+    "phase_release": {
+      "path": "runner_unit/pwrunner_core_unit_executable/artifacts/worker-clock-phase2-expiry-envelope.json",
+      "phases": [
+        {
+          "phase_id": "first",
+          "proceed_set": true,
+          "proceed_observed": true
+        },
+        {
+          "phase_id": "second",
+          "proceed_set": false,
+          "proceed_observed": false
+        }
+      ],
+      "failure": {
+        "code": 8,
+        "detail": 60000,
+        "index": 1,
+        "native_kind": 0,
+        "operation": 11
+      }
+    },
+    "late_setup": {
+      "path": "runner_unit/pwrunner_core_unit_executable/artifacts/actor-review-reader-controls.json",
+      "case": "late-setup",
+      "actors": [
+        {
+          "actor_id": "A",
+          "setup_status": "unapplied_declared",
+          "application": {
+            "basis": "unapplied_declaration",
+            "state": "not_requested"
+          }
+        },
+        {
+          "actor_id": "B",
+          "setup_status": "setup_timeout",
+          "application": {
+            "basis": "applied_publication",
+            "state": "observed"
+          }
+        },
+        {
+          "actor_id": "C",
+          "setup_status": "setup_timeout",
+          "application": {
+            "basis": "worker_not_launched",
+            "state": "not_attempted"
+          }
+        }
+      ],
+      "visits": [
+        {
+          "phase_id": "b_before",
+          "arrival_observed": false,
+          "collection_status": "not_reached",
+          "completion_observed": false
+        },
+        {
+          "phase_id": "b_consume",
+          "arrival_observed": false,
+          "collection_status": "not_reached",
+          "completion_observed": false
+        },
+        {
+          "phase_id": "b_redelegate",
+          "arrival_observed": false,
+          "collection_status": "not_reached",
+          "completion_observed": false
+        },
+        {
+          "phase_id": "b_cleanup",
+          "arrival_observed": false,
+          "collection_status": "not_reached",
+          "completion_observed": false
+        }
+      ]
+    },
+    "activation_cutoff_past": {
+      "path": "runner_c_worker_harness/activation_cutoff_past/artifacts/result.json",
+      "cutoff_set": 1,
+      "policy_read_published": 0,
+      "activation_observed": 0,
+      "applied": false,
+      "phase_completed": 0,
+      "exit_code": 12,
+      "failure": {
+        "operation": 12,
+        "code": 15,
+        "detail": 1,
+        "native_kind": 0,
+        "errno_present": 0
+      }
+    },
+    "activation_withheld_cutoff": {
+      "path": "runner_c_worker_harness/activation_withheld_cutoff/artifacts/result.json",
+      "cutoff_set": 1,
+      "policy_read_published": 1,
+      "activation_observed": 0,
+      "applied": true,
+      "phase_completed": 0,
+      "exit_code": 0,
+      "failure": {
+        "operation": 13,
+        "code": 15,
+        "detail": 0,
+        "native_kind": 0,
+        "errno_present": 0
+      }
+    },
+    "native_exec": {
+      "child_deadline": {
+        "path": "runner_c_worker_harness/exec_control_states/artifacts/production/run/stdout",
+        "case": "child_deadline",
+        "last_native_call_to_waitpid": [
+          "waitpid",
+          12345,
+          1,
+          12345,
+          0,
+          1,
+          9,
+          0
+        ]
+      },
+      "eof_live_leader": {
+        "path": "runner_c_worker_harness/exec_control_states/artifacts/production/run/stdout",
+        "case": "eof_live_leader",
+        "last_native_call_to_waitpid": [
+          "waitpid",
+          12345,
+          1,
+          12345,
+          0,
+          1,
+          9,
+          0
+        ]
+      },
+      "exit_between_collection_and_reap": {
+        "path": "runner_c_worker_harness/exec_control_states/artifacts/production/run/stdout",
+        "case": "exit_between_collection_and_reap",
+        "last_native_call_to_waitpid": [
+          "waitpid",
+          12345,
+          1,
+          12345,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "signal_success_pending_reap": {
+        "path": "runner_c_worker_harness/exec_control_states/artifacts/production/run/stdout",
+        "case": "signal_success_pending_reap",
+        "last_native_call_to_waitpid": [
+          "waitpid",
+          12345,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "final_eintr_local_deadline": {
+        "path": "runner_c_worker_harness/exec_control_states/artifacts/production/run/stdout",
+        "case": "final_eintr_local_deadline",
+        "last_native_call_to_waitpid": [
+          "waitpid",
+          12345,
+          1,
+          -1,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "ordinary_phases": {
+      "path": "witness_contract/phases/artifacts/aggregate/run.json",
+      "cli": {
+        "normalized_outcome": "validator_no_reply",
+        "exit_code": 1
+      },
+      "phases": [
+        {
+          "phase_id": "p0",
+          "collection_status": "collected",
+          "has_validator": true
+        },
+        {
+          "phase_id": "p1",
+          "collection_status": "budget_exhausted",
+          "has_validator": false
+        },
+        {
+          "phase_id": "p2",
+          "collection_status": "budget_exhausted",
+          "has_validator": false
+        }
+      ],
+      "attempts": [
+        {
+          "phase_id": "p0",
+          "rc": 0,
+          "result_source": "worker"
+        },
+        {
+          "phase_id": "p1",
+          "rc": 0,
+          "result_source": "worker"
+        },
+        {
+          "phase_id": "p2",
+          "rc": 0,
+          "result_source": "worker"
+        }
+      ]
+    }
+  },
+  "isolated_controls": {
+    "retry_guard": {
+      "source": "runner/Clients/PWRunnerClient/PWRunnerClientSession.swift",
+      "change": "Remove the remainingMs(now) > 0 guard only from beginAttempt().",
+      "source_sha256": "2d0e133e10b8296a22792e008dc8419192339e77afcd5823401e0b80979a875f",
+      "mutated_source_sha256": "d39282b381246467551efe68c3c47ec4526a311804cb239ddf82d81057932f07",
+      "test_sha256": "5fcb74f4cff4105428c0831d021f610faf4dcd11627066cb01e3cb8cdcffc677",
+      "exit_code": 1,
+      "stdout": "ok occupied acquisition retries on a new connection and submits once\n",
+      "stderr": "client session control failed: ControlFailure(message: \"expiry before another connection\")\n"
+    },
+    "recipient_wait": {
+      "fixture": "records/limits-review/timing/recipient-wait.swift",
+      "fixture_sha256": "0b612714b434a84dfe6505cb6f210e0f19ca8d919472f8c49da5e5c30cc25906",
+      "owner_sha256": "b52a25eda327dda98218ccfe6f6ba7586d851602dafeb8164614a04180f64f9a",
+      "result": [
+        "recipient_ack=true wait=acknowledged budget_ms=10 host_answer=1",
+        "recipient_ack=false wait=deadline budget_ms=10 host_answer=4"
+      ]
+    },
+    "signed_verify_default_replay": {
+      "source_commit": "8414779b064e5cb6f3eaf5e3a095a6a5b25eb276",
+      "mutation": "verify_timeout_default",
+      "reader_commit": "69dd2d91b6fe772a01c8bca41b02c5677cea273c",
+      "reader_sha256": "5d0ad025fea729089bb9e4101c9a60f5cdcfeba6ce3fccb23acc4a9740eb9c7e",
+      "control": {
+        "build_contract": "development:c5c2e3c1cb7104615ece05d3220eb31dabd64e31841c684d75b27215f882f045",
+        "cli_sha256": "8f040d0f30e46a93a7a2f626ba5beab3c9f4db4c1f09aeede2e915ec012d0a6b",
+        "cli_observations": {
+          "run-omitted": {
+            "stdout_sha256": "5ca8bb0c66de63489a0e6d3a4d206d0157e178622ce0570f161c4d727019679e",
+            "exit_code": 0,
+            "argv_timeout_ms": 240000,
+            "transport_timeout_ms": 240000
+          },
+          "runner-omitted": {
+            "stdout_sha256": "473ac6235a6b3885b3a1acfdb44fd0213a6c936c1c042f83cdbc420565bf703a",
+            "exit_code": 1,
+            "argv_timeout_ms": 5000,
+            "transport_timeout_ms": 5000
+          },
+          "run-explicit": {
+            "stdout_sha256": "cc8554785ef0775c5df6057c5a6dafe4930a1fb2b2958d20f1c3a2e927c38886",
+            "exit_code": 0,
+            "argv_timeout_ms": 1700,
+            "transport_timeout_ms": 1700
+          },
+          "runner-explicit": {
+            "stdout_sha256": "53a57441e86c8c35d800ff9e837963fa206b13e7f6f2ca16c22e835ae29ed0bc",
+            "exit_code": 1,
+            "argv_timeout_ms": 1700,
+            "transport_timeout_ms": 1700
+          },
+          "runner-zero": {
+            "stdout_sha256": "0dbb5e234b3b06113dde276ca88a118d359eed7065e630c7e243c1d0c8c70906",
+            "exit_code": 1,
+            "argv_timeout_ms": 1,
+            "transport_timeout_ms": 1
+          },
+          "run-zero": {
+            "stdout_sha256": "b72691959aa57b158ecf4d2cbb4260ae4818c154a954371cff4b9473456ab4cd",
+            "exit_code": 2,
+            "error": "invalid value for --timeout-ms",
+            "runner_client": null
+          }
+        },
+        "run_card": "default 240000 ms",
+        "runner_card": "default 5000 ms",
+        "direct": {
+          "frame_sha256": "db94e048b0c90c408b5bc390b616c1cdc0136aab3a0a0278ca9159db87a0a79a",
+          "request_sha256": "924978634ed6f391937b4ad203ce20c8d031d7d3ca110c8b8030b7e8fdb3b772",
+          "terminal": "runner_reply",
+          "submission": "invoked",
+          "timeout_ms": 240000
+        }
+      },
+      "mutant": {
+        "build_contract": "development:ccd99bcd3c2eba427008bd0a53acdc29e73becf508abfdaf49e65c15eec71da1",
+        "cli_sha256": "121e26b57841a2c09649c17d107703360822e8109de921250ab5cc0fc7bf2c9f",
+        "cli_observations": {
+          "run-omitted": {
+            "stdout_sha256": "bb2c86a53509a45c6bf3f92a2ff56aab90e310210bdd9144d9f99f21f35fce5a",
+            "exit_code": 0,
+            "argv_timeout_ms": 240000,
+            "transport_timeout_ms": 240000
+          },
+          "runner-omitted": {
+            "stdout_sha256": "1bc6c0654706b34beed1c8d6cb090eabe3ed37b6660fd99e24798e9d356e750e",
+            "exit_code": 1,
+            "argv_timeout_ms": 6001,
+            "transport_timeout_ms": 6001
+          },
+          "run-explicit": {
+            "stdout_sha256": "272bad1a83253b1547cfe14b83657f6382bc8d2e5465ffa08335f6456d8c94d5",
+            "exit_code": 0,
+            "argv_timeout_ms": 1700,
+            "transport_timeout_ms": 1700
+          },
+          "runner-explicit": {
+            "stdout_sha256": "54adc5424de4f5806bb555af608ca2908133f00cb5c80a81abc7173cf3803ae1",
+            "exit_code": 1,
+            "argv_timeout_ms": 1700,
+            "transport_timeout_ms": 1700
+          },
+          "runner-zero": {
+            "stdout_sha256": "602f3ec760faf7ba0cee8ff68708b95cd072995cece97843f0b2cc76d62c55b7",
+            "exit_code": 1,
+            "argv_timeout_ms": 1,
+            "transport_timeout_ms": 1
+          },
+          "run-zero": {
+            "stdout_sha256": "d98abb30bd4a1a3340ef9ee9e7343240fb9aa10c5383aa8b42ed24911b7f7d2b",
+            "exit_code": 2,
+            "error": "invalid value for --timeout-ms",
+            "runner_client": null
+          }
+        },
+        "run_card": "default 240000 ms",
+        "runner_card": "default 6001 ms",
+        "direct": {
+          "frame_sha256": "7b57e24a1b35bb4c5185dd45025deecd5a6cbb4b5d1a435e11129ae1093f6419",
+          "request_sha256": "242e1905a33f4be004483f6cb3a2bec1cd5894438c8f83d6dfe07b77b38e79be",
+          "terminal": "runner_reply",
+          "submission": "invoked",
+          "timeout_ms": 240000
+        }
+      }
+    }
+  }
+}

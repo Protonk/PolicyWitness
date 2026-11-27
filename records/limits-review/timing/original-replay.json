@@ -1,0 +1,285 @@
+{
+  "build": {
+    "commit": "8414779b064e5cb6f3eaf5e3a095a6a5b25eb276",
+    "contract": "development:c5c2e3c1cb7104615ece05d3220eb31dabd64e31841c684d75b27215f882f045"
+  },
+  "guide_sha256": "523dd24c042a9b2ec7d18451dac3058ac8f39a798c66f2e951332b0753e45e32",
+  "scope": "Selected fields from the original signed development replay and its contemporaneous filesystem observation. SHA-256 values identify the source bytes. Development run directories can be pruned.",
+  "finished": {
+    "started_at_unix_ms": 1795746369011,
+    "ended_at_unix_ms": 1795746369043,
+    "started_continuous_ns": 862433234864125,
+    "ended_continuous_ns": 862433263761958,
+    "timeout_ms": 240000,
+    "envelope_sha256": "9f56d63fa127dc527e664da727dd29a0ed07023f5ee5ed704c0785f89af7bb01",
+    "read_hex": "66697273740a"
+  },
+  "delayed_create": {
+    "cli": {
+      "normalized_outcome": "xpc_timeout",
+      "exit_code": 1
+    },
+    "submission": "invoked",
+    "original_filesystem_sample": {
+      "after_return": "absent",
+      "later_file_hex": "78"
+    },
+    "envelope_sha256": "f8cfa312baf24552ba6f2f622101bdcc1200140f4161baa2416064d349b4fd00"
+  },
+  "validator_trials": {
+    "actor-pool-2/result.json": {
+      "sha256": "bf59e4ba73ceda11d6b7a03645c31d90c83907df674c4f5d7b5547d024f3a27d",
+      "cli": {
+        "normalized_outcome": "validator_no_reply",
+        "exit_code": 1
+      },
+      "requested": {
+        "validator_total_timeout_ms": 400
+      },
+      "production_max_ms": 30000,
+      "first": {
+        "phase_id": "Alice",
+        "collection_status": "collected",
+        "stdout_collection_stop": "deadline",
+        "read_error": "read(verdicts): exceeded 399 ms I/O deadline; wrote 151 of 151 probe bytes; drained 239 stdout bytes",
+        "probe_bytes_written": 151,
+        "probe_bytes_expected": 151,
+        "verdict": {
+          "step_id": "Alice",
+          "rc": 0
+        }
+      },
+      "second": {
+        "phase_id": "Bob",
+        "collection_status": "budget_exhausted",
+        "has_validator": false,
+        "rc": 0,
+        "result_source": "worker",
+        "content_hex": "74776f20726561646572730a"
+      }
+    },
+    "io-floor-300.json": {
+      "sha256": "65dc617faa34e078847ded6653f4ad955b8e215d3a3d91b14fcbdb4c57aed9f4",
+      "cli": {
+        "normalized_outcome": "validator_no_reply",
+        "exit_code": 1
+      },
+      "requested": {
+        "validator_io_timeout_ms": 5,
+        "validator_total_timeout_ms": 300
+      },
+      "production_max_ms": 30000,
+      "first": {
+        "phase_id": "Alice",
+        "collection_status": "collected",
+        "stdout_collection_stop": "deadline",
+        "read_error": "read(verdicts): exceeded 50 ms I/O deadline; wrote 151 of 151 probe bytes; drained 239 stdout bytes",
+        "probe_bytes_written": 151,
+        "probe_bytes_expected": 151,
+        "verdict": {
+          "step_id": "Alice",
+          "rc": 0
+        },
+        "exit_grace_wait": {
+          "budget_ms": 1000,
+          "clock_fault": false,
+          "elapsed_ms": 1003,
+          "stop": "exhausted"
+        },
+        "termination_request": {
+          "rc": 0,
+          "signal": 9
+        },
+        "reaped": true
+      },
+      "second": {
+        "phase_id": "Bob",
+        "collection_status": "budget_exhausted",
+        "has_validator": false,
+        "rc": 0,
+        "result_source": "worker",
+        "content_hex": "74776f20726561646572730a"
+      }
+    },
+    "io-floor-40.json": {
+      "sha256": "5b7996e0058903e60eabdf612efe861f81221c6ad97a6dd40e5dc1b053e288da",
+      "cli": {
+        "normalized_outcome": "validator_no_reply",
+        "exit_code": 1
+      },
+      "requested": {
+        "validator_io_timeout_ms": 5,
+        "validator_total_timeout_ms": 40
+      },
+      "production_max_ms": 30000,
+      "first": {
+        "phase_id": "Alice",
+        "collection_status": "collected",
+        "stdout_collection_stop": "deadline",
+        "read_error": "read(verdicts): exceeded 39 ms I/O deadline; wrote 151 of 151 probe bytes; drained 239 stdout bytes",
+        "probe_bytes_written": 151,
+        "probe_bytes_expected": 151,
+        "verdict": {
+          "step_id": "Alice",
+          "rc": 0
+        },
+        "exit_grace_wait": {
+          "budget_ms": 1000,
+          "clock_fault": false,
+          "elapsed_ms": 1003,
+          "stop": "exhausted"
+        },
+        "termination_request": {
+          "rc": 0,
+          "signal": 9
+        },
+        "reaped": true
+      },
+      "second": {
+        "phase_id": "Bob",
+        "collection_status": "budget_exhausted",
+        "has_validator": false,
+        "rc": 0,
+        "result_source": "worker",
+        "content_hex": "74776f20726561646572730a"
+      }
+    }
+  },
+  "worker_floor": {
+    "requested": 0,
+    "sentinel_wait": {
+      "budget_ms": 50,
+      "clock_fault": false,
+      "elapsed_ms": 52,
+      "excluded_ms": 2,
+      "stop": "sentinel_deadline"
+    },
+    "poll_stop_reason": "sentinel_deadline",
+    "grace_end": "reaped_during_grace",
+    "reaped": true,
+    "sha256": "9965346fb0dd9003b91f5d41ac80b5b7db3d403934717e4e97c01fc4c13cd303"
+  },
+  "verify_mutation": {
+    "build_source_commit": "8414779b064e5cb6f3eaf5e3a095a6a5b25eb276",
+    "reader_commit": "69dd2d91b6fe772a01c8bca41b02c5677cea273c",
+    "patch_id": "verify_timeout_default",
+    "control": {
+      "build": {
+        "commit": "8414779b064e5cb6f3eaf5e3a095a6a5b25eb276",
+        "contract": "development:c5c2e3c1cb7104615ece05d3220eb31dabd64e31841c684d75b27215f882f045"
+      },
+      "direct": {
+        "returncode": 0,
+        "arguments": [
+          "run",
+          "com.policywitness.policy-witness.PWRunner",
+          "request.json"
+        ],
+        "request_sha256": "924978634ed6f391937b4ad203ce20c8d031d7d3ca110c8b8030b7e8fdb3b772",
+        "frame_sha256": "d2fdcb7223a89e60f7869ddf693fb68532027b9716aa0ff252cb195a1c0944ca",
+        "terminal": "runner_reply",
+        "submission": "invoked",
+        "timeout_ms": 240000
+      },
+      "cli": {
+        "run-omitted": {
+          "stdout_sha256": "9d4603247f342e64723dcf2e46b6763db19732ea16fdcbaef1b4c368a54d7090",
+          "cli_exit": 0,
+          "argv_timeout_ms": 240000,
+          "transport_timeout_ms": 240000,
+          "card_timeout_line": "default 240000 ms"
+        },
+        "runner-omitted": {
+          "stdout_sha256": "27cc7dc8f9f0777308df2ed5a02743d1dc1a5240bd58a490e335631ada119504",
+          "cli_exit": 1,
+          "argv_timeout_ms": 5000,
+          "transport_timeout_ms": 5000,
+          "card_timeout_line": "default 5000 ms"
+        },
+        "run-explicit": {
+          "stdout_sha256": "269edcc6ffac40412cd63b0738d0d6cb1bb9b2ec34a5cf9caa571c1199ad9868",
+          "cli_exit": 0,
+          "argv_timeout_ms": 1700,
+          "transport_timeout_ms": 1700
+        },
+        "runner-explicit": {
+          "stdout_sha256": "c99ba3e5283351267e8c365f4ffe5ac776c63d21a100987b6c37abc03e26a54c",
+          "cli_exit": 1,
+          "argv_timeout_ms": 1700,
+          "transport_timeout_ms": 1700
+        },
+        "run-zero": {
+          "stdout_sha256": "9e0739ad962a3551059e52613417980d0547cf77646d6903becf9b0a85deac27",
+          "cli_exit": 2,
+          "error": "invalid value for --timeout-ms",
+          "runner_client": null
+        },
+        "runner-zero": {
+          "stdout_sha256": "eef7093d89f49e3790dfef1bdf9882dbb933ae5d2fd61d4899a66bff7ab1ccf7",
+          "cli_exit": 1,
+          "argv_timeout_ms": 1,
+          "transport_timeout_ms": 1
+        }
+      }
+    },
+    "mutant": {
+      "build": {
+        "commit": "8414779b064e5cb6f3eaf5e3a095a6a5b25eb276",
+        "contract": "development:ccd99bcd3c2eba427008bd0a53acdc29e73becf508abfdaf49e65c15eec71da1"
+      },
+      "direct": {
+        "returncode": 0,
+        "arguments": [
+          "run",
+          "com.policywitness.policy-witness.PWRunner",
+          "request.json"
+        ],
+        "request_sha256": "242e1905a33f4be004483f6cb3a2bec1cd5894438c8f83d6dfe07b77b38e79be",
+        "frame_sha256": "6757c3f81e2e4bda582e0f45f757f61c4f15c34867e16395dc93366380baf32a",
+        "terminal": "runner_reply",
+        "submission": "invoked",
+        "timeout_ms": 240000
+      },
+      "cli": {
+        "run-omitted": {
+          "stdout_sha256": "52b2811fe8a5dd60728261974550d2a312452708273317fd13366968b7bdd37c",
+          "cli_exit": 0,
+          "argv_timeout_ms": 240000,
+          "transport_timeout_ms": 240000,
+          "card_timeout_line": "default 240000 ms"
+        },
+        "runner-omitted": {
+          "stdout_sha256": "dd0f61c6021581c0da1aef837983b4b7c5db717247f2f8c33371769d16bc8eea",
+          "cli_exit": 1,
+          "argv_timeout_ms": 6001,
+          "transport_timeout_ms": 6001,
+          "card_timeout_line": "default 6001 ms"
+        },
+        "run-explicit": {
+          "stdout_sha256": "2f1db85887141d396f4a422a5e1d79881326d30031eead983202bef9dcd0bc2e",
+          "cli_exit": 0,
+          "argv_timeout_ms": 1700,
+          "transport_timeout_ms": 1700
+        },
+        "runner-explicit": {
+          "stdout_sha256": "133cebf445665fcf4ff728164730df45aa49bf5575c8869f31a5296b8ca4bec8",
+          "cli_exit": 1,
+          "argv_timeout_ms": 1700,
+          "transport_timeout_ms": 1700
+        },
+        "run-zero": {
+          "stdout_sha256": "830a97d141bb2e6c2eecde2bc37bb80e87d07b50a1bcf7c14c4ad53e52aba6c9",
+          "cli_exit": 2,
+          "error": "invalid value for --timeout-ms",
+          "runner_client": null
+        },
+        "runner-zero": {
+          "stdout_sha256": "bb6a12a1ded6a103bd09b329d601b79a4f5b94ca00336ed13c422acfd9ee22e7",
+          "cli_exit": 1,
+          "argv_timeout_ms": 1,
+          "transport_timeout_ms": 1
+        }
+      }
+    }
+  }
+}
