@@ -77,6 +77,8 @@ Review the whole mix for repeated explanations, overloaded cards and decisions t
 
 ## Publish the selected routes
 
+For the policy-source pilot, carry the worker's capacity through admission, receipt readers and the published inventory. Extend the signed reader check from the refusal to the admission table. [Policy-source capacity plan](POLICY-SOURCE-CAPACITY-PLAN.md)
+
 Keep the routing decision with each limit in [limits.json](limits.json). Extend the [limits generator](generate_limits.py) to validate that metadata and render **Where users find it** in each of the five inventory tables. Use a specific destination a reader can follow, such as a guide heading, a help invocation or a result field with its containing path. Use **Inventory only** when the reference is the sole route. Keep drafts and deferred additions in the review record. Enter a new destination in the column when it works in the same revision. Preserve each row's counting rule, consequence, control and supporting checks.
 
 Regenerate LIMITS through its owner, run `tests/lib/python.sh docs/generate_limits.py --check` and exercise `source_drift/limits_documentation`. Check that every row has a disposition and that every advertised route resolves. Then start at the user's actual field, flag or outcome on the staged app and try the decision promised by each selected change. Run changed guide examples with their fixtures and compare the observed refusal or effect with independent expectations. Test the route to the full reference from the release materials. [Generator and guide workflow](AGENTS.md#editing-limits-and-the-published-guide) · [Interface verification](../tests/CHANGE-VERIFICATION.md#interface-definitions-and-help-cards)
