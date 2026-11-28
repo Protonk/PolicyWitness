@@ -1,0 +1,335 @@
+{
+  "scope": "Signed local development builds. The counts and digests below summarize disposable captures. The production selection is the union of the two owner selections. The resized maxima were exercised in a separate checkout.",
+  "comparisons": [
+    {
+      "selection": "policy source production",
+      "source": "31c81ca4ebd6dfdf6a4cbb20bab291bae5b38101",
+      "case_outcomes": {
+        "pass": 99
+      }
+    },
+    {
+      "selection": "policy source resize",
+      "source": "28423a3626c56850be55000f7242c43ac1d173ed",
+      "case_outcomes": {
+        "pass": 10
+      }
+    },
+    {
+      "selection": "retention production",
+      "source": "7d9be61b541033fe06c5f6a96a153d0dc56c5a70",
+      "case_outcomes": {
+        "fail": 1,
+        "pass": 101
+      },
+      "failed_cases": [
+        "runner_unit/host_setup_oracle_sensitivity"
+      ]
+    },
+    {
+      "selection": "retention production isolated oracle rerun",
+      "source": "7d9be61b541033fe06c5f6a96a153d0dc56c5a70",
+      "case_outcomes": {
+        "pass": 1
+      }
+    },
+    {
+      "selection": "retention first resize",
+      "source": "b1d9bc415e0944c53cd4704f1ef69bef634499eb",
+      "case_outcomes": {
+        "fail": 1,
+        "pass": 101
+      },
+      "failed_cases": [
+        "source_drift/limits_documentation"
+      ]
+    },
+    {
+      "selection": "retention drift fixture correction",
+      "source": "afdfaebeb6c38684b084ca9e2556f58aa9d201d1",
+      "case_outcomes": {
+        "pass": 11
+      }
+    },
+    {
+      "selection": "retention repeated resize",
+      "source": "06d4525e73d143dfdd519a9a4aa1a7c21856d8a7",
+      "case_outcomes": {
+        "pass": 102
+      }
+    }
+  ],
+  "projection_repair": {
+    "commit": "dcda0de3440d9ee58ec5588c20b222288f993e8a",
+    "control": "A continued Swift + 1 expression is refused, including across a comment. The limits check preserves its inputs."
+  },
+  "refresh": {
+    "production_second_refresh": "no tracked changes",
+    "resize_authored_files": [
+      "controller/tools/pw_probe_runner/pw_probe_runner_abi.h",
+      "runner/Sources/PWRunnerCore/PWRunnerTransport.swift"
+    ],
+    "stale_checks": [
+      "policy_source",
+      "reply_retention",
+      "generate_limits"
+    ],
+    "stale_checks_exit": 1,
+    "initial_edit_sha256": "0a0e60926b0b6d5eafe5be80cf5a2fe9b9e9ee54dd4e0cc1430bbdf8eb925edd",
+    "first_and_repeat_diff_sha256": "9b8df09ae79a9eb50e6d1889795c99af36d468d4c00c0c4db6259bda8dce74c7",
+    "manual_repairs": 0
+  },
+  "builds": {
+    "production": {
+      "source": "2df4643429e294c44ccd7f834ad59d6c07d9cfb9",
+      "build_contract": "development:3e258ed31f00bddcfd5efce8fa04e2084032cafc5292071e5a0dc399f17a6ea0",
+      "zip_sha256": "1d541baeb456f76cc064517cd6f9fdac32267fcd13739cc420f941e882b90756",
+      "run_id": "20261128T153921Z_4ded92a1",
+      "case_ids": [
+        "blackbox_e2e/checker_controls",
+        "failure_boundaries/admission",
+        "failure_boundaries/fallback_helper",
+        "failure_boundaries/validator_association",
+        "failure_boundaries/validator_control_characters",
+        "failure_boundaries/validator_empty_step_id",
+        "failure_boundaries/validator_frames",
+        "failure_boundaries/validator_overlong_request",
+        "failure_boundaries/validator_removed_target",
+        "integration/cli.integration",
+        "preflight/build_entry_controls",
+        "runner_abi_layout/c_swift_layout_agreement",
+        "runner_c_worker_harness/abi_mismatch_refused",
+        "runner_c_worker_harness/activation_cancel_while_parked",
+        "runner_c_worker_harness/activation_cutoff_past",
+        "runner_c_worker_harness/activation_greater_ordinal",
+        "runner_c_worker_harness/activation_named_ordinal",
+        "runner_c_worker_harness/activation_under_deny_default",
+        "runner_c_worker_harness/activation_withheld_cutoff",
+        "runner_c_worker_harness/actor_operations",
+        "runner_c_worker_harness/arm_wait_controls",
+        "runner_c_worker_harness/authority_binding",
+        "runner_c_worker_harness/bare_deny_default",
+        "runner_c_worker_harness/clock_arithmetic",
+        "runner_c_worker_harness/compile_failure",
+        "runner_c_worker_harness/create_allow",
+        "runner_c_worker_harness/exec_attempt_budget_remainder",
+        "runner_c_worker_harness/exec_attempt_budget_sequence",
+        "runner_c_worker_harness/exec_control_states",
+        "runner_c_worker_harness/exec_pipes_per_attempt",
+        "runner_c_worker_harness/exec_setup_post_apply_denied",
+        "runner_c_worker_harness/exec_stream_counts",
+        "runner_c_worker_harness/first_touch_after_apply",
+        "runner_c_worker_harness/fresh_write",
+        "runner_c_worker_harness/happy_default_allow",
+        "runner_c_worker_harness/max_slots_deny_default",
+        "runner_c_worker_harness/max_slots_proceed",
+        "runner_c_worker_harness/native_clock",
+        "runner_c_worker_harness/native_pause_controls",
+        "runner_c_worker_harness/param_count_overflow_refused",
+        "runner_c_worker_harness/params_round_trip",
+        "runner_c_worker_harness/policy_at_capacity",
+        "runner_c_worker_harness/policy_capacity_plus_one_refused",
+        "runner_c_worker_harness/policy_empty_expected",
+        "runner_c_worker_harness/policy_empty_short_refused",
+        "runner_c_worker_harness/policy_expectation_out_of_range_refused",
+        "runner_c_worker_harness/policy_nul_refused",
+        "runner_c_worker_harness/policy_overdelivered_refused",
+        "runner_c_worker_harness/policy_overflow_refused",
+        "runner_c_worker_harness/policy_truncated_prefix",
+        "runner_c_worker_harness/policy_utf8_bytes",
+        "runner_c_worker_harness/policy_whole_submission",
+        "runner_c_worker_harness/policy_zero_expected_refused",
+        "runner_c_worker_harness/prepared_unset_refused",
+        "runner_c_worker_harness/proceed_before_applied",
+        "runner_c_worker_harness/proceed_delayed_observed_quiescence",
+        "runner_c_worker_harness/proceed_expiry_release_boundary",
+        "runner_c_worker_harness/proceed_late_after_expiry",
+        "runner_c_worker_harness/proceed_never_set",
+        "runner_c_worker_harness/proceed_precedence",
+        "runner_c_worker_harness/proceed_under_bare_deny_default",
+        "runner_c_worker_harness/proceed_wait_budget_long",
+        "runner_c_worker_harness/proceed_wait_budget_short",
+        "runner_c_worker_harness/proceed_without_host_release",
+        "runner_c_worker_harness/sigkill_fallback",
+        "runner_c_worker_harness/step_count_overflow_refused",
+        "runner_c_worker_harness/sysctl_read_capacity",
+        "runner_c_worker_harness/terminal_erasure",
+        "runner_c_worker_harness/terminal_exit_without_request",
+        "runner_c_worker_harness/unapplied_actor_reads",
+        "runner_c_worker_harness/unapplied_under_deny_default",
+        "runner_c_worker_harness/unlink_allow",
+        "runner_c_worker_harness/unlink_deny",
+        "runner_unit/actor_handoff_mutations",
+        "runner_unit/build_receipt_controls",
+        "runner_unit/client_session_controls",
+        "runner_unit/exec_reader_mutations",
+        "runner_unit/host_setup_controls",
+        "runner_unit/host_setup_oracle_sensitivity",
+        "runner_unit/launch_descriptor_controls",
+        "runner_unit/pwrunner_core_unit_executable",
+        "runner_unit/reaped_ack_mutation",
+        "runner_unit/service_admission_controls",
+        "runner_unit/sleep_record_controls",
+        "source_drift/architecture_documentation",
+        "source_drift/build_contracts",
+        "source_drift/build_documentation",
+        "source_drift/direct_python_start",
+        "source_drift/footprint_documentation",
+        "source_drift/generator_contract",
+        "source_drift/interface_inventory",
+        "source_drift/limits_documentation",
+        "source_drift/markdown_reader",
+        "source_drift/porcelain_codec",
+        "source_drift/runner_source_manifests_agree",
+        "unit/rust.byoxpc_reds",
+        "unit/rust.disposition_reds",
+        "unit/rust.fmt",
+        "unit/rust.unit",
+        "witness_contract/footprint_observer_controls",
+        "witness_contract/response_footprint",
+        "witness_contract/response_footprint_controls",
+        "witness_contract/worker_sparse_failure"
+      ],
+      "automatic_dependencies": [],
+      "case_outcomes": {
+        "pass": 103
+      },
+      "run_summary_sha256": "364b9e34eb1085a051ec9b644f728c905179ae8e27298a2dbe64970857d779ac",
+      "artifacts_manifest_sha256": "d81ea438abe32ea641bdd9a9df1790e2bd47a2175af858fcf104f0996602e014",
+      "policy": {
+        "exact_fit": {
+          "bytes_expected": 262143,
+          "bytes_received": 262143
+        },
+        "utf8_exact_fit": {
+          "bytes_expected": 262143,
+          "bytes_received": 262143
+        },
+        "one_over": {
+          "actual": 262144,
+          "field": "policy.sbpl_source",
+          "maximum": 262143,
+          "origin": "runner_host",
+          "unit": "utf8_bytes"
+        },
+        "indexed_field": "actors.1.sandbox.policy.sbpl_source",
+        "help_exit": 2,
+        "inventory_destination": "Local: docs/LIMITS.md#specimen-admission",
+        "published_capacity": "262,143 UTF-8 bytes",
+        "packaged_compiler_accepted_same_one_over_input": true,
+        "compiler_input_sha256": "a9bcd847d47a007d60f2ed00c15a432cd5af89c063039bdd568a059a2f89a743"
+      },
+      "reply_retention": {
+        "constructed_whole": {
+          "input_bytes": 96468992,
+          "bytes_received": 96468992,
+          "bytes_retained": 96468992,
+          "truncated": false
+        },
+        "constructed_one_over": {
+          "input_bytes": 96468993,
+          "bytes_received": 96468993,
+          "bytes_retained": 96468992,
+          "truncated": true
+        },
+        "constructed_invalid_retained_count": 96468993,
+        "whole_capture_admission": "accepted by Rust and Python",
+        "one_over_outcome": "runner_reply_truncated",
+        "invalid_count_admission": "malformed in Rust and Python",
+        "retained_prefix_sha256": "10b67fa8ee2fae031099a1588159edc74aa0b67ffcfa87bf9899353643109382",
+        "maximal_capture": {
+          "encoded_bytes": 96864233,
+          "frame_limit": 134217728,
+          "stdout_limit": 285212672
+        },
+        "ordinary_signed_reply": {
+          "bytes_received": 7882,
+          "bytes_retained": 7882,
+          "truncated": false
+        }
+      }
+    },
+    "resize": {
+      "source": "06fed27b6c21d0f9d1e5c837ba9e10f9a4e4c929",
+      "build_contract": "development:62cfcccdea0684189de2bd24b63ce5ed43ebaeb05f723158fd2ac6334b00bffe",
+      "zip_sha256": "6718faab2e928df8a709d4c194d5fd2c86bb1916a93e017ce62fc169fc8b5940",
+      "run_id": "20261128T154147Z_c349aaba",
+      "case_ids": [
+        "blackbox_e2e/checker_controls",
+        "failure_boundaries/admission",
+        "preflight/build_entry_controls",
+        "runner_abi_layout/c_swift_layout_agreement",
+        "runner_c_worker_harness/policy_at_capacity",
+        "runner_c_worker_harness/policy_capacity_plus_one_refused",
+        "runner_c_worker_harness/policy_expectation_out_of_range_refused",
+        "runner_c_worker_harness/policy_overflow_refused",
+        "runner_unit/pwrunner_core_unit_executable",
+        "source_drift/limits_documentation",
+        "unit/rust.unit",
+        "witness_contract/footprint_observer_controls",
+        "witness_contract/response_footprint",
+        "witness_contract/response_footprint_controls"
+      ],
+      "automatic_dependencies": [
+        "witness_contract/footprint_observer_controls"
+      ],
+      "case_outcomes": {
+        "pass": 14
+      },
+      "run_summary_sha256": "913f7c5850174f275dcdedc6e8c89522a7be14050f1e739db722ebf965d428a1",
+      "artifacts_manifest_sha256": "47bbbbd18a5126cb4ebdd84f6ecbdb96553c2945358d42765f5940b43dad2b42",
+      "policy": {
+        "exact_fit": {
+          "bytes_expected": 2000000,
+          "bytes_received": 2000000
+        },
+        "utf8_exact_fit": {
+          "bytes_expected": 2000000,
+          "bytes_received": 2000000
+        },
+        "one_over": {
+          "actual": 2000001,
+          "field": "policy.sbpl_source",
+          "maximum": 2000000,
+          "origin": "runner_host",
+          "unit": "utf8_bytes"
+        },
+        "indexed_field": "actors.1.sandbox.policy.sbpl_source",
+        "help_exit": 2,
+        "inventory_destination": "Local: docs/LIMITS.md#specimen-admission",
+        "published_capacity": "2,000,000 UTF-8 bytes",
+        "packaged_compiler_accepted_same_one_over_input": true,
+        "compiler_input_sha256": "680da460683b091276fd4e5f8e63c40e1bcc4c053b1bb2956ae7396591995641"
+      },
+      "reply_retention": {
+        "constructed_whole": {
+          "input_bytes": 100000000,
+          "bytes_received": 100000000,
+          "bytes_retained": 100000000,
+          "truncated": false
+        },
+        "constructed_one_over": {
+          "input_bytes": 100000001,
+          "bytes_received": 100000001,
+          "bytes_retained": 100000000,
+          "truncated": true
+        },
+        "constructed_invalid_retained_count": 100000001,
+        "whole_capture_admission": "accepted by Rust and Python",
+        "one_over_outcome": "runner_reply_truncated",
+        "invalid_count_admission": "malformed in Rust and Python",
+        "retained_prefix_sha256": "0b50d099cdce2dbf02a78e836b458163fc297b1a690d3c2aabc7404f860f5259",
+        "maximal_capture": {
+          "encoded_bytes": 100395241,
+          "frame_limit": 134217728,
+          "stdout_limit": 285212672
+        },
+        "ordinary_signed_reply": {
+          "bytes_received": 7882,
+          "bytes_retained": 7882,
+          "truncated": false
+        }
+      }
+    }
+  }
+}
