@@ -1,0 +1,1001 @@
+{
+  "scope": "Local signed development builds on one Mac, 2026-11-28. Each entry names the source revision and build contract it exercised. Trial worktrees under /private/tmp/pw-exec-audit.iDgcsH, their run directories and raw captures are disposable local output and are not in the repository. Each trial is one source edit, so a fresh checkout reproduces it with make refresh, make build and the commands below. Controlled observations come from exec-timing/edge_probe.c and signed ones from exec-timing/signed_edges.py; both print what they observe and assert nothing about which side of an allowance a build is on.",
+  "legend": {
+    "collection_stop": "1 complete, 2 deadline",
+    "deadline_kind": "0 none, 1 child, 2 plan",
+    "reap_stop": "1 reaped, 6 reap deadline",
+    "errno": "60 is ETIMEDOUT, 4 is EINTR",
+    "controlled times": "milliseconds of worker active time on the controlled counter at the 125/3 timebase"
+  },
+  "cli_timeout_audit": {
+    "base": "35568d7b5c2719aab0488f81c894ba868f134f2f",
+    "independence": "Fresh worktrees and commands. The earlier attempt's worktrees, scripts and cli-timeouts.json were not used to produce these results; the two development contracts below equal the ones that record names for the same one-arm edits.",
+    "trials": {
+      "production": "make refresh on a clean 35568d7b tree exited 0 and left git status empty.",
+      "run only": {
+        "edit": "Timeout::default_ms Run 240_000 -> 241_003",
+        "source": "f51d433ee5a87a5e50083eb43ed2ef21d09c8773",
+        "contract": "development:0f20998524c4d027ab8601cf9f0973eb25b164fdd52b8fb4ce9583476507a579",
+        "sha256": {
+          "policy_witness": "1ae71bd647329a92e644d0eaf7842b86d60b199e35c7d945b7aa80da4d5abe59",
+          "pw_probe_runner": "4ed06c8fe18203bdedcd941be5854d89487e56630791327788a22a6b75b844db"
+        },
+        "stale_check": "exit 1 naming docs/limits.json, PWRunnerAPI.swift and interface_cases.json; diff unchanged",
+        "refreshed_files": 12,
+        "shape_scalars_moved": [
+          "transport.json /reservation_limits/client_rpc_wait/value",
+          "installation.json /reservation_limits/client_rpc_wait/value"
+        ],
+        "case": {
+          "run_directory": "audit-run",
+          "run_id": "20261128T175446Z_ee5e49a3",
+          "outcomes": {
+            "pass": 1
+          },
+          "run_json_sha256": "b55566f0cd861fd89ad0bfaf3722cfa31d24b02e134b0a516d1c5114ec7863ce",
+          "cases": [
+            "integration/cli.integration"
+          ],
+          "system_sleep_ms": 0
+        },
+        "observed_ms": {
+          "run-omitted": 241003,
+          "run-explicit": 1700,
+          "runner-omitted": 5000,
+          "runner-explicit": 1700,
+          "runner-zero": 1,
+          "direct_client": 241003
+        },
+        "run_zero": "exit 2, invalid value for --timeout-ms, runner_client null"
+      },
+      "verify only": {
+        "edit": "Timeout::default_ms Verify 5_000 -> 6_001",
+        "source": "112ff86de2ef1980ce36309c46ceb2362643e995",
+        "contract": "development:1c6cce29d9e8a6f6c0c84d49f7728a9359b8178015f008314d27944a81498a94",
+        "sha256": {
+          "policy_witness": "f0e7e687f996e14abc7655ab3e947bd184731b409f7c9d5bc9574d94f314a915",
+          "pw_probe_runner": "4495c03ace49283b63b305b9ab43e27ed58a3878db7f24d5b6dcaef556b1e261"
+        },
+        "stale_check": "exit 1 naming docs/limits.json and interface_cases.json; diff unchanged",
+        "refreshed_files": 13,
+        "shape_goldens_changed": 0,
+        "case": {
+          "run_directory": "audit-verify",
+          "run_id": "20261128T175447Z_9c167d90",
+          "outcomes": {
+            "pass": 1
+          },
+          "run_json_sha256": "b988e5125b03691d6bd5983bbfded2f034cc821a37b800f668dcf86051e35a82",
+          "cases": [
+            "integration/cli.integration"
+          ],
+          "system_sleep_ms": 0
+        },
+        "observed_ms": {
+          "run-omitted": 240000,
+          "run-explicit": 1700,
+          "runner-omitted": 6001,
+          "runner-explicit": 1700,
+          "runner-zero": 1,
+          "direct_client": 240000
+        },
+        "run_zero": "exit 2, invalid value for --timeout-ms, runner_client null",
+        "elapsed": "runner verify with the omitted operand returned after 6.018 s here and 5.064 s on the run-only build"
+      }
+    },
+    "refresh_repeat": "Two refreshes gave byte-identical tracked diffs on both trials.",
+    "controls": {
+      "mixed shape": "Run edit beside a reworded client_rpc_wait effect in transport.json: make refresh exit 2 at the contract stamps naming transport.json; all 19 surface goldens byte-identical to their pre-command digests; six projected files already written (interface_cases.json, inventory.json, admission_fields.rs, LIMITS.md, limits.json, PWRunnerAPI.swift).",
+      "ungrouped digits": {
+        "description": "Both literals respelled 240000 and 5000. The stale check passed. source_drift/limits_documentation passed at 35568d7b and failed with the test file from 1a997b58.",
+        "runs": [
+          {
+            "run_directory": "audit-ungrouped-before",
+            "run_id": "20261128T175415Z_196b796c",
+            "outcomes": {
+              "fail": 1
+            },
+            "run_json_sha256": "16c745d51433a104a4dcfea2cdebedebb143f8030ff5a687e3a055fab5bd7439",
+            "cases": [
+              "source_drift/limits_documentation"
+            ],
+            "system_sleep_ms": 0
+          },
+          {
+            "run_directory": "audit-ungrouped",
+            "run_id": "20261128T175336Z_07460a63",
+            "outcomes": {
+              "pass": 1
+            },
+            "run_json_sha256": "aabbc21737968e5b4554565fa94b3096eaa05b8c7851b21a5255205be62d527b",
+            "cases": [
+              "source_drift/limits_documentation"
+            ],
+            "system_sleep_ms": 0
+          }
+        ]
+      },
+      "removed verify arm": "Stale check and make refresh both refused with 'requires both Run and Verify'; the tree held only the edit.",
+      "continued expression": "Verify => 5_000 + 1_001 on two lines: both refused with 'requires one decimal literal each'; the tree held only the edit."
+    },
+    "discrepancies": "None in the values, copies, refusals or signed observations. The earlier record counts two passing cases per trial where this audit ran the one case the plan names; its 98-case production selection was not rerun at 35568d7b, and its composition was not examined."
+  },
+  "admission": {
+    "commit": "852a007a",
+    "owner": "controller/tools/pw_probe_runner/pw_worker_timing.h",
+    "projection": "docs/exec_timing.py",
+    "copies": [
+      "docs/limits.json rows exec_child_wait, exec_attempt_budget, exec_reap_grace",
+      "the nominal margin in the exec_attempt_budget behavior text",
+      "the margin literal in LimitsContractTests.swift"
+    ],
+    "cost": {
+      "build freshness check": "reads the header as text; no compiler",
+      "refresh": "one unoptimized compile and run of worker_limits.c; the projection step took 0.61 s including a first execution",
+      "printer compile alone": "0.06-0.11 s for worker_limits.c, 0.04 s for a header-only reader, so the existing printer was kept"
+    },
+    "production": {
+      "source": "02d8e8ab10e4f2bb4b1f4f0313c9e7ad5eac8156",
+      "contract": "development:3e258ed31f00bddcfd5efce8fa04e2084032cafc5292071e5a0dc399f17a6ea0",
+      "sha256": {
+        "policy_witness": "4a0763fbb0ef477ec6d7a6d35d273a4abc7cf02122773c4e3cf4d062ac9bea0c",
+        "pw_probe_runner": "fd932deae2ca2f60ab01a7e2e14937da872a9917b438ef7832109cf575acf4ae"
+      },
+      "selection": {
+        "run_directory": "exec-timing-production",
+        "run_id": "20261128T182516Z_05f7441e",
+        "outcomes": {
+          "pass": 97
+        },
+        "run_json_sha256": "e1356aceb5ae875d68204d3bb8a99ce8444d140f20c8fb3f6766ad2317f5b205",
+        "cases": "97 cases",
+        "system_sleep_ms": 0
+      },
+      "selection_command": "tests/run.sh --suite unit --suite integration --suite source_drift --suite runner_abi_layout --suite runner_unit --suite runner_c_worker_harness --suite failure_boundaries",
+      "controlled": {
+        "compiled": {
+          "exec_attempt_budget": 115000,
+          "exec_child_wait": 10000,
+          "exec_reap_grace": 1000
+        },
+        "observations": {
+          "child_exits_at_9500": {
+            "spawns": 1,
+            "rc": 0,
+            "errno": 0,
+            "collection_stop": 1,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": 0,
+            "child_term_signal": 0,
+            "ended_at_ms": 9500
+          },
+          "child_exits_at_8500": {
+            "spawns": 1,
+            "rc": 0,
+            "errno": 0,
+            "collection_stop": 1,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": 0,
+            "child_term_signal": 0,
+            "ended_at_ms": 8500
+          },
+          "spawn_attempt_at_112999": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 2,
+            "kill_at_ms": 115000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 115000
+          },
+          "spawn_attempt_at_113000": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 2,
+            "kill_at_ms": 115000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 115000
+          },
+          "spawn_attempt_at_114000": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 2,
+            "kill_at_ms": 115000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 115000
+          },
+          "spawn_attempt_at_114999": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 2,
+            "kill_at_ms": 115000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 115000
+          },
+          "spawn_attempt_at_115000": {
+            "spawns": 0,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 0,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 0,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 115000
+          },
+          "waitable_1125_after_reap_begins": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 10000,
+            "reap_stop": 6,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 11000
+          },
+          "interrupted_until_1125": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 10000,
+            "reap_stop": 6,
+            "reap_wait_rc": -1,
+            "reap_wait_errno": 4,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 11000
+          },
+          "waitable_500_after_reap_begins": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 10000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 10500
+          },
+          "waitable_1500_after_reap_begins": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 10000,
+            "reap_stop": 6,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 11000
+          }
+        }
+      },
+      "signed": {
+        "child": {
+          "sleeps": [
+            "9.5"
+          ],
+          "elapsed_seconds": 9.556,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "00b836a50fefbfe32de132faf429726ff90c17f6425570acba124d63f98a02d2",
+          "steps": [
+            "sleep-0-9.5 pid ok errno None exit 0 signal 0 deadline None reap reaped",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        },
+        "margin": {
+          "sleeps": [
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "4",
+            "20"
+          ],
+          "elapsed_seconds": 115.061,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "34d5229cb0ead582fd0c78eb53448fc5449c47be2314457489c525031edeef00",
+          "steps": [
+            "11 x /bin/sleep 20: spawned, cut at the child deadline, SIGKILL, reaped",
+            "sleep-11-4 pid ok errno None exit 0 signal 0 deadline None reap reaped",
+            "sleep-12-20 pid exec_failed errno None exit -1 signal 9 deadline plan reap reaped",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        },
+        "replay": {
+          "sleeps": [
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20"
+          ],
+          "elapsed_seconds": 115.044,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "d9e055fc4d09c0dfb09446deeb08ed047583c6a8d2ea571b1197bd13fc44271a",
+          "steps": [
+            "11 x /bin/sleep 20: spawned, cut at the child deadline, SIGKILL, reaped",
+            "sleep-11-20 pid exec_failed errno None exit -1 signal 9 deadline plan reap reaped",
+            "sleep-12-20 no_pid exec_failed errno 60 exit -1 signal 0 deadline None reap None",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        }
+      },
+      "worker_arguments": "budget override 115000 passes the parser, 115001 exits 2 with range 1..115000; usage states default 10000 ms"
+    }
+  },
+  "rehearsals": {
+    "child": {
+      "edit": "PW_EXEC_CHILD_DEADLINE_MS_DEFAULT 10000L -> 9000L",
+      "source": "7c0e8b721b4d4726a2c1f4650d43539f6560708a",
+      "contract": "development:6bf22d4b2634fa0699a0e954fe275fb45cd82d732818ec22f7f0b831fe006db3",
+      "sha256": {
+        "policy_witness": "2d47f06d2075180cc5b17bde4933b0cc31d23424c399ee20ef11ff697f7027f3",
+        "pw_probe_runner": "a7cbb393f3c4d8fa2f067e80af5aaf2fccfd538b214a4bcee12baefe013692fa"
+      },
+      "stale_check": "exit 1: stale exec allowances in docs/limits.json",
+      "refreshed_files": 12,
+      "moved": "exec_child_wait 10000 -> 9000 in limits.json, LIMITS.md, REQUEST.md and 12-probes.surface.md (ten copies in public.json)",
+      "first_selection": {
+        "run_directory": "exec-child",
+        "run_id": "20261128T185042Z_31d1d111",
+        "outcomes": {
+          "pass": 5,
+          "unrun": 1
+        },
+        "run_json_sha256": "9493f3088dcfffc3fe3b2b1c92d77a890fa9c4571f9091cd4318d43f191432ca",
+        "cases": [
+          "runner_abi_layout/c_swift_layout_agreement",
+          "runner_c_worker_harness/clock_arithmetic",
+          "runner_c_worker_harness/exec_attempt_budget_remainder",
+          "runner_c_worker_harness/exec_attempt_budget_sequence",
+          "runner_c_worker_harness/exec_control_states",
+          "runner_unit/pwrunner_core_unit_executable"
+        ],
+        "system_sleep_ms": 0
+      },
+      "exec_control_states": {
+        "run_directory": "exec-child-control-states",
+        "run_id": "20261128T190840Z_d2986a19",
+        "outcomes": {
+          "pass": 1
+        },
+        "run_json_sha256": "7ef2da073f13e5d8d52c59a8b2f5e5c4307794a326d7b465daa8fc469fab0c40",
+        "cases": [
+          "runner_c_worker_harness/exec_control_states"
+        ],
+        "system_sleep_ms": 0
+      },
+      "controlled": {
+        "compiled": {
+          "exec_attempt_budget": 115000,
+          "exec_child_wait": 9000,
+          "exec_reap_grace": 1000
+        },
+        "observations": {
+          "child_exits_at_9500": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 9000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": 0,
+            "child_term_signal": 0,
+            "ended_at_ms": 9500
+          },
+          "child_exits_at_8500": {
+            "spawns": 1,
+            "rc": 0,
+            "errno": 0,
+            "collection_stop": 1,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": 0,
+            "child_term_signal": 0,
+            "ended_at_ms": 8500
+          },
+          "spawn_attempt_at_114000": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 2,
+            "kill_at_ms": 115000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 115000
+          },
+          "waitable_1125_after_reap_begins": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 9000,
+            "reap_stop": 6,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 10000
+          }
+        }
+      },
+      "signed": {
+        "child": {
+          "sleeps": [
+            "9.5"
+          ],
+          "elapsed_seconds": 9.051,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "3c66119c2880d0f831755b273bcfa499e3a96138f33f81e58ddbc7f80422b959",
+          "steps": [
+            "sleep-0-9.5 pid exec_failed errno None exit -1 signal 9 deadline child reap reaped",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        },
+        "replay": {
+          "sleeps": [
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20"
+          ],
+          "elapsed_seconds": 115.06,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "5968189d2e4f4600d4fbaca811bf43a16fb320cc57829f1283999c5a4124ffc1",
+          "steps": [
+            "12 x /bin/sleep 20: spawned, cut at the child deadline, SIGKILL, reaped",
+            "sleep-12-20 pid exec_failed errno None exit -1 signal 9 deadline plan reap reaped",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        }
+      },
+      "worker_arguments": "usage states default 9000 ms; child override 60001 still exits 2 with range 1..60000; budget ceiling unchanged at 115000"
+    },
+    "margin": {
+      "edit": "PW_EXEC_ATTEMPT_BUDGET_MARGIN_MS 5000L -> 7000L",
+      "source": "61d0a44e102ab98ad0c940177ec81f8cc207eb5f",
+      "contract": "development:42ced4bf5fce4b0459d366633533ca5c2aaf5d35602ecdb9f06512e06f857081",
+      "sha256": {
+        "policy_witness": "6c5297e61cd54f44352e36adac32118da5037047414aa1ca915bd92d33b33703",
+        "pw_probe_runner": "deda6f9b812d133948904004be408dae4dc5896ed94a0ef8c60b2927b196e98c"
+      },
+      "stale_check": "exit 1: stale exec allowances in docs/limits.json, LimitsContractTests.swift",
+      "refreshed_files": 13,
+      "moved": "exec_attempt_budget 115000 -> 113000 in limits.json, LIMITS.md, REQUEST.md and 12-probes.surface.md; margin 5,000 -> 7,000 in the behavior text and 5_000 -> 7_000 in the Swift test",
+      "first_selection": {
+        "run_directory": "exec-margin",
+        "run_id": "20261128T185613Z_ed6be4c8",
+        "outcomes": {
+          "pass": 5,
+          "unrun": 1
+        },
+        "run_json_sha256": "dec344a50d3d970f99db64c56aedfcd1538ff5290c811cd82b415e01845d4ce6",
+        "cases": [
+          "runner_abi_layout/c_swift_layout_agreement",
+          "runner_c_worker_harness/clock_arithmetic",
+          "runner_c_worker_harness/exec_attempt_budget_remainder",
+          "runner_c_worker_harness/exec_attempt_budget_sequence",
+          "runner_c_worker_harness/exec_control_states",
+          "runner_unit/pwrunner_core_unit_executable"
+        ],
+        "system_sleep_ms": 0
+      },
+      "exec_control_states": {
+        "run_directory": "exec-margin-control-states",
+        "run_id": "20261128T190847Z_b23addc8",
+        "outcomes": {
+          "pass": 1
+        },
+        "run_json_sha256": "9ca546cef0de8176eb8d6db63139ea328b50dc91f1adccaf50d7f04139ff6d34",
+        "cases": [
+          "runner_c_worker_harness/exec_control_states"
+        ],
+        "system_sleep_ms": 0
+      },
+      "controlled": {
+        "compiled": {
+          "exec_attempt_budget": 113000,
+          "exec_child_wait": 10000,
+          "exec_reap_grace": 1000
+        },
+        "observations": {
+          "spawn_attempt_at_112999": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 2,
+            "kill_at_ms": 113000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 113000
+          },
+          "spawn_attempt_at_113000": {
+            "spawns": 0,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 0,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 0,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 113000
+          },
+          "spawn_attempt_at_114000": {
+            "spawns": 0,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 0,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 0,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 114000
+          },
+          "spawn_attempt_at_114999": {
+            "spawns": 0,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 0,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 0,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 114999
+          },
+          "spawn_attempt_at_115000": {
+            "spawns": 0,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 0,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 0,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 115000
+          },
+          "child_exits_at_9500": {
+            "spawns": 1,
+            "rc": 0,
+            "errno": 0,
+            "collection_stop": 1,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": 0,
+            "child_term_signal": 0,
+            "ended_at_ms": 9500
+          },
+          "waitable_1125_after_reap_begins": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 10000,
+            "reap_stop": 6,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 11000
+          }
+        }
+      },
+      "signed": {
+        "margin": {
+          "sleeps": [
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "4",
+            "20"
+          ],
+          "elapsed_seconds": 113.058,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "27ba24bc80e6f6a83465edc058cf4f722a9775ea5ac27d0cb04fe978d557c3af",
+          "steps": [
+            "11 x /bin/sleep 20: spawned, cut at the child deadline, SIGKILL, reaped",
+            "sleep-11-4 pid exec_failed errno None exit -1 signal 9 deadline plan reap reaped",
+            "sleep-12-20 no_pid exec_failed errno 60 exit -1 signal 0 deadline None reap None",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        },
+        "child": {
+          "sleeps": [
+            "9.5"
+          ],
+          "elapsed_seconds": 9.583,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "b02976aa02d1d83d4a52cc2383e7bfd3ddbc7a67f4ef727b0043adabbfa53646",
+          "steps": [
+            "sleep-0-9.5 pid ok errno None exit 0 signal 0 deadline None reap reaped",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        },
+        "replay": {
+          "sleeps": [
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20"
+          ],
+          "elapsed_seconds": 113.063,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "c1a72b1b2e388641309b15b9233b211ed30c0af51837c83d353e4b01603bd78d",
+          "steps": [
+            "11 x /bin/sleep 20: spawned, cut at the child deadline, SIGKILL, reaped",
+            "sleep-11-20 pid exec_failed errno None exit -1 signal 9 deadline plan reap reaped",
+            "sleep-12-20 no_pid exec_failed errno 60 exit -1 signal 0 deadline None reap None",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        }
+      },
+      "worker_arguments": "budget override 113000 passes the parser; 113001 and 115000 exit 2 with range 1..113000; usage states 1..113000"
+    },
+    "grace": {
+      "edit": "PW_EXEC_REAP_GRACE_MS 1000L -> 1250L",
+      "source": "ab725696eb1ebe7818e3994b825a3f513ac9beb4",
+      "contract": "development:4e901b098026cc0b11af58b945f7d1e6018cfd28932b4ccfb538c0a7a5b2feeb",
+      "sha256": {
+        "policy_witness": "b8aa958d61a69ebbca404a5f8403a93e88c2e4a04ffb7bbe7f1b3272a954524a",
+        "pw_probe_runner": "5d2b706a9223dcc720b29aacd6aa0d613f7864938b66b908d43862c23460061e"
+      },
+      "stale_check": "exit 1: stale exec allowances in docs/limits.json",
+      "refreshed_files": 12,
+      "moved": "exec_reap_grace 1000 -> 1250 in limits.json, LIMITS.md, RESPONSE.md and 32-lifecycle.surface.md (five copies in public.json)",
+      "first_selection": {
+        "run_directory": "exec-grace",
+        "run_id": "20261128T190330Z_873751ce",
+        "outcomes": {
+          "pass": 5,
+          "unrun": 1
+        },
+        "run_json_sha256": "1f11b2ab36f3949409d51ead06792daa0e43dbcb9ba1b3beaca9b553f5f205da",
+        "cases": [
+          "runner_abi_layout/c_swift_layout_agreement",
+          "runner_c_worker_harness/clock_arithmetic",
+          "runner_c_worker_harness/exec_attempt_budget_remainder",
+          "runner_c_worker_harness/exec_attempt_budget_sequence",
+          "runner_c_worker_harness/exec_control_states",
+          "runner_unit/pwrunner_core_unit_executable"
+        ],
+        "system_sleep_ms": 0
+      },
+      "exec_control_states": {
+        "run_directory": "exec-grace-control-states",
+        "run_id": "20261128T190853Z_869cb0cc",
+        "outcomes": {
+          "fail": 1
+        },
+        "run_json_sha256": "2d3373b855d1962d7d1ae7c5640e40cc112d894579a0ac9a659ddb1ef9ef1a7e",
+        "cases": [
+          "runner_c_worker_harness/exec_control_states"
+        ],
+        "system_sleep_ms": 0
+      },
+      "exec_control_states_failure": "production item: retained call-policy golden disagrees for timing_regression attempt 31 (3316 -> 4066 calls), signal_success_pending_reap and final_eintr_local_deadline (3028 -> 3778 each); eight dependent items blocked at setup",
+      "controlled": {
+        "compiled": {
+          "exec_attempt_budget": 115000,
+          "exec_child_wait": 10000,
+          "exec_reap_grace": 1250
+        },
+        "observations": {
+          "waitable_1125_after_reap_begins": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 10000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 11125
+          },
+          "interrupted_until_1125": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 10000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 11125
+          },
+          "waitable_500_after_reap_begins": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 10000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 10500
+          },
+          "waitable_1500_after_reap_begins": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 60,
+            "collection_stop": 2,
+            "deadline_kind": 1,
+            "kill_at_ms": 10000,
+            "reap_stop": 6,
+            "reap_wait_rc": 0,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 0,
+            "ended_at_ms": 11250
+          },
+          "child_exits_at_9500": {
+            "spawns": 1,
+            "rc": 0,
+            "errno": 0,
+            "collection_stop": 1,
+            "deadline_kind": 0,
+            "kill_at_ms": -1,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": 0,
+            "child_term_signal": 0,
+            "ended_at_ms": 9500
+          },
+          "spawn_attempt_at_114000": {
+            "spawns": 1,
+            "rc": -1,
+            "errno": 0,
+            "collection_stop": 2,
+            "deadline_kind": 2,
+            "kill_at_ms": 115000,
+            "reap_stop": 1,
+            "reap_wait_rc": 12345,
+            "reap_wait_errno": 0,
+            "child_exit_code": -1,
+            "child_term_signal": 9,
+            "ended_at_ms": 115000
+          }
+        }
+      },
+      "signed": {
+        "child": {
+          "sleeps": [
+            "9.5"
+          ],
+          "elapsed_seconds": 9.574,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "6aed76958879ba6341810051199d766a0ba017ab86c6cca69cea07e13892a90e",
+          "steps": [
+            "sleep-0-9.5 pid ok errno None exit 0 signal 0 deadline None reap reaped",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        },
+        "margin": {
+          "sleeps": [
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "4",
+            "20"
+          ],
+          "elapsed_seconds": 115.062,
+          "result": "finished",
+          "exit_code": 0,
+          "envelope_sha256": "e93a915358c3e8de116e57980496fece18386b3b0fe7e158c95fcb4ebdb724fd",
+          "steps": [
+            "11 x /bin/sleep 20: spawned, cut at the child deadline, SIGKILL, reaped",
+            "sleep-11-4 pid ok errno None exit 0 signal 0 deadline None reap reaped",
+            "sleep-12-20 pid exec_failed errno None exit -1 signal 9 deadline plan reap reaped",
+            "read-hosts no_pid ok errno None exit None signal None deadline None reap None"
+          ]
+        }
+      },
+      "pre_repair_clock_fixture": {
+        "description": "clock_control.c from c0db79e3 in this worktree: clock_arithmetic fails at the hardcoded reap_ticks == 24000000 assertion",
+        "run_directory": "exec-grace-prerepair-clock",
+        "run_id": "20261128T191151Z_8efc807d",
+        "outcomes": {
+          "fail": 1
+        },
+        "run_json_sha256": "ffc1eed07116f225213761adef8ea3a462926788d670e323a9401b6a1a61fe8f",
+        "cases": [
+          "runner_c_worker_harness/clock_arithmetic"
+        ],
+        "system_sleep_ms": 0
+      }
+    },
+    "window only": {
+      "edit": "PW_WORKER_WINDOW_MS 120000L -> 121000L",
+      "source": "cbde7e63d36c50dfbe3aa68751802305deffea06",
+      "contract": "development:98a608ce51d3d4c34eb04907451a9c91c7006ec1f7b5b32873b07db342f91584",
+      "sha256": {
+        "policy_witness": "39d38f75d7f07578e0dd9be7f5fcc87b0e1b16397f4850aa72119b4a161b6759",
+        "pw_probe_runner": "10ec55461c842e349dcdf99c76cad2bb74b93911d41c2cf5bacf570c0e9d10bc"
+      },
+      "refresh": "exit 0; exec_attempt_budget 115000 -> 116000, margin copies unchanged",
+      "build": "signed build succeeded",
+      "selection": {
+        "run_directory": "exec-window",
+        "run_id": "20261128T191029Z_5d113a50",
+        "outcomes": {
+          "fail": 1,
+          "pass": 1
+        },
+        "run_json_sha256": "ba8b5572278d12e7fe2be47ba46f14663b8ddf8cf1606f4918d4cc39e12c3b31",
+        "cases": [
+          "runner_abi_layout/c_swift_layout_agreement",
+          "runner_unit/pwrunner_core_unit_executable"
+        ],
+        "system_sleep_ms": 0
+      },
+      "failure": "LimitsContractTests.swift:252 expected 5000, got 4000: the host's 120000 publication wait no longer sits the margin above the C budget"
+    },
+    "all three": {
+      "refresh_repeat": "Two refreshes gave byte-identical tracked diffs on each rehearsal.",
+      "every refresh also wrote": "worker identity in pw_probe_runner_abi.h, CWorker.swift and tests/lib/contract.py; the limits and surface digests in admission_fields.rs; the lifecycle and steps surface stamps v0.3.8 -> unreleased in CONTRACT.md and PolicyWitness.md",
+      "unaffected rows": "Each rehearsal's other two rows kept their manifest values, and its controlled observations at the other two edges equal production's."
+    }
+  },
+  "refusal_controls": {
+    "zero budget (margin 120000)": "stale check exit 1 and make refresh exit 2: exec_attempt_budget must be a positive millisecond count, not 0; tree held only the edit",
+    "negative budget (margin 130000)": "same refusal with -10000; tree held only the edit",
+    "zero child default": "same refusal naming exec_child_wait; tree held only the edit",
+    "zero reap grace": "same refusal naming exec_reap_grace; tree held only the edit",
+    "literal budget definition": "refused: PW_EXEC_ATTEMPT_BUDGET_MS_DEFAULT must be (PW_WORKER_WINDOW_MS - PW_EXEC_ATTEMPT_BUDGET_MARGIN_MS); tree held only the edit",
+    "compiler disagreement": "#undef and redefinition of PW_EXEC_REAP_GRACE_MS to 2000L in pw_probe_runner.c: the text check passed; make refresh exit 2 reporting compiled 2000 against the header's 1000; tree held only the edit",
+    "unrelated shape change beside margin 7000": "make refresh exit 2 at the contract stamps naming transport.json; 19 goldens unchanged; already written: admission_fields.rs, LIMITS.md, 12-probes.surface.md, limits.json, LimitsContractTests.swift. After restoring the golden, refresh produced a diff byte-identical to the plain margin rehearsal and a further refresh changed nothing.",
+    "unrelated ABI change beside grace 1250 (PW_SHM_ERROR_MAX 256u -> 264u)": "make refresh exit 2 at the first projector: the layout printer failed the header's static offset assertions; nothing written"
+  },
+  "equipment_note": "The first rehearsal selections left runner_c_worker_harness/exec_control_states unrun in each fresh worktree: the pinned pytest engine was not provisioned there. tests/setup-pytest.sh installed the locked wheels and the family then ran in its own output directory. The five other cases are credited from the first selection.",
+  "commands": [
+    "tests/lib/python.sh docs/generate_limits.py --check",
+    "make refresh",
+    "make build IDENTITY=\"$IDENTITY\"",
+    "tests/run.sh --case runner_abi_layout/c_swift_layout_agreement --case runner_unit/pwrunner_core_unit_executable --case runner_c_worker_harness/exec_control_states --case runner_c_worker_harness/exec_attempt_budget_remainder --case runner_c_worker_harness/exec_attempt_budget_sequence --case runner_c_worker_harness/clock_arithmetic",
+    "xcrun --sdk macosx clang -O2 -std=c11 -Wno-deprecated-declarations -I controller/tools/pw_probe_runner records/build-refresh/exec-timing/edge_probe.c -lsandbox -o edge-probe && ./edge-probe",
+    "tests/lib/python.sh records/build-refresh/exec-timing/signed_edges.py dist/PolicyWitness.app OUT child margin replay"
+  ]
+}
