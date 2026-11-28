@@ -1,7 +1,9 @@
 """Constructed reservation/capture reader controls, independent of producers."""
+from array import array
 import base64
 import copy
 import json
+import sys
 
 import contract
 import build_context
@@ -9,8 +11,44 @@ from blackbox import envelope_skeleton
 from runner_client_capture import validate_capture, host_reply, REPLY_BYTES
 
 
+def payload(count):
+    """Byte i is byte i % 4 of the little-endian 32-bit i // 4: no shifted window equals the prefix."""
+    words = array('I', range(count // 4 + 1))
+    assert words.itemsize == 4
+    if sys.byteorder != 'little':
+        words.byteswap()
+    return words.tobytes()[:count]
+
+
+def retention_boundary_controls(capture):
+    """Counts and marker at the reader's own maximum, read from public base64 one fixture at a time."""
+    def reply(received, data, truncated):
+        value = copy.deepcopy(capture)
+        value['runner_reply'] = dict(bytes_received=received, bytes_retained=len(data), truncated=truncated,
+                                     data_base64=base64.b64encode(data).decode('ascii'))
+        return value
+    over = payload(REPLY_BYTES + 1)
+    whole = over[:REPLY_BYTES]
+    assert validate_capture(reply(REPLY_BYTES, whole, False)) == [], 'reply at the maximum is retained whole'
+    prefix = reply(REPLY_BYTES + 1, whole, True)
+    assert validate_capture(prefix) == [], 'one byte over retains the maximum prefix'
+    assert base64.b64decode(prefix['runner_reply']['data_base64']) == over[:REPLY_BYTES]
+    assert base64.b64decode(prefix['runner_reply']['data_base64']) != over[1:REPLY_BYTES + 1]
+    try:
+        host_reply(prefix)
+    except ValueError as error:
+        assert 'truncated' in str(error), error
+    else:
+        raise AssertionError('a truncated prefix supplied a host result')
+    maximum = 'capture.runner_reply retained count exceeds the retention maximum'
+    assert validate_capture(reply(REPLY_BYTES + 1, over, False)) == [maximum], 'retained count above the maximum'
+    combined = validate_capture(reply(REPLY_BYTES + 1, over, True))
+    assert combined == [maximum, 'capture.runner_reply truncated marker disagrees with counts'], combined
+    short = validate_capture(reply(REPLY_BYTES + 1, whole[:-1], True))
+    assert short == ['capture.runner_reply invalid received/retained byte counts'], short
+
+
 def run_capture_controls(run):
-    assert REPLY_BYTES == 96_468_992, 'independent reader must admit the current retained-reply capacity'
     reply = {'producer': build_context.producer(), 'normalized_outcome': 'bad_request',
              'rc': 1, 'error': 'constructed host reply', 'steps': [], 'phases': []}
     baseline = envelope_skeleton(reply, ok=False)
@@ -45,6 +83,16 @@ def run_capture_controls(run):
 
     check('host_reply', baseline)
     assert host_reply(capture(baseline), allow_fixture_json=True) == reply
+    retention_boundary_controls(capture(baseline))
+    truncated = copy.deepcopy(baseline)
+    retained = payload(REPLY_BYTES)
+    capture(truncated)['runner_reply'].update(bytes_received=REPLY_BYTES + 1, bytes_retained=REPLY_BYTES,
+        truncated=True, data_base64=base64.b64encode(retained).decode('ascii'))
+    truncated['data']['runner_result'] = None
+    client(truncated)['runner_reply_error'] = 'constructed truncation diagnostic'
+    truncated['result'].update(normalized_outcome='runner_reply_truncated', ok=False, exit_code=1)
+    check('truncated_prefix_withholds_host_result', truncated)
+    del truncated, retained
     null_optionals = copy.deepcopy(baseline)
     capture(null_optionals).update(error=None, submission_refusal=None)
     capture(null_optionals)['attempts'][0].update(error=None)

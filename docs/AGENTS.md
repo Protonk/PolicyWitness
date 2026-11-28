@@ -37,7 +37,10 @@ from its authored-span pass, preserving each generator's ownership.
 
 ## Editing limits and the published guide
 
-For the policy source maximum, edit `PW_POLICY_SOURCE_MAX_BYTES` in the worker ABI header and run `make refresh`. Edit [limits.json](limits.json) for other limit records, then run
+For policy source, edit `PW_POLICY_SOURCE_MAX_BYTES` in the worker ABI header.
+For client reply retention, edit `PWRunnerTransportLimits.runnerReplyBytes` in
+the Swift transport source. Run `make refresh` after either change. For other
+limits, edit [limits.json](limits.json) and run
 `tests/lib/python.sh docs/generate_limits.py`. The generator renders the
 technical tables, comparison matrix and authored limit spans. The standalone
 [guide](PolicyWitness.md) contains worked cases, internal links and the

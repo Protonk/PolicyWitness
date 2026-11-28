@@ -352,7 +352,12 @@ tests/lib/python.sh docs/generate_contract_stamps.py
 ```
 
 The first command updates authored spans, the second reads them for the field
-exports and inventory, and the third presents the contract statements. If a
+exports and inventory, and the third presents the contract statements.
+`make refresh` first projects the worker's C policy payload maximum and the
+client's Swift reply retention. The limits check refuses a stale projection and
+names this target. The limits case mutates both declarations and checks that
+refusal preserves the inputs. After refreshing the spans, exports and contract,
+the target refreshes worker identity and checks all four consumers. If a
 Swift source under `runner/Sources` changes, refresh worker identity after
 its final edit. Check each affected owner again after the last writer.
 Contract shape changes require an explicit `--refresh-shapes` and review of

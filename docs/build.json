@@ -296,7 +296,7 @@
         "full",
         "partial"
       ],
-      "reads": "the named payload maximum in the worker ABI header, its Swift and Rust projections, the storage row in the ABI golden, docs/limits.json and the documents it renders. A stale capacity projection names make refresh",
+      "reads": "the C policy payload and Swift reply retention declarations, their Swift, Rust, Python and inventory copies, the policy storage row in the ABI golden, docs/limits.json and the documents it renders. A stale capacity projection names make refresh",
       "writes": "nothing",
       "refusals": [
         "stale_limits"
@@ -313,6 +313,12 @@
           "symbol": "check_banner_order",
           "form": "rule",
           "coverage": "textual"
+        },
+        {
+          "path": "tests/suites/preflight/check_build_entry.py",
+          "symbol": "test_build_refuses_a_stale_reply_retention_copy_before_compiling_and_writes_nothing",
+          "form": "test",
+          "coverage": "behavioral"
         }
       ]
     },

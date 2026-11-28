@@ -1,5 +1,40 @@
+import CryptoKit
 import Foundation
 @testable import PWRunnerCore
+
+/// Byte i is byte i % 4 of the little-endian UInt32 i / 4, so a window of the
+/// same length at any other offset differs from the prefix.
+func retainedReplyPayload(count: Int) -> Data {
+    var data = Data(count: count)
+    data.withUnsafeMutableBytes { raw in
+        for word in 0..<(count / 4) {
+            raw.storeBytes(of: UInt32(word).littleEndian, toByteOffset: word * 4, as: UInt32.self)
+        }
+        withUnsafeBytes(of: UInt32(count / 4).littleEndian) { tail in
+            for index in 0..<(count % 4) { raw[count / 4 * 4 + index] = tail[index] }
+        }
+    }
+    return data
+}
+
+/// A complete granted and invoked capture around `reply`, as a session records it.
+func retainedReplyCapture(_ reply: PWRunnerReplyCapture) -> PWRunnerClientCapture {
+    var capture = PWRunnerClientCapture(started_continuous_ns: 1_000_000_000,
+        deadline_continuous_ns: 61_000_000_000, ended_continuous_ns: 1_005_000_000, timeout_ms: 60_000)
+    capture.attempts = [PWRunnerAcquisitionAttempt(ordinal: 1, attempt_id: "11111111-1111-4111-8111-111111111111",
+        started_elapsed_ms: 0, ended_elapsed_ms: 1, outcome: "granted",
+        control: PWRunnerControlObservation(Data(repeating: 0xaa, count: 200), admitted: PWRunnerControlReply(
+            status: "granted", host_pid: 42, host_instance: "22222222-2222-4222-8222-222222222222", lease_ms: 5000)))]
+    capture.acquisition_stop = "granted"
+    capture.submission = PWRunnerSubmission(state: "invoked", invoked_elapsed_ms: 2)
+    capture.terminal = "runner_reply"
+    capture.runner_reply = reply
+    return capture
+}
+
+private func sha256Hex(_ data: Data) -> String {
+    SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+}
 
 func runReservationAdmissionTests(_ tk: TestKit) {
     tk.group("reservation lifecycle and transport limits") {
@@ -183,12 +218,16 @@ func runReservationAdmissionTests(_ tk: TestKit) {
             try expectEqual(scalar.0.utf8.count, 1022); try expectTrue(scalar.1)
         }
         tk.run("retained reply boundary and maximal encoded capture fit controller stdout") {
-            for n in [96_468_991, 96_468_992, 96_468_993] {
-                let captured = PWRunnerReplyCapture(Data(repeating: 0xff, count: n))
+            let maximum = PWRunnerTransportLimits.runnerReplyBytes
+            for n in [maximum - 1, maximum, maximum + 1] {
+                let input = retainedReplyPayload(count: n)
+                let captured = PWRunnerReplyCapture(input)
+                let kept = min(n, maximum)
                 try expectEqual(captured.bytes_received, n)
-                try expectEqual(captured.bytes_retained, min(n, 96_468_992))
-                try expectEqual(captured.truncated, n > 96_468_992)
-                try expectEqual(captured.data.count, min(n, 96_468_992))
+                try expectEqual(captured.bytes_retained, kept)
+                try expectEqual(captured.truncated, n > maximum)
+                try expectTrue(captured.data == input.prefix(kept), "retained bytes are not the input prefix")
+                try expectFalse(captured.data == input.dropFirst().prefix(kept), "payload does not distinguish an offset window")
             }
             // Fill each bounded text field. Binary text has no escape expansion;
             // this field superset overcounts combinations a session emits.
@@ -208,10 +247,61 @@ func runReservationAdmissionTests(_ tk: TestKit) {
             for i in frame.attempts.indices { frame.attempts[i].control = control }
             frame.submission_refusal = control
             frame.error = error
-            frame.runner_reply = PWRunnerReplyCapture(Data(repeating: 0xff, count: 96_468_992))
+            frame.runner_reply = PWRunnerReplyCapture(Data(repeating: 0xff, count: maximum))
             frame.submission = PWRunnerSubmission(state: "invoked", invoked_elapsed_ms: UInt64.max)
             let encoded = try pwRunnerEncodeClientCapture(frame)
             try expectTrue(encoded.count + 1 < 152 * 1024 * 1024, "max binary capture fits stdout frame")
+            // The size is recorded for the readers' replay, which compares it
+            // with the controller's frame and stdout budgets.
+            if let artifacts = ProcessInfo.processInfo.environment["PW_TEST_ARTIFACTS"] {
+                let directory = URL(fileURLWithPath: artifacts).appendingPathComponent("reply-retention", isDirectory: true)
+                try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+                let record: [String: Any] = ["retained_reply_bytes": maximum, "encoded_bytes": encoded.count,
+                    "stated_bound_bytes": 152 * 1024 * 1024, "writer_record_limit_bytes": pwPorcelainByteLimit]
+                try JSONSerialization.data(withJSONObject: record, options: [.sortedKeys, .prettyPrinted])
+                    .write(to: directory.appendingPathComponent("maximal-capture.json"))
+            }
+        }
+        tk.run("retain client captures at, one over and one retained byte above the maximum") {
+            let environment = ProcessInfo.processInfo.environment
+            guard let artifacts = environment["PW_TEST_ARTIFACTS"], let scratch = environment["PW_TEST_SCRATCH"] else {
+                throw TestFailure(message: "PW_TEST_ARTIFACTS and PW_TEST_SCRATCH are required for retained reply captures")
+            }
+            let maximum = PWRunnerTransportLimits.runnerReplyBytes
+            // Frames are about the maximum each, so they stay in case scratch;
+            // the receipt keeps their lengths and digests.
+            let frames = URL(fileURLWithPath: scratch).appendingPathComponent("reply-retention", isDirectory: true)
+            let receipts = URL(fileURLWithPath: artifacts).appendingPathComponent("reply-retention", isDirectory: true)
+            for directory in [frames, receipts] {
+                try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            }
+            var rows: [[String: Any]] = []
+            // The third reply is constructed: its retained count agrees with its
+            // received count and marker and exceeds the maximum, which the
+            // capture initializer never retains.
+            for (name, length, constructed) in [("at_maximum", maximum, false), ("over_by_one", maximum + 1, false),
+                                                ("retained_above_maximum", maximum + 1, true)] {
+                let input = retainedReplyPayload(count: length)
+                var reply = PWRunnerReplyCapture(input)
+                if constructed {
+                    reply.bytes_retained = input.count; reply.truncated = false; reply.data = input
+                } else {
+                    try expectEqual(reply.bytes_retained, min(length, maximum))
+                    try expectTrue(reply.data == input.prefix(reply.bytes_retained), name + ": retained bytes are not the input prefix")
+                }
+                let frame = try pwRunnerEncodeClientCapture(retainedReplyCapture(reply))
+                try frame.write(to: frames.appendingPathComponent(name + ".pwp"))
+                rows.append(["name": name, "construction": constructed ? "constructed retained count" : "capture initializer",
+                             "input_bytes": input.count, "input_sha256": sha256Hex(input),
+                             "bytes_received": reply.bytes_received, "bytes_retained": reply.bytes_retained,
+                             "truncated": reply.truncated, "retained_sha256": sha256Hex(reply.data),
+                             "frame": name + ".pwp", "frame_bytes": frame.count, "frame_sha256": sha256Hex(frame)])
+            }
+            let receipt: [String: Any] = [
+                "scope": "client captures from the production reply capture and binary encoder, one with a constructed count; not XPC deliveries",
+                "maximum": maximum, "payload": "byte i is byte i % 4 of the little-endian UInt32 i / 4", "captures": rows]
+            try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys, .prettyPrinted])
+                .write(to: receipts.appendingPathComponent("swift.json"))
         }
     }
 }

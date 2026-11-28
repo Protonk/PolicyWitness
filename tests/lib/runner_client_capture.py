@@ -3,6 +3,8 @@
 This reader never treats a client terminal or a reservation control as a host
 RunResult. Unsupported versions stop admission before descendant inspection.
 No production encoder, parser, classifier or limit manifest supplies its rules.
+The one build-specific constant it consumes is REPLY_BYTES, which make refresh
+projects from the Swift client's PWRunnerTransportLimits.runnerReplyBytes.
 """
 import base64
 import binascii
@@ -15,7 +17,8 @@ import build_context
 import porcelain
 import porcelain_schema
 
-REPLY_BYTES = 92 * 1024 * 1024
+# Projected by make refresh; edit the Swift declaration instead.
+REPLY_BYTES = 96_468_992
 U64_MAX = 2**64 - 1
 I64_MAX = 2**63 - 1
 STOPS = ('granted', 'overall_deadline', 'attempt_limit', 'protocol_error', 'local_error')
@@ -299,8 +302,13 @@ def validate_capture(value, expected_contract=build_context.TEST_CONTRACT):
         if _object(reply, ('bytes_received', 'bytes_retained', 'truncated', 'data_base64'), (),
                    'capture.runner_reply', errors):
             received, retained = reply.get('bytes_received'), reply.get('bytes_retained')
-            counts = _integer(received) and _integer(retained, 0, REPLY_BYTES)
-            if not counts or retained != min(received, REPLY_BYTES):
+            counts = _integer(received) and _integer(retained)
+            # Three separate rules, so a count above the maximum stays visible
+            # beside agreeing counts and marker: the maximum; a prefix is never
+            # longer than the reply and is shorter only at the maximum; the marker.
+            if counts and retained > REPLY_BYTES:
+                errors.append('capture.runner_reply retained count exceeds the retention maximum')
+            if not counts or retained > received or (retained < received and retained != REPLY_BYTES):
                 errors.append('capture.runner_reply invalid received/retained byte counts')
             if type(reply.get('truncated')) is not bool or (
                     counts and reply.get('truncated') != (received > retained)):

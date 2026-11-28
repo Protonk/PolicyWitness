@@ -3583,9 +3583,27 @@
           "symbol": "reply_capture_limit_matches_documented_capacity",
           "kind": "value",
           "form": "test"
+        },
+        {
+          "path": "controller/src/run_flow.rs",
+          "symbol": "retained_reply_boundary_crosses_admission_assembly_and_reader",
+          "kind": "boundary",
+          "form": "test"
+        },
+        {
+          "path": "tests/suites/runner_unit/reply_retention.py",
+          "symbol": "main",
+          "kind": "boundary",
+          "form": "test"
+        },
+        {
+          "path": "tests/suites/blackbox_e2e/runner_client_capture_controls.py",
+          "symbol": "retention_boundary_controls",
+          "kind": "boundary",
+          "form": "test"
         }
       ],
-      "behavior": "Production constants and independent at/over-boundary controls retain actual decisions. Client controls exercise production session state; host controls exercise shared reservation state. These constructed controls do not establish live XPC delivery."
+      "behavior": "The Swift declaration owns the value; make refresh writes the Rust and Python constants and this value, and the limits check refuses a copy that differs. The Swift and Rust value tests compare compiled constants with this row, so they establish that the copies agree, not the intended size. The producer boundary test and the runner_unit replay take their sizes from the compiled constants: Swift captures at the maximum, one byte over it and with a constructed retained count one above it pass through Rust stdout admission, envelope assembly and the independent reader, and their lengths, digests and dispositions are recorded. The reader controls apply the same counts and marker to constructed public captures. None of these is a live XPC delivery; native outcomes between this cap and the frame limit remain unobserved."
     },
     {
       "id": "request_failure_path_components",

@@ -396,7 +396,8 @@ an inspection error or a documented retention limit. If the controller exits dur
 
 The source-ownership receipt names binary capture bytes, fixed typed transport
 and host records, and the public JSON text, with source hashes and explicit
-framing, decoded-storage, depth and retention bounds. It makes no allocation,
+framing, decoded-storage, depth and retention bounds; the retention bound is
+the independent reader's projected maximum. It makes no allocation,
 overlap or decoder-stage timing observation. Base64 is counted only in the
 public projection of retained raw bytes. The default `response_footprint_controls`
 and `held_phase_footprint_controls` accept constructed valid receipts before

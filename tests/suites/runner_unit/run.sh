@@ -58,6 +58,17 @@ test_step porcelain_readers "independently replay normal, rich and minimal binar
 test_check_python "${PW_TEST_ARTIFACTS}/porcelain-readers.log" "porcelain reporting receipt replay failed" \
   "${ROOT_DIR}/tests/suites/runner_unit/porcelain_replies.py" "${PW_TEST_ARTIFACTS}"
 
+test_step retention_readers "replay client captures at, over and above the reply retention maximum through Rust admission, assembly and the independent reader"
+# The Swift tests left about the maximum in each of three frames in scratch;
+# the receipts in artifacts keep their lengths, digests and dispositions.
+export PW_REPLY_RETENTION_RECEIPTS="${PW_TEST_ARTIFACTS}/reply-retention"
+export PW_REPLY_RETENTION_FRAMES="${PW_TEST_SCRATCH}/reply-retention"
+test_run_logged "${PW_TEST_ARTIFACTS}/retention-readers.log" "retained reply reader replay failed" \
+  cargo test --jobs 2 --manifest-path "${ROOT_DIR}/controller/Cargo.toml" --bin policy-witness -- \
+  --include-ignored --exact run_flow::tests::orchestration::retained_reply_boundary_crosses_admission_assembly_and_reader
+if ! grep -Fxq 'running 1 test' "${PW_TEST_ARTIFACTS}/retention-readers.log"; then test_fail "retained reply replay did not run"; fi
+rm -rf "${PW_REPLY_RETENTION_FRAMES}"
+
 test_step transfer_readers "replay actual driver replies through Rust assembly and the independent consumer"
 export PW_POLICY_TRANSFER_REPLIES="${PW_TEST_ARTIFACTS}"
 test_run_logged "${PW_TEST_ARTIFACTS}/transfer-readers.log" "policy transfer reader replay failed" \

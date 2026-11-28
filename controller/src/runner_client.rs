@@ -18,7 +18,8 @@ use crate::interface::result::Refusal;
 use crate::runner_select::RunnerConnectionKind;
 use crate::utils::{OutputCapture, RequestDelivery, now_unix_ms, run_with_stdin};
 
-const REPLY_CAPTURE_BYTES: usize = 92 * 1024 * 1024;
+/// Projected by `make refresh` from `PWRunnerTransportLimits.runnerReplyBytes`.
+pub(crate) const REPLY_CAPTURE_BYTES: usize = 96_468_992;
 const CONTROL_BYTES: i64 = 64 * 1024;
 const ATTEMPT_LIMIT: usize = 256;
 
@@ -573,6 +574,12 @@ fn validate_capture(value: &Capture) -> Result<(), String> {
         )?;
     }
     if let Some(reply) = &value.runner_reply {
+        // Its own diagnostic: a count above the maximum can agree with the
+        // received count and the marker.
+        require(
+            reply.bytes_retained <= REPLY_CAPTURE_BYTES as i64,
+            "retained reply count exceeds the retention maximum",
+        )?;
         require(
             reply.bytes_received >= 0
                 && reply.bytes_retained >= 0
@@ -979,6 +986,23 @@ pub(crate) fn test_client_run(reply: Option<&Value>) -> RunnerClientRun {
     // admission. Binary admission itself is exercised by binary_tests.
     let bytes = reply.map(|r| serde_json::to_vec(r).unwrap());
     test_client_run_bytes(bytes.as_deref())
+}
+/// Production stdout admission of client bytes, as a successful client exit
+/// with a complete request delivery and a short diagnostic.
+#[cfg(test)]
+pub(crate) fn test_parse_client_stdout(
+    stdout: &[u8],
+) -> (RunnerClientRun, Option<PWRunnerRunResult>) {
+    let output = std::process::Output {
+        status: std::os::unix::process::ExitStatusExt::from_raw(0),
+        stdout: stdout.to_vec(),
+        stderr: b"constructed client diagnostic".to_vec(),
+    };
+    let delivery = RequestDelivery {
+        bytes_written: 2,
+        error: None,
+    };
+    parse_runner_client_output(&[], 10, 20, &output, Some(delivery))
 }
 #[cfg(test)]
 pub(crate) fn test_client_run_bytes(reply: Option<&[u8]>) -> RunnerClientRun {

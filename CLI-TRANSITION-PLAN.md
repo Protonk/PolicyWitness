@@ -38,7 +38,7 @@ Base help lists `runner`. Its card distinguishes registry inspection, a fixed ve
 
 The command declarations supply `--timeout-ms <n>` and the defaults on both cards, 240,000 ms on `help run` and 5,000 ms beside `verify` on `help runner`. Run refuses zero and verify clamps it to one millisecond. The signed verify-default mutation compares both cards, client argv, transport captures and the direct Swift client. [Declarations](controller/src/interface/run_args.rs) · [Mutation record](controller/interface/mutations.json) · [Invocation checks](tests/suites/integration/timeout_cards.py)
 
-The inventory refresh used for that timeout change is the starting case for improving the maintainer's build workflow. [Build refresh plan](docs/BUILD-REFRESH-PLAN.md)
+The build guide gives the inventory repair used for a timeout edit and the maintainer refresh for policy source and client reply retention. [Build repair procedure](docs/BUILD.md#repair-a-stale-generated-copy)
 
 The timing audit traces 29 limits to their clocks, fields and controls. “Which wait ended?” opens with the interval a caller can calculate from a finished run, then follows deadlines that change what can run, what evidence survives or what to do next with an accepted profile. The guide explains `attempt_limit` and points to removal recovery. At staging, follow base `help` to the bare `result` card and its tagged guide reference, replay the saved-result checks, and observe the delayed create. [Timing work and acceptance](docs/guide/USER-GUIDE-PLAN.md#timing-in-039)
 
