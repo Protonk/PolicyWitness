@@ -28,14 +28,18 @@ def maximum(source):
     """The value of the one `runnerReplyBytes` declaration in `PWRunnerTransportLimits`."""
     body = re.search(r'^enum PWRunnerTransportLimits \{\n(.*?)^\}', source, re.M | re.S)
     everywhere = re.findall(DECLARATION, source, re.M)
-    inside = re.findall(DECLARATION, body[1], re.M) if body else []
+    inside = re.search(DECLARATION, body[1], re.M) if body else None
     if not inside:
         raise ValueError(f'{SWIFT} has no declaration of PWRunnerTransportLimits.runnerReplyBytes')
     if len(everywhere) != 1:
         raise ValueError(f'{SWIFT} has {len(everywhere)} declarations of runnerReplyBytes; expected one')
-    keyword, rest = inside[0]
+    keyword, rest = inside.groups()
+    # Swift permits an infix operator on the next line, even after a comment.
+    # Read up to the next member or the end of this constants enum.
+    following = re.sub(r'//[^\n]*', '', body[1][inside.end():]).lstrip()
+    next_member = re.match(r'(?:(?:public|internal|fileprivate|private)\s+)?static\s+', following)
     literal = re.fullmatch(r'[ \t]*(?::[ \t]*Int[ \t]*)?=[ \t]*([0-9][0-9_]*)[ \t]*', rest)
-    if keyword != 'let' or not literal:
+    if keyword != 'let' or not literal or (following and not next_member):
         raise ValueError('PWRunnerTransportLimits.runnerReplyBytes must be a static let of one decimal integer '
                          f'literal; found `{keyword} runnerReplyBytes{rest}`')
     value = int(literal[1].replace('_', ''))

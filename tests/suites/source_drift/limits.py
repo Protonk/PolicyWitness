@@ -235,6 +235,8 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
             ('', 'has no declaration'),
             (declaration + '\n' + declaration, '2 declarations'),
             ('    static let runnerReplyBytes = 92 * 1024 * 1024', 'one decimal integer literal'),
+            (declaration + '\n        + 1', 'one decimal integer literal'),
+            (declaration + '\n    // continued below\n        + 1', 'one decimal integer literal'),
             (f'    static var runnerReplyBytes = {value}', 'one decimal integer literal'),
             ('    static let runnerReplyBytes = 0x5C00000', 'one decimal integer literal'),
             ('    static let runnerReplyBytes = 0', 'a retained byte count must be 1 through'),
