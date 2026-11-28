@@ -252,7 +252,7 @@ Admission authority. Current pre-launch capacity refusals use `runner_host`.
 
 ### field {field: field}
 
-The capacity rule's field name, including actor policy ownership where retained.
+The capacity rule's field name, including actor policy ownership where retained. For a schedule-wide extension count, this names the operation counted (`extension.issue`, `extension.transfer`, `extension.consume` or `extension.release`). The corresponding `request_failure.path` is `["phases"]`, the collection containing those actions.
 
 ### actual {actual: field}
 
@@ -310,8 +310,8 @@ grade: "check_read"
 source: [{"path": "runner/Sources/PWRunnerCore/CWorkerRequestPlanning.swift", "symbol": "admissionRefusalReply"}, {"path": "runner/Sources/PWRunnerCore/CWorkerRequestPlanning.swift", "symbol": "requestCapacityFailure"}, {"path": "runner/Sources/PWRunnerCore/PWRunnerRequest.swift", "symbol": "PWRunnerAdmissionFailure"}]
 pins: "The adjacent meanings follow the named request, producer and observation branches."
 context: "Review of the named producer branches."
-limits: "The cited controls cover actor parameter count, UTF-8 and NUL boundaries, safe keys and path withholding."
-check: [{"path": "runner/Tests/PWRunnerCoreTests/RequestContractTests.swift", "symbol": "runRequestContractTests", "form": "test"}]
+limits: "The cited controls cover actor parameter count, UTF-8 and NUL boundaries, safe keys, path withholding and all four schedule-wide extension count locations."
+check: [{"path": "runner/Tests/PWRunnerCoreTests/RequestContractTests.swift", "symbol": "runRequestContractTests", "form": "test"}, {"path": "tests/suites/failure_boundaries/check.py", "symbol": "extension_count_paths", "form": "test"}]
 ```
 
 

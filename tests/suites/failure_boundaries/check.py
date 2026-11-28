@@ -161,8 +161,63 @@ def extension_field_help(pw, out):
     request['phases'][1]['after_termination'] = {'actor_id': 'a' * 64}
     refused('dependency', request, 'phases.1.after_termination.actor_id', 63)
 
+    extension_count_paths(pw, out, example, reply)
 
-def policy_source_help(pw, directory, failure, contract):
+
+def extension_count_paths(pw, out, example, original_reply):
+    """Each schedule-wide refusal locates the submitted phases and names the operation counted."""
+    limits = json.loads((ROOT / 'docs/limits.json').read_bytes())['limits']
+    maxima = {row['id']: row['value'] for row in limits}
+    for operation, limit in [('issue', 'actor_issues'), ('transfer', 'actor_deliveries'),
+                             ('consume', 'actor_handles'), ('release', 'actor_releases')]:
+        request = copy.deepcopy(example)
+        (owner, original), = [(phase, action) for phase in request['phases'] for action in phase['actions']
+                              if action.get('extension', {}).get('operation') == operation]
+        # Split the extra actions between phases. Only the combined count crosses the bound.
+        later = {'phase_id': f'more-{operation}', 'actor_id': owner['actor_id'], 'actions': []}
+        request['phases'].append(later)
+        for i in range(maxima[limit]):
+            action = copy.deepcopy(original)
+            action['step_id'] = f'extra-{operation}-{i}'
+            if operation == 'issue':
+                action['extension']['token_ref'] = f'extra-token-{i}'
+            phase = owner if i % 2 == 0 else later
+            phase['actions'].append(action)
+        directory = out / f'count-{operation}'
+        with RunCapture(pw, directory, request) as capture:
+            rc = capture.wait(timeout=40)
+            envelope = capture.load_json()
+        reply = envelope['data']['runner_result']
+        failure = reply['admission_failure']
+        assert rc == 1 and envelope['result']['normalized_outcome'] == 'bad_request', envelope['result']
+        assert reply['steps'] == [] and all(a.get('launch') is None for a in reply.get('actors', [])), reply
+        assert reply.get('runner_subprocess') is None, reply
+        assert (failure['field'], failure['actual'], failure['maximum'], failure['unit']) == (
+            'extension.' + operation, maxima[limit] + 1, maxima[limit], 'items'), failure
+        location = envelope['data']['request_failure']
+        assert location == reply['request_failure'] and location['code'] == 'admission_refused', location
+        assert location['path'] == ['phases'], location
+        phases = request[location['path'][0]]
+        assert sum(action.get('extension', {}).get('operation') == operation
+                   for phase in phases for action in phase['actions']) == failure['actual']
+        if operation == 'issue':
+            row = inventory_field_help(pw, directory, failure, request['contract'], limit, 'items')
+            assert failure['field'] in row[2].code, row[2].text
+            later['actions'].pop()  # An extra issue whose token is never transferred.
+            rc, repaired = run(pw, out / 'count-issue-repaired', request)
+            assert rc == 0 and repaired['normalized_outcome'] == 'finished', repaired
+            samples = []
+            for finished in (original_reply, repaired):
+                reads = {s['step_id']: s['attempt'] for s in finished['steps']}
+                alice, bob = reads['alice-fresh'], reads['bob-fresh']
+                sample = bytes.fromhex(alice['fresh_read']['content_hex'])
+                assert alice['result_source'] == 'worker' and alice['rc'] == 0 and sample
+                assert bob['result_source'] == 'worker' and bob['rc'] == -1
+                samples.append(sample)
+            assert samples[0] == samples[1] and Path(original['extension']['target']).read_bytes().startswith(samples[0])
+
+
+def inventory_field_help(pw, directory, failure, contract, limit_id, unit):
     answer = subprocess.run([pw, 'help', 'run', failure['field']], capture_output=True)
     (directory / 'help.stderr').write_bytes(answer.stderr)
     (directory / 'help.stdout').write_bytes(answer.stdout)
@@ -180,11 +235,14 @@ def policy_source_help(pw, directory, failure, contract):
     heading = doc.headings[doc.anchors.index(anchor)]
     section = doc.section(heading.text)
     row, = [row for table in doc.tables if section.holds(table.lines)
-            for row in table.rows if row[0].code == ['policy_source']]
-    assert failure['unit'] == 'utf8_bytes' and row[1].text == f"{failure['maximum']:,} UTF-8 bytes", row[1].text
-    assert row[-1].text == '—', row[-1].text
+            for row in table.rows if row[0].code == [limit_id]]
+    display_unit = {'utf8_bytes': 'UTF-8 bytes', 'items': 'items'}[unit]
+    assert failure['unit'] == unit and row[1].text == f"{failure['maximum']:,} {display_unit}", row[1].text
+    if limit_id == 'policy_source':
+        assert row[-1].text == '—', row[-1].text
     (directory / 'help-row.json').write_text(json.dumps(dict(exit_code=answer.returncode, destination=destination,
         heading=heading.text, row=[cell.text for cell in row]), indent=2) + '\n')
+    return row
 
 
 def actor_policy_source(pw, directory, maximum):
@@ -200,7 +258,7 @@ def actor_policy_source(pw, directory, maximum):
         'runner_host', 'actors.1.sandbox.policy.sbpl_source', measured, maximum, 'utf8_bytes'), failure
     assert reply['steps'] == [] and reply.get('runner_subprocess') is None, reply
     assert all(a.get('launch') is None for a in reply.get('actors', [])), reply
-    policy_source_help(pw, directory, failure, request['contract'])
+    inventory_field_help(pw, directory, failure, request['contract'], 'policy_source', 'utf8_bytes')
 
 
 def admission(pw, out):
@@ -298,7 +356,8 @@ def admission(pw, out):
                              'sandbox_check.filter.kind', 'attempt.kind', 'attempt.action'):
                     assert failure['step_id'] == step['step_id'] and failure['step_index'] == 0, failure
                 if field == 'policy.sbpl_source':
-                    policy_source_help(pw, out / f'{field}-{variant}', failure, request['contract'])
+                    inventory_field_help(pw, out / f'{field}-{variant}', failure, request['contract'],
+                                         'policy_source', 'utf8_bytes')
                 if field == 'step_id':
                     assert failure.get('step_id') is None and failure['step_index'] == 0, failure
                 if field.startswith(('sandbox_check.', 'attempt.')):

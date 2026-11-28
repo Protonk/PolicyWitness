@@ -606,7 +606,7 @@ Record `admission`: `PWRunnerAdmissionFailure`.
 Counts describe the complete submitted value. The reply uses the same admission rules to select a refusal and to decide which metadata it can echo.
 
 - <a id="contract-refusals-admission-origin"></a>**`origin`** (string): Admission authority. Current pre-launch capacity refusals use `runner_host`.
-- <a id="contract-refusals-admission-field"></a>**`field`** (string): The capacity rule's field name, including actor policy ownership where retained.
+- <a id="contract-refusals-admission-field"></a>**`field`** (string): The capacity rule's field name, including actor policy ownership where retained. For a schedule-wide extension count, this names the operation counted (`extension.issue`, `extension.transfer`, `extension.consume` or `extension.release`). The corresponding `request_failure.path` is `["phases"]`, the collection containing those actions.
 - <a id="contract-refusals-admission-actual"></a>**`actual`** (integer): Measured submitted count in the named unit.
 - <a id="contract-refusals-admission-maximum"></a>**`maximum`** (integer): Maximum accepted count in the same unit; embedded-NUL rules use zero.
 - <a id="contract-refusals-admission-unit"></a>**`unit`** (string): `utf8_bytes` counts encoded string bytes, `items` counts collection members, and `nul_bytes` counts embedded zero bytes in a native C-string input. Admitted vocabulary: closed; displayed list: exhaustive: `"utf8_bytes"`, `"items"`, `"nul_bytes"`.
@@ -623,7 +623,7 @@ Counts describe the complete submitted value. The reply uses the same admission 
 A parameter key can fit the parameter capacity yet exceed the smaller path-component bound. Such a refusal may retain admission_failure.parameter_key while request_failure.path is null.
 
 <a id="contract-refusals-admission-support"></a>
-**Support: [check read](CONTRACT.md#contract-support-grades) for [Capacity refusal](#contract-refusals-admission) and its descendants.** The adjacent meanings follow the named request, producer and observation branches. Context: Review of the named producer branches. Evidence limit: The cited controls cover actor parameter count, UTF-8 and NUL boundaries, safe keys and path withholding. [Evidence details](CONTRACT.md#contract-refusals-admission-support-details).
+**Support: [check read](CONTRACT.md#contract-support-grades) for [Capacity refusal](#contract-refusals-admission) and its descendants.** The adjacent meanings follow the named request, producer and observation branches. Context: Review of the named producer branches. Evidence limit: The cited controls cover actor parameter count, UTF-8 and NUL boundaries, safe keys, path withholding and all four schedule-wide extension count locations. [Evidence details](CONTRACT.md#contract-refusals-admission-support-details).
 
 <a id="contract-refusals-examples"></a>
 ### Refusal and unavailable-prediction examples

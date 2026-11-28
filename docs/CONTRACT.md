@@ -1723,6 +1723,7 @@ Declarations own meaning; source and check citations supply the stated support. 
 | `tests/lib/porcelain.py: class Reader` | source support | [Response encoding](ARCHITECTURE.md#contract-wire) |
 | `tests/suites/blackbox_e2e/checker_controls.py: diagnostic_subject_controls` | check support | [Finding association and effect](RESPONSE.md#contract-diagnostics-issue-subject) |
 | `tests/suites/failure_boundaries/check.py: empty_step_id` | check support | [Form-specific action identifiers](REQUEST.md#contract-actors-action-empty_id) |
+| `tests/suites/failure_boundaries/check.py: extension_count_paths` | check support | [Capacity refusal](RESPONSE.md#contract-refusals-admission) |
 | `tests/suites/runner_byoxpc/opt_in/registry_recovery.py: historical-after-remove` | source support | [kind](RESPONSE.md#contract-installation-runner-kind) |
 | `tests/suites/runner_byoxpc/opt_in/registry_recovery.py: live-pending-verify` | source support | [Pending verification](RESPONSE.md#contract-installation-commands-pending_verify) |
 | `tests/suites/runner_byoxpc/opt_in/registry_recovery.sh: registry_recovery` | check support | [Pending verification](RESPONSE.md#contract-installation-commands-pending_verify) |
@@ -2393,7 +2394,7 @@ Source: [run_flow.rs](../controller/src/run_flow.rs): `RequestFailureProjection`
 
 [Local support](RESPONSE.md#contract-refusals-admission-support).
 
-Source: [CWorkerRequestPlanning.swift](../runner/Sources/PWRunnerCore/CWorkerRequestPlanning.swift): `admissionRefusalReply`, `requestCapacityFailure`; [PWRunnerRequest.swift](../runner/Sources/PWRunnerCore/PWRunnerRequest.swift): `PWRunnerAdmissionFailure`. Check: [RequestContractTests.swift](../runner/Tests/PWRunnerCoreTests/RequestContractTests.swift): `runRequestContractTests`.
+Source: [CWorkerRequestPlanning.swift](../runner/Sources/PWRunnerCore/CWorkerRequestPlanning.swift): `admissionRefusalReply`, `requestCapacityFailure`; [PWRunnerRequest.swift](../runner/Sources/PWRunnerCore/PWRunnerRequest.swift): `PWRunnerAdmissionFailure`. Check: [RequestContractTests.swift](../runner/Tests/PWRunnerCoreTests/RequestContractTests.swift): `runRequestContractTests`; [check.py](../tests/suites/failure_boundaries/check.py): `extension_count_paths`.
 
 <a id="contract-refusals-examples-workflow-disposition_support-details"></a>
 ### Refusal correction workflows — Disposition support

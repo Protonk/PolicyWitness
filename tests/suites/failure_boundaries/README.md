@@ -96,3 +96,5 @@ The native validator corpus covers raw and escaped Unicode, malformed UTF-8,
 control bytes, surrogate pairs, raw NUL framing and recovery after each failure.
 
 The admission case also starts from `example extension`, copies the refused fields for the delivery name, attempt target, query value and issue path into `help run`, and submits the repaired specimen. For each refusal it joins `request_failure.path` with dots and requires the same help answer as the field. An oversized termination-dependency actor ID checks the diagnostic for a recognized field without a help entry.
+
+For each of issue, transfer, consume and release, the case distributes one more action than the allowance across phases. Both the host and the controller must locate the submitted `phases` array. The checker recounts the named operation there and compares it with `admission_failure.actual`. All four refusals precede actor launch. For issue, the checker follows the reported field through help to its inventory row, removes one unused issue and runs at the bound. Alice must read the same file bytes as in the original example and Bob's fresh read must still fail.

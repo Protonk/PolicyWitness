@@ -157230,7 +157230,7 @@
             },
             "id": "refusals.admission.field",
             "kind": "field",
-            "prose": "The capacity rule's field name, including actor policy ownership where retained.",
+            "prose": "The capacity rule's field name, including actor policy ownership where retained. For a schedule-wide extension count, this names the operation counted (`extension.issue`, `extension.transfer`, `extension.consume` or `extension.release`). The corresponding `request_failure.path` is `[\"phases\"]`, the collection containing those actions.",
             "title": "field"
           },
           {
@@ -264028,7 +264028,7 @@
             },
             "id": "refusals.admission.field",
             "kind": "field",
-            "prose": "The capacity rule's field name, including actor policy ownership where retained.",
+            "prose": "The capacity rule's field name, including actor policy ownership where retained. For a schedule-wide extension count, this names the operation counted (`extension.issue`, `extension.transfer`, `extension.consume` or `extension.release`). The corresponding `request_failure.path` is `[\"phases\"]`, the collection containing those actions.",
             "title": "field"
           },
           {
@@ -459120,7 +459120,7 @@
             },
             "id": "refusals.admission.field",
             "kind": "field",
-            "prose": "The capacity rule's field name, including actor policy ownership where retained.",
+            "prose": "The capacity rule's field name, including actor policy ownership where retained. For a schedule-wide extension count, this names the operation counted (`extension.issue`, `extension.transfer`, `extension.consume` or `extension.release`). The corresponding `request_failure.path` is `[\"phases\"]`, the collection containing those actions.",
             "title": "field"
           },
           {
@@ -590994,7 +590994,7 @@
             },
             "id": "refusals.admission.field",
             "kind": "field",
-            "prose": "The capacity rule's field name, including actor policy ownership where retained.",
+            "prose": "The capacity rule's field name, including actor policy ownership where retained. For a schedule-wide extension count, this names the operation counted (`extension.issue`, `extension.transfer`, `extension.consume` or `extension.release`). The corresponding `request_failure.path` is `[\"phases\"]`, the collection containing those actions.",
             "title": "field"
           },
           {

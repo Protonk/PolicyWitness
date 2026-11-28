@@ -300,7 +300,15 @@ func admissionRefusalReply(parsed: PWRunnerRunSpec, refused: PWRunnerAdmissionFa
 }
 
 func requestCapacityFailure(_ record: PWRunnerAdmissionFailure, parsed: PWRunnerRunSpec? = nil) -> PWRunnerRequestFailure {
-    var path = record.field == AdmissionField.phaseActions.spelling ? ["phases"] : record.field.split(separator: ".").map(String.init)
+    var path: [String]
+    switch record.field {
+    case AdmissionField.phaseActions.spelling, AdmissionField.issues.spelling, AdmissionField.transfers.spelling,
+         AdmissionField.consumes.spelling, AdmissionField.releases.spelling:
+        // These limits count actions across the submitted phases.
+        path = ["phases"]
+    default:
+        path = record.field.split(separator: ".").map(String.init)
+    }
     if let index = record.step_index {
         if record.field == AdmissionField.target.spelling || record.field == AdmissionField.args.spelling { path.insert("attempt", at: 0) }
         path = (parsed?.probePath(index) ?? ["probe_plan", String(index)]) + path
