@@ -354,7 +354,8 @@ tests/lib/python.sh docs/generate_contract_stamps.py
 The first command updates authored spans, the second reads them for the field
 exports and inventory, and the third presents the contract statements.
 `make refresh` first projects the worker's C policy payload maximum, the client's Swift
-reply retention and the two Rust CLI timeout defaults. The limits check refuses a stale projection and
+reply retention, the two Rust CLI timeout defaults and the worker's exec child deadline,
+attempt budget and reap grace. The limits check refuses a stale projection and
 names this target. The limits case mutates the declarations and checks that
 refusal preserves the inputs. After refreshing the spans, exports and contract,
 the target renders the architecture figures, refreshes worker identity and checks

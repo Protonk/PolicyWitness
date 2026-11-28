@@ -286,6 +286,71 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
                              else ['help.run', 'run.no_arguments', 'test_input.run.no_arguments'])
             self.assertEqual(projected[timeouts.SWIFT] != (root / timeouts.SWIFT).read_text(), command == 'Run')
 
+    def test_exec_allowance_changes_are_independent_and_checks_preserve_inputs(self):
+        import exec_timing
+        root = self.checkout()
+        header = root / exec_timing.HEADER
+        original = header.read_text()
+        rows, margin = exec_timing.allowances(original)
+        window = rows['exec_attempt_budget'] + margin
+
+        def define(name, body):
+            mutated, count = re.subn(rf'^(#define {name}[ \t]+)[^\n]*$', lambda match: match[1] + body, original, flags=re.M)
+            self.assertEqual(count, 1, name)
+            return mutated
+
+        child, grace = 'PW_EXEC_CHILD_DEADLINE_MS_DEFAULT', 'PW_EXEC_REAP_GRACE_MS'
+        margin_name, budget = 'PW_EXEC_ATTEMPT_BUDGET_MARGIN_MS', exec_timing.BUDGET
+        duplicate = original.replace(f'#define {grace}', f'#define {grace} 1L\n#define {grace}', 1)
+        for label, mutated, diagnostic in [
+            ('child resized', define(child, f"{rows['exec_child_wait'] + 1}L"), 'make refresh'),
+            ('child zero', define(child, '0L'), 'positive'),
+            ('child expression', define(child, '(5 * 2000L)'), 'decimal long literal'),
+            ('child continued', define(child, f"{rows['exec_child_wait']}L \\\n    + 1L"), 'decimal long literal'),
+            ('child commented', define(child, f"{rows['exec_child_wait']}L /* ms */"), 'decimal long literal'),
+            ('margin resized', define(margin_name, f'{margin + 1}L'), 'make refresh'),
+            ('margin leaves no budget', define(margin_name, f'{window}L'), 'positive'),
+            ('margin exceeds the window', define(margin_name, f'{window + 1}L'), 'positive'),
+            ('budget literal', define(budget, f"{rows['exec_attempt_budget']}L"), 'must be (PW_WORKER_WINDOW_MS'),
+            ('window resized', define('PW_WORKER_WINDOW_MS', f'{window + 1}L'), 'make refresh'),
+            ('grace resized', define(grace, f"{rows['exec_reap_grace'] + 1}L"), 'make refresh'),
+            ('grace unconvertible', define(grace, f'{exec_timing.LONGEST_MS + 1}L'), 'positive'),
+            ('grace duplicated', duplicate, 'one definition'),
+            ('grace absent', re.sub(rf'^#define {grace}\b[^\n]*\n', '', original, flags=re.M), 'one definition'),
+        ]:
+            with self.subTest(label=label):
+                self.assertNotEqual(mutated, original)
+                header.write_text(mutated)
+                before = fixture_inputs.snapshot(root)
+                result = self.command(root, '--check')
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertEqual(before, fixture_inputs.snapshot(root))
+
+        def values(text):
+            return {row['id']: (row['value'], row['behavior']) for row in json.loads(text)['limits']}
+        current = values((root / exec_timing.MANIFEST).read_text())
+        swift = (root / exec_timing.SWIFT_TEST).read_text()
+        for name, body, moved, moves_swift in [
+            (child, f"{rows['exec_child_wait'] + 1}L", 'exec_child_wait', False),
+            (margin_name, f'{margin + 1}L', 'exec_attempt_budget', True),
+            (grace, f"{rows['exec_reap_grace'] + 1}L", 'exec_reap_grace', False),
+        ]:
+            with self.subTest(projected=name):
+                header.write_text(define(name, body))
+                expected, projected = exec_timing.projections(root)
+                after = values(projected[exec_timing.MANIFEST])
+                self.assertEqual([key for key in current if current[key] != after[key]], [moved])
+                self.assertEqual(after[moved][0], expected[moved])
+                self.assertEqual(after[moved][1] != current[moved][1], moves_swift)
+                self.assertEqual(projected[exec_timing.SWIFT_TEST] != swift, moves_swift)
+        # The window is the host's to own: the budget row moves, the margin's two copies stay.
+        header.write_text(define('PW_WORKER_WINDOW_MS', f'{window + 1}L'))
+        expected, projected = exec_timing.projections(root)
+        after = values(projected[exec_timing.MANIFEST])
+        self.assertEqual(after['exec_attempt_budget'], (rows['exec_attempt_budget'] + 1, current['exec_attempt_budget'][1]))
+        self.assertEqual(projected[exec_timing.SWIFT_TEST], swift)
+
     def test_reply_retention_projection_refuses_stale_or_malformed_declarations_without_writing(self):
         import reply_retention
         root = self.checkout()

@@ -77,7 +77,8 @@ def input_paths(root):
     from policy_source import CHECK_INPUTS as POLICY_INPUTS
     from reply_retention import CHECK_INPUTS as RETENTION_INPUTS
     from cli_timeouts import CHECK_INPUTS as TIMEOUT_INPUTS
-    return sorted({*INPUTS, *POLICY_INPUTS, *RETENTION_INPUTS, *TIMEOUT_INPUTS, *span_documents(root), CONTRACT_NAME, MATRIX_NAME,
+    from exec_timing import CHECK_INPUTS as EXEC_TIMING_INPUTS
+    return sorted({*INPUTS, *POLICY_INPUTS, *RETENTION_INPUTS, *TIMEOUT_INPUTS, *EXEC_TIMING_INPUTS, *span_documents(root), CONTRACT_NAME, MATRIX_NAME,
                    *markdown_reader.source_files(root), *cited_paths(root / "docs/limits.json")})
 
 
@@ -316,9 +317,11 @@ def main():
         from policy_source import check as check_policy_source
         from reply_retention import check as check_reply_retention
         from cli_timeouts import check as check_cli_timeouts
+        from exec_timing import check as check_exec_timing
         check_policy_source(ROOT)
         check_reply_retention(ROOT)
         check_cli_timeouts(ROOT)
+        check_exec_timing(ROOT)
         limits = load_limits(ROOT / "docs/limits.json")
         rows = load_matrix(ROOT / MATRIX_NAME)
         before = path.read_text()

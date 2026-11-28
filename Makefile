@@ -7,8 +7,9 @@
 #
 # Targets
 #   help      Print this card (also the default for bare make).
-#   refresh   Project policy source capacity, client reply retention and CLI timeout defaults, refresh
-#             the limits, interface, contract, architecture and identity copies, then check them.
+#   refresh   Project policy source capacity, client reply retention, CLI timeout defaults and the
+#             worker's exec allowances, refresh the limits, interface, contract, architecture and
+#             identity copies, then check them.
 #   build     Compile, sign and embed evidence into $(DIST_DIR)/PolicyWitness.app.
 #   test      Run the default battery against $(DIST_DIR)/PolicyWitness.app into
 #             tests/out/runs/default. Does not build.
@@ -96,10 +97,11 @@ help:
 # worker identity after its last Swift input.
 # The checks run last, so a consumer refreshed out of order still fails here.
 refresh:
-	@echo "==> [refresh] project capacities and CLI timeout defaults and refresh their consumers"
+	@echo "==> [refresh] project capacities, CLI timeout defaults and exec allowances and refresh their consumers"
 	tests/lib/python.sh docs/policy_source.py
 	tests/lib/python.sh docs/reply_retention.py
 	tests/lib/python.sh docs/cli_timeouts.py
+	tests/lib/python.sh docs/exec_timing.py
 	tests/lib/python.sh docs/generate_limits.py
 	tests/lib/python.sh docs/generate_interface.py --refresh-inventory
 	tests/lib/python.sh docs/generate_contract_stamps.py --refresh-run-timeout

@@ -477,7 +477,7 @@ static scenario_t SCENARIOS[] = {
     /* #4 — exec attempt budget. Six /bin/sleep helpers each outlive their
      * deadline. The budget cuts the plan: the last spawned child's deadline is
      * the remainder, later exec steps are refused before spawn, and the
-     * trailing read still completes. With the default ten-second deadline a
+     * trailing read still completes. With the longer default child deadline a
      * one-second budget admits exactly one child. */
     { .name = "exec_attempt_budget_remainder", .policy = SCEN_ALLOW_DEFAULT_POLICY,
       .step_count = EXEC_SLEEP_SLOTS + 1, .request_exit = 1, .populate_slots = populate_exec_budget,

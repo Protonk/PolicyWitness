@@ -113,7 +113,8 @@ cannot attribute it to a changed sandbox rule or exclude resource exhaustion.
 ### Exec attempt budget
 
 `exec_attempt_budget_remainder` shortens the worker's exec attempt budget to
-one second and keeps the default ten-second deadline. Six `/bin/sleep 30`
+one second and keeps the default child deadline (`exec_child_wait`), which the
+case needs to exceed that budget. Six `/bin/sleep 30`
 steps follow: exactly one spawns, its deadline is the budget remainder (its
 error says so), and the other five are refused before `posix_spawn` with
 errno 60 and no child. `exec_attempt_budget_sequence` grants 1.5 seconds with

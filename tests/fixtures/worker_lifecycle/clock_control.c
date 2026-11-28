@@ -170,7 +170,9 @@ int main(void) {
     pw_timing_t timing = {.proceed_ms = 60000, .budget_ms = 115000, .child_ms = 10000};
     assert(pw_timing_setup(&timing, e) == 0 && atomic_load(&e->failure_published) == 0);
     assert(timing.proceed_ticks == 1440000000ull && timing.budget_ticks == 2760000000ull);
-    assert(timing.child_ticks == 240000000ull && timing.reap_ticks == 24000000ull);
+    /* The reap grace is not an input here: setup reads the header's value,
+     * converted at this timebase's 24000 ticks per millisecond. */
+    assert(timing.child_ticks == 240000000ull && timing.reap_ticks == 24000ull * PW_EXEC_REAP_GRACE_MS);
     assert(timing.plan_deadline == timing.budget_ticks);
 
     /* Fault text is assembled without libc formatting and names absent scope. */
