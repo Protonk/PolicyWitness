@@ -12399,15 +12399,13 @@
       "cli": {
         "code": "admission_refused",
         "path": [
-          "extension",
-          "issue"
+          "phases"
         ]
       },
       "xpc": {
         "code": "admission_refused",
         "path": [
-          "extension",
-          "issue"
+          "phases"
         ]
       }
     }
@@ -13663,15 +13661,13 @@
       "cli": {
         "code": "admission_refused",
         "path": [
-          "extension",
-          "transfer"
+          "phases"
         ]
       },
       "xpc": {
         "code": "admission_refused",
         "path": [
-          "extension",
-          "transfer"
+          "phases"
         ]
       }
     }
@@ -14816,15 +14812,13 @@
       "cli": {
         "code": "admission_refused",
         "path": [
-          "extension",
-          "consume"
+          "phases"
         ]
       },
       "xpc": {
         "code": "admission_refused",
         "path": [
-          "extension",
-          "consume"
+          "phases"
         ]
       }
     }
