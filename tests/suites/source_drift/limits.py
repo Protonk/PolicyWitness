@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 import time
@@ -258,18 +259,24 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
         original = source.read_text()
         values = timeouts.defaults(original)
         for command in ('Run', 'Verify'):
-            declaration = f'Self::{command} => {values[command]:_},'
+            arm = re.compile(rf'(pub const fn default_ms\b[^}}]*?Self::{command}\s*=>\s*)[0-9_]+')
+
+            def with_value(literal):
+                mutated, count = arm.subn(lambda match: match[1] + str(literal), original)
+                self.assertEqual(count, 1, command)
+                return mutated
+
             changed = 2 if values[command] == 1 else values[command] - 1
             for literal, diagnostic in [(str(changed), 'make refresh'), ('0', 'positive'),
                                         ('1\n + 1', 'decimal literal'), (str(2**63), 'representable')]:
                 with self.subTest(command=command, literal=literal):
-                    source.write_text(original.replace(declaration, f'Self::{command} => {literal},', 1))
+                    source.write_text(with_value(literal))
                     before = fixture_inputs.snapshot(root)
                     result = self.command(root, '--check')
                     self.assertEqual(result.returncode, 1, result.stderr)
                     self.assertIn(diagnostic, result.stderr)
                     self.assertEqual(before, fixture_inputs.snapshot(root))
-            source.write_text(original.replace(declaration, f'Self::{command} => {changed},', 1))
+            source.write_text(with_value(changed))
             projected = timeouts.projections(root)
             def cases(text):
                 return {case['id']: case for case in json.loads(text)['cases']}
