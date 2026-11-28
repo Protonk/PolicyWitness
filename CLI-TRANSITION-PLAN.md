@@ -38,7 +38,7 @@ Base help lists `runner`. Its card distinguishes registry inspection, a fixed ve
 
 The command declarations supply `--timeout-ms <n>` and the omitted defaults on `help run` and beside `verify` on `help runner`. Run refuses zero and verify clamps it to one millisecond. The signed verify-default mutation compares both cards, client argv, transport captures and the direct Swift client. [Declarations](controller/src/interface/run_args.rs) · [Mutation record](controller/interface/mutations.json) · [Invocation checks](tests/suites/integration/timeout_cards.py)
 
-The build guide gives the maintainer refresh for both CLI timeout defaults, policy source and client reply retention. [Build repair procedure](docs/BUILD.md#repair-a-stale-generated-copy)
+The build guide gives the maintainer refresh for both CLI timeout defaults, policy source, client reply retention and the worker's exec allowances. [Build repair procedure](docs/BUILD.md#repair-a-stale-generated-copy)
 
 The timing audit traces 29 limits to their clocks, fields and controls. “Which wait ended?” opens with the interval a caller can calculate from a finished run, then follows deadlines that change what can run, what evidence survives or what to do next with an accepted profile. The guide explains `attempt_limit` and points to removal recovery. At staging, follow base `help` to the bare `result` card and its tagged guide reference, replay the saved-result checks, and observe the delayed create. [Timing work and acceptance](docs/guide/USER-GUIDE-PLAN.md#timing-in-039)
 
@@ -271,6 +271,10 @@ Construct the initial Atlas alongside the command-line transition. Let the maint
 During 0.4.0, compare the four retained file-open runs, then examine when the host cleared its copy of an extension token. For each comparison, identify the independent observation, the assertion the checker made and any conclusion the evidence still leaves open. Use the token comparison in the Atlas custody section. [Comparison study and fixture account](tests/atlas/COMPARE-PLAN.md)
 
 The accepted pytest work can proceed independently of both releases. Its archive reader and per-family shared blob store keep collection checks and per-item source observations. The Atlas can read existing evidence without either change. [Pytest evidence plan](tests/PYTEST-EVIDENCE-PLAN.md)
+
+## Maintainer tooling after 0.5.0
+
+Use changes to the shipped verbs to rehearse a single maintainer command for propagating app declarations and locating repairs. [Make verbs transition plan](MAKE-VERBS-TRANSITION-PLAN.md)
 
 ## Internal 1.0 completion
 
