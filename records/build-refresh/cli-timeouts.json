@@ -1,0 +1,149 @@
+{
+  "scope": "Local signed development builds. Each run identifies the app it exercised. The trial directories and raw captures are disposable; the plan gives the independent edits to replay.",
+  "prior_attempt": {
+    "revision": "9b33785d",
+    "verify_trial": "fa5cced8",
+    "build_refusal": "Stale BYOXPC DOT, SVG stamp and ARCHITECTURE table after two successful refreshes.",
+    "production": "Stopped the superseded selection after preflight passed. Its other 97 cases were unrun."
+  },
+  "verification": [
+    {
+      "trial": "production",
+      "source": "1a997b586d814c16646c6523fbbfd642a839a470",
+      "contract": "development:3e258ed31f00bddcfd5efce8fa04e2084032cafc5292071e5a0dc399f17a6ea0",
+      "run_directory": "cli-timeouts-final",
+      "run_id": "20261128T163848Z_4f5afe1e",
+      "outcomes": {
+        "pass": 98
+      },
+      "observed_ms": {
+        "run-omitted": 240000,
+        "run-explicit": 1700,
+        "runner-omitted": 5000,
+        "runner-explicit": 1700,
+        "runner-zero": 1,
+        "direct_client": 240000
+      },
+      "run_zero_exit": 2,
+      "run_zero_invoked_client": false,
+      "sha256": {
+        "run_json": "8d141a70b71ec3a6fd73e1903fe49c5a6703138834dcd6b2954daaadeccadf2d",
+        "before_and_after": "970b025010f567445df21d14c3be3f1f4de33c9d66e19acc7dbd3a32b5c26ae9",
+        "observed_json": "fc1e255cc758a3d3fed9d1f378b0f0e2b455dc3143bf557289a8d4c3b4f1090c",
+        "controller": "db6dd4dd34e9ec640648dfb261a09b0845c7c2caf152a176f7c41089845fc0f6",
+        "client": "8bf3c558c8e808cf88c93d70ed042f0a29c2c2952b65e1401e9118c721b99b11",
+        "zip": "4ac82d14d7bbee26d843058f30f9404da79eb31b204ce318cf5242277db9a81e"
+      }
+    },
+    {
+      "trial": "run only",
+      "source": "40982947acf63a57d6c87d922180458525c622f3",
+      "contract": "development:0f20998524c4d027ab8601cf9f0973eb25b164fdd52b8fb4ce9583476507a579",
+      "run_directory": "cli-timeouts-run",
+      "run_id": "20261128T164042Z_6cb57b68",
+      "outcomes": {
+        "pass": 2
+      },
+      "observed_ms": {
+        "run-omitted": 241003,
+        "run-explicit": 1700,
+        "runner-omitted": 5000,
+        "runner-explicit": 1700,
+        "runner-zero": 1,
+        "direct_client": 241003
+      },
+      "run_zero_exit": 2,
+      "run_zero_invoked_client": false,
+      "sha256": {
+        "run_json": "ceb2eb15215d6a0781b38e42112d6074f79160304cfd96e08386763fccf24c78",
+        "before_and_after": "93cd91ffd5e12a415fa4c2ff9df49fdf7035c9a974698776ac57b19971584aee",
+        "observed_json": "7ccec3048db032845bf43c7c83a173e1b81bc94d70273d2ced337e6026ee28e2",
+        "controller": "1ad5c5e3e332cf952ee5880847a2b61d8b16d1d2b8117490bd4d9386a09c391a",
+        "client": "33e30155da03acf0b9590b2c31e9e9e39c37cd765620f1903973cf1e58deaf05",
+        "zip": "1e86417ac489cb14964675df8be59b238d6891487f28ce440b043b80f4731529"
+      }
+    },
+    {
+      "trial": "verify only",
+      "source": "dec6c1b64c305a28a0edffe7efc46b3f1e7ccfbd",
+      "contract": "development:1c6cce29d9e8a6f6c0c84d49f7728a9359b8178015f008314d27944a81498a94",
+      "run_directory": "cli-timeouts-verify",
+      "run_id": "20261128T164101Z_4c749f73",
+      "outcomes": {
+        "pass": 2
+      },
+      "observed_ms": {
+        "run-omitted": 240000,
+        "run-explicit": 1700,
+        "runner-omitted": 6001,
+        "runner-explicit": 1700,
+        "runner-zero": 1,
+        "direct_client": 240000
+      },
+      "run_zero_exit": 2,
+      "run_zero_invoked_client": false,
+      "sha256": {
+        "run_json": "2beb2a7c2e686ee0120a1a687bd77577fe5628d23fde40392fa720dad7524f28",
+        "before_and_after": "539415652eba19db684e9d62bd5ac590b96787e69c841edabd366945d2c520e2",
+        "observed_json": "8b654aafa62e2a35f1b5ac45f5f65c484d3b80716482954efebf26682ce23868",
+        "controller": "e230ff722cb72eb2ea0a0a13005654d1091635bd8719ccc177228cc5d4071a43",
+        "client": "a3d73b58dd90cc5c5e4953782ee15214fcdcaaf771b1c06f7bb7b59b52250253",
+        "zip": "ede19950da4493aa016d82adfe9722bb091a11133a154c8826817226fbfc134c"
+      }
+    }
+  ],
+  "refresh": {
+    "source_check": "Each one-arm edit was refused with make refresh named; git diff was unchanged by the check.",
+    "repeat": "Two refreshes produced byte-identical tracked diffs on each trial. Production refresh left a clean tree.",
+    "mixed_shape_control": {
+      "status": 2,
+      "error": "contract stamps: stale surface shape goldens: tests/fixtures/contract/surfaces/transport.json; run tests/lib/python.sh docs/generate_contract_stamps.py --refresh-shapes and review the diff\nmake: *** [refresh] Error 1",
+      "all_goldens_unchanged": true,
+      "golden_count": 19,
+      "goldens": {
+        "transport.json": "7a5263eb1bf0a72da7b11f6d0d132370ea33ada1f14813d9e69b60410363b69d",
+        "installation.json": "e657ceef16b2a64596137f66ced4650149e7a2504d9c0b752aaaee10b229d3fc"
+      },
+      "changed_files": [
+        "controller/integration/interface_cases.json",
+        "controller/interface/inventory.json",
+        "controller/src/interface/admission_fields.rs",
+        "controller/src/interface/run_args.rs",
+        "docs/LIMITS.md",
+        "docs/limits.json",
+        "runner/Sources/PWRunnerCore/PWRunnerAPI.swift",
+        "tests/fixtures/contract/surfaces/transport.json"
+      ]
+    }
+  },
+  "test_fixture_correction": {
+    "commit": "35568d7b",
+    "scope": "Only the source-drift fixture changed. Both Rust literals were ungrouped without changing their values for the before and after comparisons.",
+    "cases": [
+      {
+        "directory": "ungrouped-before",
+        "run_id": "20261128T164333Z_f3cd3f28",
+        "outcomes": {
+          "fail": 1
+        },
+        "run_json_sha256": "ed769471342c7e2e72a33337bcca62bd87fce2ff2692f1534d24db5f0d6602f9"
+      },
+      {
+        "directory": "ungrouped-after",
+        "run_id": "20261128T164356Z_b3a5e37d",
+        "outcomes": {
+          "pass": 1
+        },
+        "run_json_sha256": "67d6f7beace8dcdd93d50222c937faa979164209b89d0e7c4972819cd5d9f88a"
+      },
+      {
+        "directory": "timeout-control-clean",
+        "run_id": "20261128T164427Z_5e33a4fe",
+        "outcomes": {
+          "pass": 1
+        },
+        "run_json_sha256": "b8111b5e4ec4781d48b98039fb6c48bc959e3defd0f3d58b542b0cda49c46115"
+      }
+    ]
+  }
+}
