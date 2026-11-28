@@ -112,5 +112,27 @@
     "number": "1730",
     "version": "0.3.8"
   },
-  "override_ceiling": "Native compile with child default 60001. The omitted path selected 60001 and a child exited naturally at 9500. The parser refused explicit 60001 at the separate 60000 override ceiling."
+  "override_ceiling": "Native compile with child default 60001. The omitted path selected 60001 and a child exited naturally at 9500. The parser refused explicit 60001 at the separate 60000 override ceiling.",
+  "final_selection": {
+    "source": "d3b43e23b0cf6f1905ecc957bf9d36b82b1b3196",
+    "contract": "development:3e258ed31f00bddcfd5efce8fa04e2084032cafc5292071e5a0dc399f17a6ea0",
+    "run_id": "20261128T202108Z_afb3d508",
+    "outcomes": {
+      "pass": 9
+    },
+    "cases": [
+      "source_drift/runner_source_manifests_agree",
+      "source_drift/limits_documentation",
+      "source_drift/build_documentation",
+      "source_drift/generator_contract",
+      "runner_abi_layout/c_swift_layout_agreement",
+      "runner_c_worker_harness/exec_attempt_budget_remainder",
+      "runner_c_worker_harness/exec_attempt_budget_sequence",
+      "runner_c_worker_harness/clock_arithmetic",
+      "runner_c_worker_harness/exec_control_states"
+    ],
+    "run_json_sha256": "22e3b684ef9933c2ae820913730f4b035cb9df5eb07bb67e59488907d8eaacb6",
+    "app_before_and_after_sha256": "5c9686677afd485b2a6c295fbc53863ec4e4bc262e58b6803132293b945f7874",
+    "controller_sha256": "9755e9d215774e324287ff0fda8626119ef9a33249d110733c78f030faaf95e3"
+  }
 }
