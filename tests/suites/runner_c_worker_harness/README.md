@@ -497,7 +497,11 @@ records hashes/counts for 58 attempts against the pre-refactor producer and
 identifies the exact source, fixture and header bytes used. Descriptor numbers
 are normalized by pipe role; all other recorded values and order remain in the
 digest. A candidate must preserve this call policy. Do not refresh the golden
-from a changed candidate merely to make it pass.
+from a changed candidate merely to make it pass. Three attempts run the reap
+loop until the production reap grace expires: `timing_regression` attempt 31,
+`signal_success_pending_reap` and `final_eintr_local_deadline`. Their counts
+and digests move with `exec_reap_grace`, so a changed grace needs this review;
+`make refresh` does not touch the golden.
 
 New branch controls independently check collection snapshots, both stream
 errors and error revents, read precedence over error revents, recovered
