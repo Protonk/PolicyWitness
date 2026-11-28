@@ -8,7 +8,7 @@
 # Targets
 #   help      Print this card (also the default for bare make).
 #   refresh   Project policy source capacity, client reply retention and CLI timeout defaults, refresh
-#             the limits, interface, contract and identity copies, then check them.
+#             the limits, interface, contract, architecture and identity copies, then check them.
 #   build     Compile, sign and embed evidence into $(DIST_DIR)/PolicyWitness.app.
 #   test      Run the default battery against $(DIST_DIR)/PolicyWitness.app into
 #             tests/out/runs/default. Does not build.
@@ -92,7 +92,8 @@ help:
 
 # refresh: the projection, then each consumer in dependency order: the limits
 # spans, the interface exports that record the manifest digest, the contract
-# statements and stamps, and the worker identity after its last Swift input.
+# statements and stamps, the architecture figures that cite limits, and the
+# worker identity after its last Swift input.
 # The checks run last, so a consumer refreshed out of order still fails here.
 refresh:
 	@echo "==> [refresh] project capacities and CLI timeout defaults and refresh their consumers"
@@ -102,10 +103,12 @@ refresh:
 	tests/lib/python.sh docs/generate_limits.py
 	tests/lib/python.sh docs/generate_interface.py --refresh-inventory
 	tests/lib/python.sh docs/generate_contract_stamps.py --refresh-run-timeout
+	tests/lib/python.sh docs/generate_architecture.py
 	tests/lib/python.sh docs/generate_worker_identity.py
 	tests/lib/python.sh docs/generate_limits.py --check
 	tests/lib/python.sh docs/generate_interface.py --check
 	tests/lib/python.sh docs/generate_contract_stamps.py --check
+	tests/lib/python.sh docs/generate_architecture.py --check
 	tests/lib/python.sh docs/generate_worker_identity.py --check
 
 # build: one path through build.sh, which compiles (Cargo for the Rust pieces,

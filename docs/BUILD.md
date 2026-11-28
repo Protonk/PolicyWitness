@@ -110,7 +110,8 @@ Run `make refresh` after editing one of these declarations.
 | Run and runner verify timeouts | `Timeout::default_ms` in the [command declarations](../controller/src/interface/run_args.rs) supplies the two omitted operands to the cards, invocations, limits inventory and the numeric expectations in the CLI corpus. Run also supplies the direct Swift client's fallback and the `client_rpc_wait.value` in the transport and installation shape goldens. Other shape differences require separate review. |
 
 The projections finish before the generators read the inventory. Refresh then
-updates the limit spans, interface exports, contract statements and worker
+updates the limit spans, interface exports, contract statements, architecture
+figures (including the verify wait in the BYOXPC diagram) and worker
 identity, and checks them after the final write. Review the diff and repeat
 the command to confirm it makes no further changes. Run the signed boundary
 checks against the intended values. Agreement among generated copies establishes

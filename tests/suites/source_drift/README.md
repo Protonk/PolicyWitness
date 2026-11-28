@@ -357,7 +357,8 @@ exports and inventory, and the third presents the contract statements.
 reply retention and the two Rust CLI timeout defaults. The limits check refuses a stale projection and
 names this target. The limits case mutates the declarations and checks that
 refusal preserves the inputs. After refreshing the spans, exports and contract,
-the target refreshes worker identity and checks all four consumers. If a
+the target renders the architecture figures, refreshes worker identity and checks
+each consumer. The BYOXPC diagram and its table read the verify timeout. If a
 Swift source under `runner/Sources` changes, refresh worker identity after
 its final edit. Check each affected owner again after the last writer.
 Refresh accepts a change to the run timeout value alone in the two reservation
