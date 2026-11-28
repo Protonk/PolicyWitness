@@ -595,7 +595,7 @@ func actorAdmissionFailure(_ parsed: PWRunnerRunSpec) -> PWRunnerAdmissionFailur
             if let r = AdmissionStringRule(field: AdmissionField.entitlementKey(i, j), maximum: PWActorLimits.entitlementKeyBytes, requiresCString: true).failure(key) { return r }
         }
         guard let policy = actor.sandbox.policy else { continue }
-        if let r = AdmissionStringRule(field: AdmissionField.actorPolicySource(i), maximum: PWShmLayout.policyBytes - 1, requiresCString: true).failure(policy.sbpl_source) { return r }
+        if let r = AdmissionStringRule(field: AdmissionField.actorPolicySource(i), maximum: policySourceMaxBytes, requiresCString: true).failure(policy.sbpl_source) { return r }
         if let n = policy.params?.count, let r = count(AdmissionField.actorPolicyParams(i), n, PWShmLayout.maxParams) { return r }
         for param in workerParamsFromPolicy(policy) {
             if var r = AdmissionStringRule(field: AdmissionField.key, maximum: parameterKeyAdmission.maximum, requiresCString: true).failure(param.key) {

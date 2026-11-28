@@ -1,5 +1,5 @@
 """Generated worker ABI identity. Public identities come from candidate plists."""
 
 # BEGIN GENERATED WORKER IDENTITY (docs/generate_worker_identity.py)
-WORKER_IDENTITY = "818049671d97b783d2bc83770fe46af9e30de7ca01d7b4942cd9c8ae1e6dc4f6"
+WORKER_IDENTITY = "3e0b52e667f4495f5d4432b3d1584191122868956586925d3286ec0b4109c43d"
 # END GENERATED WORKER IDENTITY

@@ -7,6 +7,20 @@ separately; changing protocol code does not require acknowledging a new layout.
 """
 
 
+from pathlib import Path
+
+
+GOLDEN = 'tests/fixtures/contract/abi_layout.txt'
+
+
+def policy_source_maximum(text=None):
+    if text is None:
+        text = (Path(__file__).resolve().parents[2] / GOLDEN).read_text()
+    storage, = [line.removeprefix('PW_SHM_POLICY_BYTES=') for line in text.splitlines()
+                if line.startswith('PW_SHM_POLICY_BYTES=')]
+    return int(storage) - 1
+
+
 def parse(text):
     values = {}
     for line in text.splitlines():

@@ -47,8 +47,8 @@
 #define PW_SHM_ABI_MAGIC 0x50574944u
 #define PW_SHM_ABI_IDENTITY_BYTES 32u
 /* BEGIN GENERATED WORKER IDENTITY (docs/generate_worker_identity.py) */
-#define PW_WORKER_ABI_IDENTITY_HEX "818049671d97b783d2bc83770fe46af9e30de7ca01d7b4942cd9c8ae1e6dc4f6"
-static const uint8_t PW_WORKER_ABI_IDENTITY[32] = {0x81, 0x80, 0x49, 0x67, 0x1d, 0x97, 0xb7, 0x83, 0xd2, 0xbc, 0x83, 0x77, 0x0f, 0xe4, 0x6a, 0xf9, 0xe3, 0x0d, 0xe7, 0xca, 0x01, 0xd7, 0xb4, 0x94, 0x2c, 0xd9, 0xc8, 0xae, 0x1e, 0x6d, 0xc4, 0xf6};
+#define PW_WORKER_ABI_IDENTITY_HEX "3e0b52e667f4495f5d4432b3d1584191122868956586925d3286ec0b4109c43d"
+static const uint8_t PW_WORKER_ABI_IDENTITY[32] = {0x3e, 0x0b, 0x52, 0xe6, 0x67, 0xf4, 0x49, 0x5f, 0x5d, 0x44, 0x32, 0xb3, 0xd1, 0x58, 0x41, 0x91, 0x12, 0x28, 0x68, 0x95, 0x65, 0x86, 0x92, 0x5d, 0x32, 0x86, 0xec, 0x0b, 0x41, 0x09, 0xc4, 0x3d};
 /* END GENERATED WORKER IDENTITY */
 
 /* Bounded so the host reserves a region of known size. 256 slots ×
@@ -58,7 +58,8 @@ static const uint8_t PW_WORKER_ABI_IDENTITY[32] = {0x81, 0x80, 0x49, 0x67, 0x1d,
  * specimen plan. The param cap is sized for real-world SBPL profile
  * closures (Apple system profiles bind 100+ derived params once
  * imports are resolved), with substantial headroom. */
-#define PW_SHM_POLICY_BYTES 262144u /* includes terminating NUL */
+#define PW_POLICY_SOURCE_MAX_BYTES 262143u
+#define PW_SHM_POLICY_BYTES (PW_POLICY_SOURCE_MAX_BYTES + 1u) /* includes terminating NUL */
 #define PW_SHM_MAX_STEPS    256u
 #define PW_SHM_SLOT_BYTES   8192u
 /* Exact submitted issue path, including the terminator (pw_authority_bytes.h's path bound). */

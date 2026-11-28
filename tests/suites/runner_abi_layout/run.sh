@@ -197,6 +197,10 @@ if not layout_block_match:
     raise SystemExit("could not locate `enum PWShmLayout { ... }` in CWorker.swift")
 layout_body = layout_block_match.group("body")
 
+# The client shares the payload constant but does not compile PWShmLayout.
+evidence = Path(os.environ["PW_SWIFT_LAYOUT_FILE"]).with_name("PWRunnerLifecycleEvidence.swift").read_text()
+payload, = re.findall(r"^let policySourceMaxBytes: Int = ([0-9_]+)$", evidence, re.M)
+shared = {"policySourceMaxBytes": int(payload)}
 swift_values: dict[str, int] = {}
 const_re = re.compile(
     r"(?:public\s+)?static\s+let\s+(?P<name>[A-Za-z_][A-Za-z0-9_]*)\s*:\s*[A-Za-z0-9_]+\s*=\s*(?P<value>[^\n]+)"
@@ -213,7 +217,7 @@ for m in const_re.finditer(layout_body):
         continue
     try:
         # Allow simple arithmetic over previously-declared constants.
-        swift_values[name] = int(eval(raw, {"__builtins__": {}}, swift_values))
+        swift_values[name] = int(eval(raw, {"__builtins__": {}}, shared | swift_values))
     except Exception as e:
         raise SystemExit(
             f"could not parse PWShmLayout constant {name!r} = {raw!r}: {e}"

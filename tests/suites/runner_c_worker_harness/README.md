@@ -314,7 +314,7 @@ no raw `apply_rc` scalar is interpreted without an apply observation.
     incompatible magic prefix must refuse before publishing shared evidence.
 12. **prepared_unset** — host never set `prepared=1` → exit 5.
 13. **step_count_overflow** — header `step_count > PW_SHM_MAX_STEPS` → exit 6.
-14. **policy_overflow** — policy text exceeds the worker's 256 KiB cap → exit 7,
+14. **policy_overflow** — policy text exceeds the worker's source capacity → exit 7,
     failure code 2, and no EOF receipt: the read stops before EOF. The header's
     expectation is pinned at the capacity so this refusal, not the header's
     out-of-range refusal, is the one reached.

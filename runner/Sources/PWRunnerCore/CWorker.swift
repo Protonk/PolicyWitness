@@ -49,8 +49,8 @@ import CryptoKit
 /// rather than a runtime shm misalignment.
 enum PWShmLayout {
     // BEGIN GENERATED WORKER IDENTITY (docs/generate_worker_identity.py)
-    static let abiIdentityHex = "818049671d97b783d2bc83770fe46af9e30de7ca01d7b4942cd9c8ae1e6dc4f6"
-    static let abiIdentity: [UInt8] = [0x81, 0x80, 0x49, 0x67, 0x1d, 0x97, 0xb7, 0x83, 0xd2, 0xbc, 0x83, 0x77, 0x0f, 0xe4, 0x6a, 0xf9, 0xe3, 0x0d, 0xe7, 0xca, 0x01, 0xd7, 0xb4, 0x94, 0x2c, 0xd9, 0xc8, 0xae, 0x1e, 0x6d, 0xc4, 0xf6]
+    static let abiIdentityHex = "3e0b52e667f4495f5d4432b3d1584191122868956586925d3286ec0b4109c43d"
+    static let abiIdentity: [UInt8] = [0x3e, 0x0b, 0x52, 0xe6, 0x67, 0xf4, 0x49, 0x5f, 0x5d, 0x44, 0x32, 0xb3, 0xd1, 0x58, 0x41, 0x91, 0x12, 0x28, 0x68, 0x95, 0x65, 0x86, 0x92, 0x5d, 0x32, 0x86, 0xec, 0x0b, 0x41, 0x09, 0xc4, 0x3d]
     // END GENERATED WORKER IDENTITY
 
     static let abiMagic: UInt32 = 0x50574944
@@ -61,7 +61,7 @@ enum PWShmLayout {
     static let phaseBytes: Int = 32
     static let slotBytes: Int       = 8192
     static let maxSteps: Int        = 256
-    static let policyBytes: Int     = 262144
+    static let policyBytes: Int     = policySourceMaxBytes + 1
     static let paramBytes: Int      = 512
     static let maxParams: Int       = 1024
     static let captureHeaderBytes: Int = 144
@@ -644,7 +644,7 @@ func decodeWorkerEvidence(_ base: UnsafePointer<UInt8>) -> PWWorkerEvidence? {
     if loadAcquire(base, offset: PWShmLayout.policyReadPublishedOffset) == 1 {
         let expected = UInt32(bitPattern: readI32(base, offset: PWShmLayout.policyBytesExpectedOffset))
         let received = UInt32(bitPattern: readI32(base, offset: PWShmLayout.policyBytesReceivedOffset))
-        if expected < PWShmLayout.policyBytes && received < PWShmLayout.policyBytes {
+        if expected <= policySourceMaxBytes && received <= policySourceMaxBytes {
             policyRead = PWWorkerPolicyRead(bytes_expected: Int(expected), bytes_received: Int(received))
         }
     }
@@ -818,7 +818,7 @@ func workerAdmissionFailure(_ input: CWorkerInput) -> PWRunnerAdmissionFailure? 
         r.index = index
         return r
     }
-    if let r = string(AdmissionField.policySource, input.policy, PWShmLayout.policyBytes - 1) { return r }
+    if let r = string(AdmissionField.policySource, input.policy, policySourceMaxBytes) { return r }
     if let r = check(AdmissionField.probePlan, input.slots.count, PWShmLayout.maxSteps, "items") { return r }
     if let r = check(AdmissionField.policyParams, input.params.count, PWShmLayout.maxParams, "items") { return r }
     for (position, slot) in input.slots.enumerated() {

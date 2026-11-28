@@ -1228,6 +1228,9 @@ fn phase_issues(reply: &PWRunnerRunResult, out: &mut Vec<IntegrityIssue>) {
     }
 }
 
+// Inclusive UTF-8 payload maximum, projected from the worker ABI by make refresh.
+const POLICY_SOURCE_MAX_BYTES: i64 = 262_143;
+
 fn policy_read_issues(
     reply: &PWRunnerRunResult,
     sub: &PWRunnerSubprocess,
@@ -1241,8 +1244,8 @@ fn policy_read_issues(
     let Some(read) = e.policy_read.as_ref() else {
         return;
     };
-    if !(0..=262_143).contains(&read.bytes_expected)
-        || !(0..=262_143).contains(&read.bytes_received)
+    if !(0..=POLICY_SOURCE_MAX_BYTES).contains(&read.bytes_expected)
+        || !(0..=POLICY_SOURCE_MAX_BYTES).contains(&read.bytes_received)
         || sub
             .policy_transfer_timeout
             .as_ref()

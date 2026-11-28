@@ -18,7 +18,7 @@ import Darwin
 func policyReadProblem(_ result: PWRunnerRunResult) -> String? {
     guard let sub = result.runner_subprocess, let evidence = sub.worker_evidence,
           let read = evidence.policy_read else { return nil }
-    let capacity = policyReceiptCapacityBytes
+    let capacity = policySourceMaxBytes
     guard (0...capacity).contains(read.bytes_expected), (0...capacity).contains(read.bytes_received) else {
         return "policy_read counts must lie within the source capacity"
     }

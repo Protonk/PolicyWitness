@@ -296,7 +296,7 @@
         "full",
         "partial"
       ],
-      "reads": "docs/limits.json and the documents it renders",
+      "reads": "the named payload maximum in the worker ABI header, its Swift and Rust projections, the storage row in the ABI golden, docs/limits.json and the documents it renders. A stale capacity projection names make refresh",
       "writes": "nothing",
       "refusals": [
         "stale_limits"

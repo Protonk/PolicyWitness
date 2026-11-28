@@ -15,6 +15,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'docs'))
 import markdown_reader
+sys.path.insert(0, str(ROOT / 'tests/lib'))
+from abi_golden import GOLDEN, policy_source_maximum
 
 
 def sha(data):
@@ -69,7 +71,34 @@ def exec_deadlines(pw, out):
                 steps=observations, trailing_read_hex=last['fresh_read']['content_hex'])
 
 
-def replay(app, guide, out, actor_result):
+def profile_capacity(pw, out, build, specimen):
+    # Use exactly the same source for the host compiler and the ordinary admission path.
+    golden = subprocess.check_output(['git', 'cat-file', 'blob', f"{build['commit']}:{GOLDEN}"], cwd=ROOT, text=True)
+    maximum = policy_source_maximum(golden)
+    version, rule = '(version 1)', '(allow default)'
+    text = version.ljust(maximum + 1 - len(rule)) + rule
+    specimen['policy']['sbpl_source'] = text
+    profile = out / 'large.json'
+    profile.write_text(json.dumps(specimen))
+    native = subprocess.run([pw.with_name('sbpl-check'), '--request', profile], capture_output=True, check=True)
+    run = subprocess.run([pw, 'run', profile], capture_output=True, timeout=40)
+    (out / 'compiler.json').write_bytes(native.stdout)
+    (out / 'admission.json').write_bytes(run.stdout)
+    compile_record = json.loads(native.stdout)['data']['compile']
+    refusal = json.loads(run.stdout)
+    admission = refusal['data']['runner_result']['admission_failure']
+    assert compile_record['ok'] and refusal['result']['normalized_outcome'] == 'bad_request'
+    measured = len(text.encode())
+    assert run.returncode == 1 and measured == maximum + 1
+    assert fields(admission, 'field', 'actual', 'maximum', 'unit') == dict(
+        field='policy.sbpl_source', actual=measured, maximum=maximum, unit='utf8_bytes')
+    reply = refusal['data']['runner_result']
+    assert reply.get('runner_subprocess') is None and reply['steps'] == []
+    return dict(policy_sha256=sha(text.encode()), input_bytes=measured, compile=compile_record,
+        cli=fields(refusal['result'], 'normalized_outcome', 'exit_code'), admission=admission)
+
+
+def replay(app, guide, out, actor_result, policy_only):
     out.mkdir()
     pw = app / 'Contents/MacOS/policy-witness'
     subprocess.run(['/usr/bin/codesign', '--verify', '--deep', '--strict', app], check=True)
@@ -79,6 +108,12 @@ def replay(app, guide, out, actor_result):
     publication = json.loads(receipt)
     digest = sha(guide.read_bytes())
     assert publication['build_contract'] == build['contract'] and publication['guide']['sha256'] == digest
+    if policy_only:
+        specimen = json.loads(subprocess.check_output([pw, 'example']))
+        observed = profile_capacity(pw, out, build, specimen)
+        (out / 'observations.json').write_text(json.dumps(dict(build=build, guide_sha256=digest,
+            profile_capacity=observed), indent=2) + '\n')
+        return
     doc = markdown_reader.read(guide)
     base = subprocess.check_output([pw, 'help']).decode().splitlines()
     assert 'result' in base
@@ -164,26 +199,7 @@ def replay(app, guide, out, actor_result):
         submission=late['data']['runner_client']['submission'], exists_after_return=after_return,
         later_hex=contents, envelope_sha256=sha((out / 'late-result.json').read_bytes()))
 
-    # Use exactly the same source for the host compiler and the ordinary admission path.
-    specimen = json.loads((out / 'read.json').read_bytes())
-    version, rule = '(version 1)', '(allow default)'
-    text = version.ljust(262144 - len(rule)) + rule
-    specimen['policy']['sbpl_source'] = text
-    profile = out / 'large.json'
-    profile.write_text(json.dumps(specimen))
-    native = subprocess.run([pw.with_name('sbpl-check'), '--request', profile], capture_output=True, check=True)
-    run = subprocess.run([pw, 'run', profile], capture_output=True, timeout=40)
-    (out / 'compiler.json').write_bytes(native.stdout)
-    (out / 'admission.json').write_bytes(run.stdout)
-    compile_record = json.loads(native.stdout)['data']['compile']
-    refusal = json.loads(run.stdout)
-    admission = refusal['data']['runner_result']['admission_failure']
-    assert compile_record['ok'] and refusal['result']['normalized_outcome'] == 'bad_request'
-    assert run.returncode == 1 and admission['actual'] == len(text.encode()) > admission['maximum']
-    reply = refusal['data']['runner_result']
-    assert reply.get('runner_subprocess') is None and reply['steps'] == []
-    observations['profile_capacity'] = dict(policy_sha256=sha(text.encode()), compile=compile_record,
-        cli=fields(refusal['result'], 'normalized_outcome', 'exit_code'), admission=admission)
+    observations['profile_capacity'] = profile_capacity(pw, out, build, json.loads((out / 'read.json').read_bytes()))
 
     if actor_result:
         actor_bytes = actor_result.read_bytes()
@@ -211,5 +227,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('app', 'guide', 'out', '--actor-result'):
         parser.add_argument(arg, type=Path)
+    parser.add_argument('--policy-source-only', action='store_true', help='replay just the source capacity FAQ')
     args = parser.parse_args()
-    replay(args.app.resolve(), args.guide.resolve(), args.out.resolve(), args.actor_result)
+    replay(args.app.resolve(), args.guide.resolve(), args.out.resolve(), args.actor_result, args.policy_source_only)

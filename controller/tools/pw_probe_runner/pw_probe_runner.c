@@ -1402,10 +1402,10 @@ int main(int argc, char **argv) {
      * be met and is refused as invalid host input before any policy byte is
      * consumed. Zero is a valid expectation (an admitted empty source). */
     const uint32_t policy_bytes_expected = hdr->policy_bytes_expected;
-    if (policy_bytes_expected > PW_SHM_POLICY_BYTES - 1u) {
+    if (policy_bytes_expected > PW_POLICY_SOURCE_MAX_BYTES) {
         fprintf(stderr,
                 "pw-probe-runner: header policy_bytes_expected=%u exceeds the %u-byte source capacity\n",
-                policy_bytes_expected, PW_SHM_POLICY_BYTES - 1u);
+                policy_bytes_expected, PW_POLICY_SOURCE_MAX_BYTES);
         pw_failure(evidence, PW_OP_HEADER, PW_FAILURE_LENGTH_EXPECTATION, PW_NATIVE_NONE, 0, 0, 0, UINT32_MAX,
                    policy_bytes_expected);
         pw_diagnostic(evidence, "expected policy length exceeds the source capacity (expectation in detail)");
@@ -1437,10 +1437,7 @@ int main(int argc, char **argv) {
         params[i].value[PW_SHM_PARAM_VALUE_MAX - 1u] = '\0';
     }
 
-    /* Read policy text into a fixed buffer. SBPL policies are
-     * typically small (KiB); cap at 256 KiB so a runaway producer
-     * fails loudly rather than allocating unboundedly or silently
-     * truncating. */
+    /* The fixed buffer holds the admitted payload and its terminating NUL. */
     static char policy_buf[PW_SHM_POLICY_BYTES];
     pw_progress(evidence, PW_OP_POLICY_READ, PW_PROGRESS_STARTED, UINT32_MAX);
     ssize_t plen = read_all_from_fd(args.policy_fd, policy_buf, sizeof(policy_buf));
@@ -1449,12 +1446,12 @@ int main(int argc, char **argv) {
     if (plen < 0) {
         pw_failure(evidence, PW_OP_POLICY_READ, plen == -2 ? PW_FAILURE_SOURCE_LIMIT : PW_FAILURE_POLICY_READ,
                    plen == -2 ? PW_NATIVE_NONE : PW_NATIVE_INTEGER,
-                   plen == -2 ? 0 : -1, plen != -2, policy_errno, UINT32_MAX, PW_SHM_POLICY_BYTES - 1);
+                   plen == -2 ? 0 : -1, plen != -2, policy_errno, UINT32_MAX, PW_POLICY_SOURCE_MAX_BYTES);
         pw_diagnostic(evidence, plen == -2 ? "policy exceeds fixed source buffer" : "failed reading policy input");
         if (plen == -2) {
             fprintf(stderr,
-                    "pw-probe-runner: policy exceeds fixed buffer (%zu bytes max)\n",
-                    sizeof(policy_buf) - 1u);
+                    "pw-probe-runner: policy exceeds fixed buffer (%u bytes max)\n",
+                    PW_POLICY_SOURCE_MAX_BYTES);
         } else {
             fprintf(stderr, "pw-probe-runner: failed reading policy: %s\n", strerror(errno));
         }

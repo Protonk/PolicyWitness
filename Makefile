@@ -6,6 +6,7 @@
 #
 # Targets
 #   help      Print this card (also the default for bare make).
+#   refresh   Project the policy source maximum and refresh its ABI and contract consumers.
 #   build     Compile, sign and embed evidence into $(DIST_DIR)/PolicyWitness.app.
 #   test      Run the default battery against $(DIST_DIR)/PolicyWitness.app into
 #             tests/out/runs/default. Does not build.
@@ -65,7 +66,7 @@
 #   Inside a sandboxed automation harness the keychain, Swift discovery, signature
 #   checks and live XPC can refuse; see AGENTS.md.
 .DEFAULT_GOAL := help
-.PHONY: help build prune test notarize release publish
+.PHONY: help refresh build prune test notarize release publish
 
 # make 3.81: quote the value as shell data, including single quotes in paths.
 # The shell guard uses only xcrun and builtins and preserves the caller's value.
@@ -85,6 +86,13 @@ VERSION ?=
 # help: print the opening comment itself, stopping at the first non-comment.
 help:
 	@sed -n '/^\#/!q; s/^\# \{0,1\}//p' Makefile
+
+refresh:
+	tests/lib/python.sh docs/policy_source.py
+	tests/lib/python.sh docs/generate_limits.py
+	tests/lib/python.sh docs/generate_interface.py --refresh-inventory
+	tests/lib/python.sh docs/generate_contract_stamps.py --refresh-shapes
+	tests/lib/python.sh docs/generate_worker_identity.py
 
 # build: one path through build.sh, which compiles (Cargo for the Rust pieces,
 # Meson for the native executables), signs every embedded tool and embeds the

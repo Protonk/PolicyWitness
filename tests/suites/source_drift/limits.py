@@ -214,11 +214,42 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
 
     def test_stale_and_missing_blocks_are_detected(self):
         limits = self.load(self.manifest)
-        stale = self.document.replace('262,143', '262,144', 1)
-        self.assertNotEqual(stale, generator.update_document(stale, limits))
+        doc = markdown_reader.parse(self.document)
+        section = doc.section('Specimen admission')
+        cell, = [row[1] for table in doc.tables if section.holds(table.lines)
+                 for row in table.rows if row[0].code == ['policy_source']]
+        count, unit = cell.text.split(' ', 1)
+        lines = self.document.splitlines(keepends=True)
+        line = cell.lines[0]
+        self.assertEqual(lines[line].count(cell.text), 1)
+        lines[line] = lines[line].replace(cell.text, f"{int(count.replace(',', '')) + 1:,} {unit}")
+        stale = ''.join(lines)
+        self.assertNotEqual(self.document, stale)
+        self.assertEqual(generator.update_document(stale, limits), self.document)
         for broken in [self.document.replace(generator.END, ''), self.document + generator.START]:
             with self.assertRaises(ValueError):
                 generator.update_document(broken, limits)
+
+    def test_policy_source_projection_refuses_stale_or_unrepresentable_input_without_writing(self):
+        import policy_source
+        root = self.checkout()
+        header = root / policy_source.HEADER
+        original = header.read_text()
+        declaration, = [line for line in original.splitlines() if line.startswith('#define PW_POLICY_SOURCE_MAX_BYTES ')]
+        changed = '#define PW_POLICY_SOURCE_MAX_BYTES ' + str(policy_source.maximum(original) + 1) + 'u'
+        for replacement, diagnostic in [
+            (changed, 'make refresh'),
+            ('', 'one definition'),
+            (declaration + '\n' + declaration, 'one definition'),
+            ('#define PW_POLICY_SOURCE_MAX_BYTES 4294967295u', 'representable'),
+        ]:
+            with self.subTest(replacement=replacement):
+                header.write_text(original.replace(declaration, replacement))
+                before = fixture_inputs.snapshot(root)
+                result = self.command(root, '--check')
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertEqual(fixture_inputs.snapshot(root), before)
 
     def test_manifest_rejects_invalid_metadata_and_dangling_owners(self):
         mutations = [

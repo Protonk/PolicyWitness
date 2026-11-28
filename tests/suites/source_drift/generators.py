@@ -454,7 +454,7 @@ class GeneratorContractTests(receipts.TestCase):
                     path = root / f'docs/{name}.json'
                     data = json.loads(path.read_text())
                     if name == 'limits':
-                        data['limits'][0]['value'] += 1
+                        next(row for row in data['limits'] if row['id'] == 'probe_steps')['value'] += 1
                     elif name == 'footprint':
                         data['rows'][0]['title'] += ' property control'
                     elif name == 'porcelain':

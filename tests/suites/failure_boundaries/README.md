@@ -18,6 +18,9 @@ and a refused top-level string is replaced or dropped. Accepted boundaries
 require actual child completion, except the at-limit format, unknown plan
 labels and seam paths. Those pass capacity admission, then fail meaning
 validation as `bad_request` or produce their own spawn/dlopen outcome.
+For policy source, both EOF receipt counts must equal the measured UTF-8 input at
+capacity. Ordinary and indexed actor one-over refusals lead through the signed
+help command to the maximum and unit in the admission table.
 Two precedence controls submit an oversized step ID beside an empty operation
 and beside a duplicate ID: capacity is refused before meaning validation.
 

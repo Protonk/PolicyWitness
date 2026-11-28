@@ -10,7 +10,11 @@ import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'lib'))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'tests/lib'))
+sys.path.insert(0, str(ROOT / 'docs'))
+from abi_golden import policy_source_maximum
+import markdown_reader
 import build_context
 import consumer
 from lifecycle_oracle import check_record
@@ -158,12 +162,55 @@ def extension_field_help(pw, out):
     refused('dependency', request, 'phases.1.after_termination.actor_id', 63)
 
 
+def policy_source_help(pw, directory, failure, contract):
+    answer = subprocess.run([pw, 'help', 'run', failure['field']], capture_output=True)
+    (directory / 'help.stderr').write_bytes(answer.stderr)
+    (directory / 'help.stdout').write_bytes(answer.stdout)
+    assert answer.returncode == 2 and not answer.stdout, answer
+    destination = answer.stderr.decode().splitlines()[-1].strip()
+    release = contract.startswith('release:')
+    tag = contract.removeprefix('release:')
+    prefix = f'https://github.com/Protonk/PolicyWitness/blob/{tag}/' if release else 'Local: '
+    assert destination.startswith(prefix), destination
+    path, anchor = destination.removeprefix(prefix).split('#')
+    assert (path, anchor) == ('docs/LIMITS.md', 'specimen-admission'), destination
+    source = (subprocess.check_output(['git', 'cat-file', 'blob', f'{tag}:{path}'], cwd=ROOT).decode()
+              if release else (ROOT / path).read_text())
+    doc = markdown_reader.parse(source, path)
+    heading = doc.headings[doc.anchors.index(anchor)]
+    section = doc.section(heading.text)
+    row, = [row for table in doc.tables if section.holds(table.lines)
+            for row in table.rows if row[0].code == ['policy_source']]
+    assert failure['unit'] == 'utf8_bytes' and row[1].text == f"{failure['maximum']:,} UTF-8 bytes", row[1].text
+    assert row[-1].text == '—', row[-1].text
+    (directory / 'help-row.json').write_text(json.dumps(dict(exit_code=answer.returncode, destination=destination,
+        heading=heading.text, row=[cell.text for cell in row]), indent=2) + '\n')
+
+
+def actor_policy_source(pw, directory, maximum):
+    request = json.loads(subprocess.check_output([pw, 'example', 'extension']))
+    actor = request['actors'][1]
+    source = '(version 1)(allow default)'.ljust(maximum + 1)
+    actor['sandbox'] = {'mode': 'apply', 'policy': {'format': 'sbpl', 'sbpl_source': source}}
+    measured = len(source.encode())
+    rc, reply = run(pw, directory, request)
+    assert rc == 1 and reply['normalized_outcome'] == 'bad_request', reply
+    failure = reply['admission_failure']
+    assert (failure['origin'], failure['field'], failure['actual'], failure['maximum'], failure['unit']) == (
+        'runner_host', 'actors.1.sandbox.policy.sbpl_source', measured, maximum, 'utf8_bytes'), failure
+    assert reply['steps'] == [] and reply.get('runner_subprocess') is None, reply
+    assert all(a.get('launch') is None for a in reply.get('actors', [])), reply
+    policy_source_help(pw, directory, failure, request['contract'])
+
+
 def admission(pw, out):
     extension_field_help(pw, out / "extension-field-help")
     # Every production capacity check uses the same record, not just this checker.
     # Query strings and filter/attempt labels are host-only (never shared memory);
     # the orchestrator refuses them with the same record.
-    caps = {'policy.sbpl_source': 262143, 'probe_plan': 256, 'policy.params': 1024,
+    source_maximum = policy_source_maximum()
+    actor_policy_source(pw, out / 'actor-policy-source-over', source_maximum)
+    caps = {'policy.sbpl_source': source_maximum, 'probe_plan': 256, 'policy.params': 1024,
             'step_id': 63, 'target': 511, 'key': 127, 'value': 383, 'args_count': 15, 'args_bytes': 127,
             'sandbox_check.operation': 127, 'sandbox_check.filter.value': 511,
             'sandbox_check.filter.kind': 127, 'attempt.kind': 127, 'attempt.action': 127,
@@ -196,6 +243,8 @@ def admission(pw, out):
                 remaining = actual - len(prefix)
                 text = ('é' * (remaining // 2) + 'x' * (remaining % 2)) if variant.startswith('unicode') else 'x' * remaining
                 request['policy']['sbpl_source'] = prefix + text
+                measured = len(request['policy']['sbpl_source'].encode())
+                assert measured == actual
             elif field == 'probe_plan':
                 request['probe_plan'] = [dict(copy.deepcopy(step), step_id=f's{i}') for i in range(actual)]
             elif field == 'policy.params':
@@ -248,6 +297,8 @@ def admission(pw, out):
                              'sandbox_check.operation', 'sandbox_check.filter.value',
                              'sandbox_check.filter.kind', 'attempt.kind', 'attempt.action'):
                     assert failure['step_id'] == step['step_id'] and failure['step_index'] == 0, failure
+                if field == 'policy.sbpl_source':
+                    policy_source_help(pw, out / f'{field}-{variant}', failure, request['contract'])
                 if field == 'step_id':
                     assert failure.get('step_id') is None and failure['step_index'] == 0, failure
                 if field.startswith(('sandbox_check.', 'attempt.')):
@@ -282,6 +333,12 @@ def admission(pw, out):
                 assert runner.get('admission_failure') is None, runner
                 assert runner['normalized_outcome'] == 'finished' and rc == 0, runner
                 assert runner['runner_subprocess']['reaped'] is True, runner
+                if field == 'policy.sbpl_source':
+                    receipt = runner['runner_subprocess']['worker_evidence']['policy_read']
+                    assert receipt == dict(bytes_expected=measured, bytes_received=measured), receipt
+                    envelope = json.loads((out / f'{field}-{variant}' / 'run.json').read_bytes())
+                    problems = consumer.validate(envelope, request['contract'])
+                    assert not problems, problems
                 if field == 'specimen_id': assert runner['specimen_id'] == text, runner
                 if field == 'run_kind': assert runner['run_kind'] == text, runner
             print('PASS admission', field, variant, actual, maximum, unit, flush=True)

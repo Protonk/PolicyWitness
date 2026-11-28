@@ -107,7 +107,7 @@ func runPolicyTransferTests(_ tk: TestKit) {
             }
             let submission = "(version 1)\n(allow default)\n(deny default)\n"
             try expectEqual(submission.utf8.count, 43)
-            try expectEqual(policyReceiptCapacityBytes, PWShmLayout.policyBytes - 1, "receipt bound mirrors the layout")
+            try expectEqual(policySourceMaxBytes, PWShmLayout.policyBytes - 1, "receipt bound mirrors the layout")
             // A sysctl attempt: the reply is assembled by the step builder alone, and
             // file attempts also carry host path diagnostics the full orchestration adds.
             let step = PWRunnerProbeStep(step_id: "sysctl_ostype",

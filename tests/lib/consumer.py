@@ -33,6 +33,7 @@ from pathlib import Path
 import unicodedata
 
 import contract
+from abi_golden import policy_source_maximum
 import build_context
 import lifecycle_contract
 from lifecycle_adapter import read_lifecycle, summaries
@@ -56,7 +57,7 @@ LIMITATIONS = frozenset(['query_plan:' + code for code in QUERY_PLAN_CODES] + li
 COMPARISON_KEYS = ('observation', 'observation_basis', 'operation_relation', 'target_relation', 'order', 'limitations')
 # The worker's fixed source buffer less its terminating NUL (PW_SHM_POLICY_BYTES - 1):
 # the bound on both members of the worker's EOF receipt, `worker_evidence.policy_read`.
-POLICY_SOURCE_BYTES = 262143
+POLICY_SOURCE_BYTES = policy_source_maximum()
 
 # The shape goldens: per object path, every key the producers emit and its JSON
 # type. `envelope_shape.json` is rooted at `envelope` and treats the runner

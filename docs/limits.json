@@ -181,7 +181,7 @@
       "sources": [
         {
           "path": "controller/tools/pw_probe_runner/pw_probe_runner_abi.h",
-          "symbol": "PW_SHM_POLICY_BYTES"
+          "symbol": "PW_POLICY_SOURCE_MAX_BYTES"
         },
         {
           "path": "runner/Sources/PWRunnerCore/CWorker.swift",
@@ -212,7 +212,7 @@
           "form": "test"
         }
       ],
-      "behavior": "At-limit, over-limit and multibyte admission controls through the CLI.",
+      "behavior": "Ordinary exact-fit receipts and one-over refusals, including multibyte inputs. Ordinary and indexed actor refusals lead through help to this inventory row.",
       "refusal_fields": [
         "policySource",
         "actorPolicySource"

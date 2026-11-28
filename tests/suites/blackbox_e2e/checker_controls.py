@@ -22,6 +22,7 @@ CHECKER = Path(__file__).with_name("validate_run.py")
 sys.path.insert(0, str(ROOT / 'tests/lib'))
 import contract
 import build_context
+from abi_golden import policy_source_maximum
 from blackbox import bind_constructed_envelope, fallback_envelope_skeleton, recapture_host_reply
 from consumer import lifecycle as live_lifecycle, select, steps as live_steps, validate_fixture as validate, validate_exec_observation
 from consumer import ATTEMPT_PATH_FORMS, path_form
@@ -419,6 +420,10 @@ def consumer_controls(artifacts, current):
         with_receipt = copy.deepcopy(current)
         runner(with_receipt)['runner_subprocess']['worker_evidence']['policy_read'] = dict(receipt)
         run_host('policy_read_constructed_receipt', with_receipt)
+    maximum = policy_source_maximum()
+    exact = copy.deepcopy(with_receipt)
+    runner(exact)['runner_subprocess']['worker_evidence']['policy_read'] = dict(bytes_expected=maximum, bytes_received=maximum)
+    run_host('policy_read_at_capacity', exact)
     partial = copy.deepcopy(with_receipt)
     runner(partial)['runner_subprocess']['worker_evidence']['policy_read']['bytes_received'] = receipt['bytes_expected'] - 1
     run_host('policy_read_mismatch_after_execution', partial, rejected_by='contradict observations after the policy length check')
@@ -427,7 +432,7 @@ def consumer_controls(artifacts, current):
          'invalid worker_evidence.policy_read'),
         ('negative_count', lambda s: s['worker_evidence']['policy_read'].update(bytes_received=-1),
          'invalid worker_evidence.policy_read'),
-        ('out_of_range', lambda s: s['worker_evidence']['policy_read'].update(bytes_expected=262144),
+        ('out_of_range', lambda s: s['worker_evidence']['policy_read'].update(bytes_expected=maximum + 1),
          'invalid worker_evidence.policy_read'),
         ('conflicting_expectation', lambda s: s.update(policy_transfer_error={'errno': 32, 'bytes_written': 1,
             'bytes_expected': s['worker_evidence']['policy_read']['bytes_expected'] + 1}),

@@ -77,10 +77,13 @@ run_refusal_case() {
   local test_id="$1" scenario="$2" expect_code="$3" desc="$4"
   run_harness_case "${test_id}" "${scenario}" "${desc}" || return 0
   set +e
-  PW_EXPECT_CODE="${expect_code}" "${PW_PYTHON}" -B -S -P - "${RESULT_FILE}" "${HARNESS_BIN}" "${WORKER_PATH}" >"${PW_TEST_ARTIFACTS}/assert.log" 2>&1 <<'PY'
+  PW_EXPECT_CODE="${expect_code}" "${PW_PYTHON}" -B -S -P - "${RESULT_FILE}" "${HARNESS_BIN}" "${WORKER_PATH}" "${ROOT_DIR}/tests/lib" >"${PW_TEST_ARTIFACTS}/assert.log" 2>&1 <<'PY'
 import json, os, subprocess, sys
 from pathlib import Path
 r = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+sys.path.insert(0, sys.argv[4])
+from abi_golden import policy_source_maximum
+maximum = policy_source_maximum()
 want = int(os.environ["PW_EXPECT_CODE"])
 assert r["exit_code"] == want, \
     f"expected worker exit_code={want}, got exit_code={r['exit_code']!r} term_signal={r['term_signal']!r}"
@@ -118,13 +121,13 @@ def receipt(received):
 if r['scenario'] == 'policy_overflow':
     # Read overflow stops before EOF: capacity code 2 and no receipt, with the
     # expectation pinned at the capacity so the header refusal does not preempt it.
-    failure(2, 2, 262143); receipt(None)
-    assert r['header_bytes_expected'] == 262143 and r['policy_bytes_written'] > 262143, r
+    failure(2, 2, maximum); receipt(None)
+    assert r['header_bytes_expected'] == maximum and r['policy_bytes_written'] > maximum, r
 if r['scenario'] == 'policy_capacity_plus_one':
     # One byte past the capacity with the expectation at the capacity: the same
     # overflow refusal, before any length comparison.
-    failure(2, 2, 262143); receipt(None)
-    assert r['header_bytes_expected'] == 262143 and r['policy_bytes_written'] == 262144, r
+    failure(2, 2, maximum); receipt(None)
+    assert r['header_bytes_expected'] == maximum and r['policy_bytes_written'] == maximum + 1, r
 if r['scenario'] == 'policy_nul':
     # Equal counts pass the length check; the NUL guard then refuses. The
     # receipt records the completed read of all 41 bytes.
@@ -133,8 +136,8 @@ if r['scenario'] == 'policy_nul':
 if r['scenario'] == 'policy_expectation_out_of_range':
     # An expectation the buffer cannot hold is invalid host input, refused on
     # the header operation before any policy byte is consumed: no receipt.
-    failure(1, 12, 262144); receipt(None)
-    assert r['header_bytes_expected'] == 262144, r
+    failure(1, 12, maximum + 1); receipt(None)
+    assert r['header_bytes_expected'] == maximum + 1, r
 if r['scenario'] == 'policy_overdelivered':
     # The other direction of the comparison: more bytes than the submission.
     failure(2, 13, 43); receipt(43)
@@ -502,7 +505,7 @@ run_refusal_case "prepared_unset_refused"      "prepared_unset"      5 \
 run_refusal_case "step_count_overflow_refused" "step_count_overflow" 6 \
   "header step_count > PW_SHM_MAX_STEPS → exit 6"
 run_refusal_case "policy_overflow_refused"     "policy_overflow"     7 \
-  "policy exceeds the 256 KiB cap → exit 7"
+  "policy exceeds the source capacity → exit 7"
 run_refusal_case "policy_nul_refused"          "policy_nul"          9 \
   "policy carries an embedded NUL → exit 9, no prefix compiled"
 run_refusal_case "param_count_overflow_refused" "param_count_overflow" 8 \
@@ -581,7 +584,7 @@ run_policy_delivery_control() {
   local test_id="$1" scenario="$2" desc="$3"
   run_harness_case "${test_id}" "${scenario}" "${desc}" || return 0
   set +e
-  "${PW_PYTHON}" -B -S -P - "${RESULT_FILE}" >"${PW_TEST_ARTIFACTS}/assert.log" 2>&1 <<'PY'
+  "${PW_PYTHON}" -B -S -P - "${RESULT_FILE}" "${ROOT_DIR}/tests/lib" >"${PW_TEST_ARTIFACTS}/assert.log" 2>&1 <<'PY'
 import json, sys
 from pathlib import Path
 r = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
@@ -605,7 +608,9 @@ elif r["scenario"] == "policy_utf8_bytes":
     assert r["applied"] and r["apply_rc"] == 0 and r["done"] and s["completed"] == 1 and s["rc"] == 0, r
     note = "multibyte source counted in bytes (40 for 37 characters); applied and read allowed"
 elif r["scenario"] == "policy_at_capacity":
-    assert expected == 262143, r
+    sys.path.insert(0, sys.argv[2])
+    from abi_golden import policy_source_maximum
+    assert expected == policy_source_maximum(), r
     assert r["applied"] and r["apply_rc"] == 0 and r["done"] and s["completed"] == 1 and s["rc"] == 0, r
     note = "source filling the buffer exactly accepted after EOF; applied"
 elif r["scenario"] == "policy_empty_expected":

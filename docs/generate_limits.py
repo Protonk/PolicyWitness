@@ -74,7 +74,8 @@ def span_documents(root=ROOT):
 def input_paths(root):
     """Every path a run reads under root; discovery only, so a malformed manifest still reaches load_limits."""
     root = Path(root)
-    return sorted({*INPUTS, *span_documents(root), CONTRACT_NAME, MATRIX_NAME, *markdown_reader.source_files(root),
+    from policy_source import CHECK_INPUTS
+    return sorted({*INPUTS, *CHECK_INPUTS, *span_documents(root), CONTRACT_NAME, MATRIX_NAME, *markdown_reader.source_files(root),
                    *cited_paths(root / "docs/limits.json")})
 
 
@@ -309,6 +310,8 @@ def main():
             publication.frozen_guide(ROOT)
         if args.stage_guide is not None and (publication.WITHHELD or not args.publication):
             raise ValueError('publication withheld: --stage-guide requires strict --publication checking')
+        from policy_source import check
+        check(ROOT)
         limits = load_limits(ROOT / "docs/limits.json")
         rows = load_matrix(ROOT / MATRIX_NAME)
         before = path.read_text()

@@ -106,11 +106,8 @@ struct PWWorkerPolicyRead: Equatable {
     var bytes_received: Int
     // END GENERATED PORCELAIN PWWorkerPolicyRead
 }
-/// The worker's fixed source buffer less its terminating NUL (PW_SHM_POLICY_BYTES - 1),
-/// the bound on both receipt counts. Stated here because the client target compiles
-/// this file without the layout mirror; `PolicyTransferTests` pins agreement with
-/// `PWShmLayout.policyBytes`.
-let policyReceiptCapacityBytes = 262_143
+/// Inclusive UTF-8 payload maximum, projected from the worker ABI by make refresh.
+let policySourceMaxBytes: Int = 262_143
 struct PWWorkerEvidence {
     // BEGIN GENERATED PORCELAIN PWWorkerEvidence
     /// Host-selected source identity, not proof that a child reached ABI validation.

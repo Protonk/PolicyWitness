@@ -756,7 +756,7 @@ static int run_scenario(const char *worker_path, const scenario_t *scen) {
     size_t policy_len = strlen(scen->policy);
     char *big = NULL;
     if (scen->oversize_policy) {
-        size_t n = 300u * 1024u;   /* worker caps at 256 KiB */
+        size_t n = (size_t)PW_SHM_POLICY_BYTES + 4096u;
         big = (char *)malloc(n);
         if (!big) {
             fprintf(stderr, "harness: malloc oversize policy: %s\n", strerror(errno));
