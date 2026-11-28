@@ -1,0 +1,157 @@
+{
+  "reader_question": "Which issue should I remove, and where do I count them?",
+  "replay": "Emit example extension from each signed build and run it. Copy its issue action 31 times into its issuer phase, giving each copy a fresh step_id and token_ref. Run at the bound, then append a 32nd copy to trigger refusal. Copy admission_failure.field to help run, locate the count in the inventory and remove the last unused issue. Submit the repaired specimen and compare both readers with the example and the outside file.",
+  "before": {
+    "revision": "64ccaaaef9e6a7356f5bf374861897362809c6c6",
+    "contract": "development:30de471e4c64936c9fb63c361aa8a0e11161e2b502148e49d5adfbc02752ed29",
+    "field": {
+      "actual": 33,
+      "field": "extension.issue",
+      "maximum": 32,
+      "origin": "runner_host",
+      "unit": "items"
+    },
+    "request_failure": {
+      "code": "admission_refused",
+      "path": [
+        "extension",
+        "issue"
+      ]
+    },
+    "path_resolves": false,
+    "refusal_envelope_sha256": "ace2feaa18e604ec1848c5fcce96ac29b5dd0d9999b907dc7a806c8774d225c0",
+    "exact_fit_and_repaired_specimen_sha256": "7ef3ee296b67614f11fa1ce55de87fc8361f889acdf8c7b4b8355a2e1088056c",
+    "worker_read": {
+      "alice_rc": 0,
+      "bob_rc": -1,
+      "alice_sample_bytes": 64,
+      "sample_sha256": "b6373bbc951e88e507f85bd3dad44974cce8519e8a03c4b374d04a8c12126746"
+    }
+  },
+  "after": {
+    "revision": "968b58240987ee86c674fd793e80698a8ab2bc7f",
+    "contract": "development:062ff59ac9537973ef1c9df88c1b8211ce3b614f3e62707e6aaa52b9dce93702",
+    "field": {
+      "actual": 33,
+      "field": "extension.issue",
+      "maximum": 32,
+      "origin": "runner_host",
+      "unit": "items"
+    },
+    "request_failure": {
+      "code": "admission_refused",
+      "path": [
+        "phases"
+      ]
+    },
+    "path_resolves": true,
+    "refusal_envelope_sha256": "93cc378fc8425eb50c95fe64644b458f6c5faeef65d661df4638f0270e1421ba",
+    "exact_fit_and_repaired_specimen_sha256": "ff02ace2b4bba1ef86a759453d865ba92255b9c5f0b3d0977e580266d2b228cb",
+    "worker_read": {
+      "alice_rc": 0,
+      "bob_rc": -1,
+      "alice_sample_bytes": 64,
+      "sample_sha256": "b6373bbc951e88e507f85bd3dad44974cce8519e8a03c4b374d04a8c12126746"
+    }
+  },
+  "help": {
+    "field": {
+      "key": "extension.issue",
+      "rc": 2,
+      "stdout": "",
+      "stderr": "No help entry for this admission field. See help run for available entries.\nLocal: docs/LIMITS.md#specimen-admission\n"
+    },
+    "recognized_control": "sandbox_check.operation",
+    "dedicated_control": {
+      "key": "sandbox_check.filter.value",
+      "exit": 0
+    },
+    "typo": {
+      "key": "extension.isssue",
+      "rc": 2,
+      "stdout": "",
+      "stderr": "Unknown help run key. See help run for available entries.\n"
+    },
+    "inventory_row": [
+      "Extension issues (actor_issues)",
+      "32 items",
+      "extension.issue",
+      "Issue actions across the complete actor-form specimen; each assigns one token reference. Excess returns admission_refused before any child.",
+      "Fixed.",
+      "—"
+    ]
+  },
+  "regression": {
+    "case": "failure_boundaries/admission",
+    "schedule_counts": [
+      {
+        "field": "extension.issue",
+        "per_phase": [
+          17,
+          16
+        ],
+        "maximum": 32
+      },
+      {
+        "field": "extension.transfer",
+        "per_phase": [
+          33,
+          32
+        ],
+        "maximum": 64
+      },
+      {
+        "field": "extension.consume",
+        "per_phase": [
+          33,
+          32
+        ],
+        "maximum": 64
+      },
+      {
+        "field": "extension.release",
+        "per_phase": [
+          33,
+          32
+        ],
+        "maximum": 64
+      }
+    ],
+    "detail": "The regression distributes each count across two phases. Its issue repair removes an unreferenced issue and compares Alice's bytes with the original worker read and the external file."
+  },
+  "refresh_reported_writes": {
+    "host_and_field_statement": [
+      "docs/CONTRACT.md",
+      "docs/RESPONSE.md",
+      "docs/contract/public.json",
+      "controller/tools/pw_probe_runner/pw_probe_runner_abi.h",
+      "runner/Sources/PWRunnerCore/CWorker.swift",
+      "tests/lib/contract.py"
+    ],
+    "repeat": [],
+    "reviewed_corpus": []
+  },
+  "first_selection": {
+    "run": "tests/out/runs/verbs-refusal-committed/run.json",
+    "sha256": "e9c82106b1f05d0168fa0087731c7ddc9bf70b86ad709e03aa9bf3429a6349d6",
+    "case_statuses": {
+      "fail": 2,
+      "pass": 98
+    },
+    "failed_cases": [
+      "runner_unit/pwrunner_core_unit_executable",
+      "runner_outcome_bad_request/accepted_input_contract"
+    ],
+    "finding": "Two readers found the old locations in the independently authored corpus. Reviewed and changed the CLI and XPC expectations for three rows."
+  },
+  "verification": {
+    "run": "tests/out/runs/verbs-refusal-verified/run.json",
+    "sha256": "7e00c9a3c518f84340718bd3bcbfa65d40e7dab90844b74fed4d4867e9d0bd62",
+    "selected": 100,
+    "case_statuses": {
+      "pass": 100
+    },
+    "app_unchanged": true,
+    "local_evidence": "The run receipt and case artifacts are gitignored development output subject to pruning."
+  }
+}
