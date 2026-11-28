@@ -893,7 +893,7 @@
         },
         {
           "id": "exec_attempt_budget_remainder",
-          "description": "A one-second exec attempt budget with the default deadline spawns one helper bounded by the remainder, refuses five exec steps before spawn, and still completes the trailing read"
+          "description": "A one-second exec attempt budget with a longer explicit child deadline spawns one helper bounded by the remainder, refuses five exec steps before spawn, and still completes the trailing read"
         },
         {
           "id": "exec_attempt_budget_sequence",

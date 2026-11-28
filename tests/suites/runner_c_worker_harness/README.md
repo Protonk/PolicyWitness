@@ -113,8 +113,7 @@ cannot attribute it to a changed sandbox rule or exclude resource exhaustion.
 ### Exec attempt budget
 
 `exec_attempt_budget_remainder` shortens the worker's exec attempt budget to
-one second and keeps the default child deadline (`exec_child_wait`), which the
-case needs to exceed that budget. Six `/bin/sleep 30`
+one second and supplies a two-second child deadline. Six `/bin/sleep 30`
 steps follow: exactly one spawns, its deadline is the budget remainder (its
 error says so), and the other five are refused before `posix_spawn` with
 errno 60 and no child. `exec_attempt_budget_sequence` grants 1.5 seconds with
@@ -497,11 +496,11 @@ records hashes/counts for 58 attempts against the pre-refactor producer and
 identifies the exact source, fixture and header bytes used. Descriptor numbers
 are normalized by pipe role; all other recorded values and order remain in the
 digest. A candidate must preserve this call policy. Do not refresh the golden
-from a changed candidate merely to make it pass. Three attempts run the reap
-loop until the production reap grace expires: `timing_regression` attempt 31,
-`signal_success_pending_reap` and `final_eintr_local_deadline`. Their counts
-and digests move with `exec_reap_grace`, so a changed grace needs this review;
-`make refresh` does not touch the golden.
+from a changed candidate merely to make it pass. The fixture supplies the
+reap allowance used to establish the golden. Changing call order, arguments
+or retry counts under that allowance still requires review. The
+[`clock_arithmetic` fixture](../../fixtures/worker_lifecycle/clock_control.c)
+checks the production grace in ticks.
 
 New branch controls independently check collection snapshots, both stream
 errors and error revents, read precedence over error revents, recovered

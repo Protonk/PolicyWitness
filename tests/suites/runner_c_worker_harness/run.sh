@@ -794,7 +794,7 @@ for s in refused:
     assert s["stdout"] == "" and s["stderr"] == "", s
     assert "exec attempt budget" in s["error"], s
 if mode == "remainder":
-    # The default child deadline is longer than this one-second budget: exactly one
+    # The fixture child deadline is longer than this one-second budget: exactly one
     # child spawns with the remainder as its deadline; the rest are refused.
     assert len(spawned) == 1 and "exec attempt budget" in spawned[0]["error"], spawned
 else:

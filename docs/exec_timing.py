@@ -83,7 +83,7 @@ def projections(root):
 
 
 def compiled(root):
-    """The three rows as the worker's own translation unit compiles them."""
+    """Macro values visible to the printer after it includes the worker source."""
     with tempfile.TemporaryDirectory(prefix='pw-exec-timing-') as tmp:
         exe = Path(tmp) / 'worker-limits'
         subprocess.run(['/usr/bin/xcrun', '--sdk', 'macosx', 'clang', '-std=c11', '-Wno-deprecated-declarations',
@@ -102,8 +102,8 @@ def project(root, *, write):
         return
     native = compiled(root)
     if native != rows:
-        raise ValueError(f'the compiled worker has {native} where {HEADER} reads as {rows}; '
-                         'find the definition the compiler used before refreshing')
+        raise ValueError(f'{PRINTER} printed {native} where {HEADER} declares {rows}; '
+                         'check where each definition is visible before refreshing')
     for name in stale:
         (root / name).write_text(outputs[name])
 

@@ -1,0 +1,116 @@
+{
+  "scope": "Review of 1f8088da. Signed development artifacts and temporary worktree runs are disposable. Hashes identify the observations at review time.",
+  "audit": {
+    "run_receipts": 13,
+    "controlled_observations": 28,
+    "signed_envelopes": 10,
+    "build_entries_with_controller_and_worker_digests_checked": 7
+  },
+  "replay": [
+    {
+      "source": "1f8088da48449e783d84676d7be8699b2e4c5a8b",
+      "contract": "development:3e258ed31f00bddcfd5efce8fa04e2084032cafc5292071e5a0dc399f17a6ea0",
+      "result": {
+        "normalized_outcome": "finished",
+        "exit_code": 0
+      },
+      "deadlines": [
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "plan",
+        "before_spawn"
+      ],
+      "trailing_read_hex": "66697273740a",
+      "envelope_sha256": "08b372284d4c950af3daee20418865015f76a01491bdd00958119a33b57d47d8"
+    },
+    {
+      "source": "7c0e8b721b4d4726a2c1f4650d43539f6560708a",
+      "contract": "development:6bf22d4b2634fa0699a0e954fe275fb45cd82d732818ec22f7f0b831fe006db3",
+      "result": {
+        "normalized_outcome": "finished",
+        "exit_code": 0
+      },
+      "deadlines": [
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "child",
+        "plan",
+        "before_spawn"
+      ],
+      "trailing_read_hex": "66697273740a",
+      "envelope_sha256": "3bd09f48982f52805074f093c26cf2a8a41dcf8554d181bb85d83643cb6dbdbe"
+    }
+  ],
+  "controls": [
+    {
+      "run_id": "20261128T200245Z_2a3c133f",
+      "outcomes": {
+        "pass": 2
+      },
+      "run_json_sha256": "5b183e22a3605c2ddca50c863e616b54c60b300a17131e52d9bc4aa2b5f924ff",
+      "observation": "Grace 1250, original ledger input. All 58 native sequences agree, nine family items pass, and clock_arithmetic converts the changed production grace.",
+      "worker_sha256": "5d2b706a9223dcc720b29aacd6aa0d613f7864938b66b908d43862c23460061e"
+    },
+    {
+      "run_id": "20261128T200551Z_7fca30e1",
+      "outcomes": {
+        "fail": 1
+      },
+      "run_json_sha256": "563ab7724c5a0536a9864c0faa549e2d7107be9ec62a2105b210a35673687164",
+      "observation": "Same fixture with reap poll changed from 1 to 2. The shared baseline rejects the new native sequence.",
+      "worker_sha256": "5d2b706a9223dcc720b29aacd6aa0d613f7864938b66b908d43862c23460061e"
+    },
+    {
+      "run_id": "20261128T200524Z_8d1d739a",
+      "outcomes": {
+        "fail": 1
+      },
+      "run_json_sha256": "1e5590432965767fbd23c174f93487a379a379111a1a64701b995215c156676b",
+      "observation": "Signed child default 500, original remainder fixture. Two children spawn and the assertion requiring one fails.",
+      "worker_sha256": "6542e0c20bc44d32980b90f3ced7db6ad51ed1586c80c23a16e728e0c562b581"
+    },
+    {
+      "run_id": "20261128T200608Z_dafc3a03",
+      "outcomes": {
+        "pass": 2
+      },
+      "run_json_sha256": "55c3b42adff6f73bd74e3ed8976316f946963010e5f5aab3dbc401930960284d",
+      "observation": "Same signed app, explicit child allowance in the fixture. Both remainder and sequence controls pass.",
+      "worker_sha256": "6542e0c20bc44d32980b90f3ced7db6ad51ed1586c80c23a16e728e0c562b581"
+    },
+    {
+      "run_id": "20261128T200334Z_96f634d5",
+      "outcomes": {
+        "fail": 1
+      },
+      "run_json_sha256": "95ec904b19865b6c34eed8d31d0cd3f941f553c30ad2dd00ced0f88397e89ad0",
+      "observation": "Reap macro redefined after the timing header. The compiled comparison rejects the printer value 2000 against the inventory value 1000. In a separate controlled probe the pending leader still exhausts grace 1000 after kill with no exit status."
+    }
+  ],
+  "short_child_app": {
+    "commit": "1f8088da48449e783d84676d7be8699b2e4c5a8b",
+    "contract": "development:f09e5cb5f6d9d67a580fa1a08e738b62a5ebbf43f1fca3ffa2e2039e627bfdec",
+    "describe": "v0.3.8-54-g1f8088da-dirty",
+    "number": "1730",
+    "version": "0.3.8"
+  },
+  "override_ceiling": "Native compile with child default 60001. The omitted path selected 60001 and a child exited naturally at 9500. The parser refused explicit 60001 at the separate 60000 override ceiling."
+}

@@ -153,6 +153,8 @@ static pid_t controlled_waitpid(pid_t pid, int *status, int options) {
 
 static pw_shm_evidence_t *evidence;
 static pw_timing_t timing;
+/* The reviewed native-call sequences used this reap input. */
+static const long ledger_reap_ms = 1000;
 
 static void reset(void) {
     now_ms = spawn_ms = spawn_count = group_kills = leader_kills = 0;
@@ -172,6 +174,7 @@ static void start(long budget_ms) {
     timing = (pw_timing_t){.proceed_ms = 60000, .budget_ms = budget_ms, .child_ms = 10000};
     pw_clock_start(&timing.clock);
     assert(pw_timing_setup(&timing, evidence) == 0);
+    assert(pw_ticks_for_ms(&timing.clock, ledger_reap_ms, &timing.reap_ticks) == 0);
 }
 static uint64_t ticks(long ms) {
     uint64_t value = 0;
@@ -396,7 +399,7 @@ int main(void) {
     slot = attempt(10000, 0); assert(slot.errno_val == EIO && slot.child_exit_code == -1);
     reset(); start(1000); waitpid_error = EINTR;
     slot = attempt(10000, 0);
-    assert(now_ms == 1000 + PW_EXEC_REAP_GRACE_MS && slot.errno_val == ETIMEDOUT);
+    assert(now_ms == 1000 + ledger_reap_ms && slot.errno_val == ETIMEDOUT);
     assert(slot.child_exit_code == -1 && slot.child_term_signal == 0);
     /* Independent branch expectations. Numeric codes deliberately do not use
      * producer enum constants: a changed encoding must fail the contract. */

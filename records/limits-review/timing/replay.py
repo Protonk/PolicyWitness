@@ -27,23 +27,35 @@ def fields(obj, *names):
     return {key: obj[key] for key in names}
 
 
-def exec_deadlines(pw, out):
+def exec_deadlines(pw, out, build):
     # One worker and one phase. Each long-lived child exhausts its allowance until
     # the worker has less than one child's allowance left. The final read is independent.
     request = json.loads((out / 'read.json').read_bytes())
     trailing, = request['probe_plan']
+    manifest = subprocess.check_output(['git', 'cat-file', 'blob', f"{build['commit']}:docs/limits.json"], cwd=ROOT)
+    limits = {row['id']: row['value'] for row in json.loads(manifest)['limits']}
+    child, budget = limits['exec_child_wait'], limits['exec_attempt_budget']
+    # Fill the last partial allowance, then attempt one more spawn. Use the
+    # inspected build's values only to choose inputs; check each outcome below.
+    sleepers = (budget + child - 1) // child + 1
+    if child >= budget or sleepers + 1 > limits['probe_steps']:
+        raise ValueError('This single-plan replay needs room for a child deadline, a plan deadline, '
+                         f'a refused spawn and a read (child={child}, budget={budget}, slots={limits["probe_steps"]}).')
+    sleep_seconds = str(child // 1000 + 1)
     sleeper = '/bin/sleep'
     request['probe_plan'] = [
         dict(step_id=f'sleep-{i}',
              sandbox_check=dict(operation='process-exec*', filter=dict(kind='path', value=sleeper)),
-             attempt=dict(kind='exec', action='spawn', target=sleeper, args=['20']))
-        for i in range(13)] + [trailing]
+             attempt=dict(kind='exec', action='spawn', target=sleeper, args=[sleep_seconds]))
+        for i in range(sleepers)] + [trailing]
     path = out / 'exec.json'
     path.write_text(json.dumps(request))
-    run = subprocess.run([pw, 'run', path], capture_output=True, timeout=255)
+    run = subprocess.run([pw, 'run', path], capture_output=True, timeout=limits['client_rpc_wait'] / 1000 + 15)
     (out / 'exec-result.json').write_bytes(run.stdout)
     envelope = json.loads(run.stdout)
+    assert run.returncode == 0 and envelope['result']['normalized_outcome'] == 'finished', envelope['result']
     steps = envelope['data']['runner_result']['steps']
+    assert [step['step_id'] for step in steps] == [step['step_id'] for step in request['probe_plan']]
     kinds = []
     observations = []
     for step in steps[:-1]:
@@ -219,7 +231,7 @@ def replay(app, guide, out, actor_result, policy_only):
             collection_status=b['collection_status'], second_has_validator='validator_subprocess' in b,
             attempt=fields(bob['attempt'], 'rc', 'result_source'), content_hex=bob['attempt']['fresh_read']['content_hex'])
         saved.write_bytes(finished_bytes)
-    observations['exec_deadlines'] = exec_deadlines(pw, out)
+    observations['exec_deadlines'] = exec_deadlines(pw, out, build)
     (out / 'observations.json').write_text(json.dumps(observations, indent=2) + '\n')
 
 

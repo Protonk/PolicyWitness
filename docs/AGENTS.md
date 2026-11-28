@@ -40,8 +40,9 @@ from its authored-span pass, preserving each generator's ownership.
 For policy source, edit `PW_POLICY_SOURCE_MAX_BYTES` in the worker ABI header.
 For client reply retention, edit `PWRunnerTransportLimits.runnerReplyBytes` in
 the Swift transport source. For the run and runner verify defaults, edit
-`Timeout::default_ms` in the controller command declarations. Run `make refresh`
-after changing any of these values. For other
+`Timeout::default_ms` in the controller command declarations. For the exec
+child deadline, budget margin and reap grace, edit the worker timing header.
+Run `make refresh` after changing any of these values. For other
 limits, edit [limits.json](limits.json) and run
 `tests/lib/python.sh docs/generate_limits.py`. The generator renders the
 technical tables, comparison matrix and authored limit spans. The standalone
