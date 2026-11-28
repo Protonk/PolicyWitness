@@ -228,8 +228,10 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
         value = reply_retention.maximum(original)
         declaration = f'    static let runnerReplyBytes = {value:_}'
         self.assertEqual(original.count(declaration + '\n'), 1)
+        # Another valid value, whatever this checkout's maximum is.
+        resized = value - 1 if value == reply_retention.LARGEST else value + 1
         for replacement, diagnostic in [
-            (f'    static let runnerReplyBytes = {value + 1:_}', 'stale client reply retention in'),
+            (f'    static let runnerReplyBytes = {resized:_}', 'stale client reply retention in'),
             ('', 'has no declaration'),
             (declaration + '\n' + declaration, '2 declarations'),
             ('    static let runnerReplyBytes = 92 * 1024 * 1024', 'one decimal integer literal'),
@@ -247,7 +249,7 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
                 self.assertIn('run make refresh' if diagnostic.startswith('stale') else 'runnerReplyBytes', result.stderr)
                 self.assertEqual(fixture_inputs.snapshot(root), before)
         # Refresh writes the three copies and nothing else, and a second run writes nothing.
-        source.write_text(original.replace(declaration, '    static let runnerReplyBytes = 100_000_000', 1))
+        source.write_text(original.replace(declaration, f'    static let runnerReplyBytes = {resized:_}', 1))
         before = fixture_inputs.snapshot(root)
         script = [sys.executable, '-B', '-S', str(root / 'docs/reply_retention.py')]
         self.assertEqual(self.run_command(script, cwd=root, capture_output=True, text=True, timeout=10).returncode, 0)
@@ -255,9 +257,9 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
         changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
         self.assertEqual(changed, sorted([reply_retention.RUST, reply_retention.PYTHON, reply_retention.MANIFEST]))
         manifest = json.loads(after[reply_retention.MANIFEST])
-        self.assertEqual([row['value'] for row in manifest['limits'] if row['id'] == reply_retention.ROW], [100_000_000])
-        self.assertIn(b'pub(crate) const REPLY_CAPTURE_BYTES: usize = 100_000_000;\n', after[reply_retention.RUST])
-        self.assertIn(b'\nREPLY_BYTES = 100_000_000\n', after[reply_retention.PYTHON])
+        self.assertEqual([row['value'] for row in manifest['limits'] if row['id'] == reply_retention.ROW], [resized])
+        self.assertIn(f'pub(crate) const REPLY_CAPTURE_BYTES: usize = {resized:_};\n'.encode(), after[reply_retention.RUST])
+        self.assertIn(f'\nREPLY_BYTES = {resized:_}\n'.encode(), after[reply_retention.PYTHON])
         for name in before:
             if name not in changed:
                 continue
