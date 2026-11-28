@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tests/lib'))
 import porcelain
 from contract import WORKER_IDENTITY
+from runner_client_capture import REPLY_BYTES
 
 
 def require(condition, message):
@@ -148,7 +149,7 @@ def replay_shapes_and_sizes(artifacts):
         document = porcelain.decode(wire)
         require(len(document['steps']) == caps['steps'] == 256, name + ': dense population missing')
         require(len(document['phases']) == caps['ordinary_phases'] == 8, name + ': phase population missing')
-        require(len(wire) < 96_468_992 and len(wire) <= 128 * 1024 * 1024, name + ': binary cap exceeded')
+        require(len(wire) < REPLY_BYTES and len(wire) <= 128 * 1024 * 1024, name + ': binary cap exceeded')
         if name in ('exec', 'exec-replaced'):
             require(all(step['attempt'].get('exec_observation') is not None for step in document['steps']), 'dense exec observations missing')
             # Each stream text is at its character maximum. Control characters are its

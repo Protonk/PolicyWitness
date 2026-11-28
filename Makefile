@@ -1,11 +1,14 @@
 # Operator entry points for PolicyWitness. This file is a thin layer over
-# build.sh, tests/run.sh and the Python helpers under tests/lib/. No build or
-# release logic lives here: read those for mechanism and this file for sequence.
+# build.sh, tests/run.sh, the generators under docs/ and the Python helpers
+# under tests/lib/. No build or release logic lives here: read those for
+# mechanism and this file for sequence.
 # The procedure and its evidence format are described in docs/SIGNING.md; test
 # output ownership and retention in tests/README.md.
 #
 # Targets
 #   help      Print this card (also the default for bare make).
+#   refresh   Project the client reply retention from its Swift declaration, refresh
+#             the limits, interface, contract and identity copies, then check them.
 #   build     Compile, sign and embed evidence into $(DIST_DIR)/PolicyWitness.app.
 #   test      Run the default battery against $(DIST_DIR)/PolicyWitness.app into
 #             tests/out/runs/default. Does not build.
@@ -45,6 +48,7 @@
 # Conventions
 #   Bare make prints this card; make build builds.
 #   For a stale generated copy, see docs/BUILD.md#repair-a-stale-generated-copy.
+#   refresh writes tracked files and nothing else; review its diff before building.
 #   Every target is phony; make tracks no outputs here.
 #   Python helpers run through tests/lib/python.sh, never the /usr/bin/python3 shim.
 #   Multi-line recipes run under one `set -eu` shell so $$release_evidence and
@@ -65,7 +69,7 @@
 #   Inside a sandboxed automation harness the keychain, Swift discovery, signature
 #   checks and live XPC can refuse; see AGENTS.md.
 .DEFAULT_GOAL := help
-.PHONY: help build prune test notarize release publish
+.PHONY: help refresh build prune test notarize release publish
 
 # make 3.81: quote the value as shell data, including single quotes in paths.
 # The shell guard uses only xcrun and builtins and preserves the caller's value.
@@ -85,6 +89,22 @@ VERSION ?=
 # help: print the opening comment itself, stopping at the first non-comment.
 help:
 	@sed -n '/^\#/!q; s/^\# \{0,1\}//p' Makefile
+
+# refresh: the projection, then each consumer in dependency order: the limits
+# spans, the interface exports that record the manifest digest, the contract
+# statements and stamps, and the worker identity after its last Swift input.
+# The checks run last, so a consumer refreshed out of order still fails here.
+refresh:
+	@echo "==> [refresh] project the client reply retention and refresh its consumers"
+	tests/lib/python.sh docs/reply_retention.py
+	tests/lib/python.sh docs/generate_limits.py
+	tests/lib/python.sh docs/generate_interface.py --refresh-inventory
+	tests/lib/python.sh docs/generate_contract_stamps.py
+	tests/lib/python.sh docs/generate_worker_identity.py
+	tests/lib/python.sh docs/generate_limits.py --check
+	tests/lib/python.sh docs/generate_interface.py --check
+	tests/lib/python.sh docs/generate_contract_stamps.py --check
+	tests/lib/python.sh docs/generate_worker_identity.py --check
 
 # build: one path through build.sh, which compiles (Cargo for the Rust pieces,
 # Meson for the native executables), signs every embedded tool and embeds the

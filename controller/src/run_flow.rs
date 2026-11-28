@@ -4770,6 +4770,194 @@ else:
             fs::remove_dir_all(&root).unwrap();
         }
 
+        /// Swift client captures at the retention maximum, one byte over it
+        /// and with a constructed retained count one above it, each admitted
+        /// from stdout, assembled by production orchestration and written to
+        /// the independent Python reader, one at a time. Expectations come
+        /// from this crate's constant and a regenerated payload. The receipt
+        /// keeps lengths, digests and dispositions, not the frames.
+        #[test]
+        #[ignore = "requires Swift retained-reply captures; default runner_unit invokes this exact test"]
+        fn retained_reply_boundary_crosses_admission_assembly_and_reader() {
+            use crate::digest::sha256_hex;
+            use crate::runner_client::{
+                REPLY_CAPTURE_BYTES, ReplyRefusal, TransportCapture, test_parse_client_stdout,
+            };
+            use std::io::Write;
+            use std::process::{Command, Stdio};
+            let receipts = PathBuf::from(
+                std::env::var("PW_REPLY_RETENTION_RECEIPTS").expect("receipt directory required"),
+            );
+            let frames = PathBuf::from(
+                std::env::var("PW_REPLY_RETENTION_FRAMES").expect("frame directory required"),
+            );
+            let read = |name: &str| -> Value {
+                serde_json::from_slice(&fs::read(receipts.join(name)).unwrap()).unwrap()
+            };
+            let (swift, maximal) = (read("swift.json"), read("maximal-capture.json"));
+            // Byte i is byte i % 4 of the little-endian u32 i / 4.
+            let payload = |count: usize| -> Vec<u8> {
+                (0..count)
+                    .map(|i| ((i / 4) as u32).to_le_bytes()[i % 4])
+                    .collect()
+            };
+            let mut problems: Vec<String> = Vec::new();
+            let mut require = |condition: bool, message: String| {
+                if !condition {
+                    problems.push(message);
+                }
+            };
+            let encoded = maximal["encoded_bytes"].as_u64().unwrap() as usize;
+            require(
+                swift["maximum"] == json!(REPLY_CAPTURE_BYTES)
+                    && maximal["retained_reply_bytes"] == json!(REPLY_CAPTURE_BYTES),
+                format!(
+                    "Swift compiled {} beside {REPLY_CAPTURE_BYTES}",
+                    swift["maximum"]
+                ),
+            );
+            require(
+                encoded <= crate::porcelain::LIMIT && encoded < crate::utils::RUNNER_CAPTURE_BYTES,
+                format!("maximal capture of {encoded} bytes exceeds the frame or stdout budget"),
+            );
+            let root = scratch("retained-reply");
+            let app = synthetic_app(&root);
+            install_manifest(&app, ManifestState::Valid);
+            let request = request_file(&root, None);
+            let request = request.to_str().unwrap();
+            let python = std::env::var("PW_PYTHON").unwrap_or_else(|_| "/usr/bin/python3".into());
+            let script = Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../tests/suites/runner_unit/reply_retention.py");
+            let mut rows = Vec::new();
+            for row in swift["captures"].as_array().unwrap() {
+                let name = row["name"].as_str().unwrap();
+                let length = row["input_bytes"].as_u64().unwrap() as usize;
+                let raw = fs::read(frames.join(row["frame"].as_str().unwrap())).unwrap();
+                let input = payload(length);
+                let kept = length.min(REPLY_CAPTURE_BYTES);
+                require(
+                    sha256_hex(&raw) == row["frame_sha256"]
+                        && sha256_hex(&input) == row["input_sha256"],
+                    format!("{name}: frame or payload differs from the Swift receipt"),
+                );
+                let (run, reply) = test_parse_client_stdout(&raw);
+                require(reply.is_none(), format!("{name}: a host result was typed"));
+                let mut record = json!({"name": name, "controller_maximum": REPLY_CAPTURE_BYTES,
+                    "input_bytes": length, "frame_bytes": raw.len(),
+                    "transport_admission": run.transport_admission, "transport_error": run.transport_error});
+                match (name, &run.transport) {
+                    (
+                        "retained_above_maximum",
+                        Some(TransportCapture::Rejected { data_base64, .. }),
+                    ) => {
+                        require(
+                            run.transport_admission == "malformed"
+                                && run.transport_error.as_deref()
+                                    == Some("retained reply count exceeds the retention maximum")
+                                && *data_base64 == raw,
+                            format!(
+                                "{name}: expected the maximum rejection with the frame retained"
+                            ),
+                        );
+                    }
+                    (_, Some(TransportCapture::Typed(capture)))
+                        if name != "retained_above_maximum" =>
+                    {
+                        let retained = capture.runner_reply.as_ref().unwrap();
+                        let refusal = run.runner_reply_error.as_ref().map(|e| e.refusal);
+                        record["bytes_received"] = json!(retained.bytes_received);
+                        record["bytes_retained"] = json!(retained.bytes_retained);
+                        record["truncated"] = json!(retained.truncated);
+                        record["retained_sha256"] = json!(sha256_hex(&retained.data));
+                        record["reply_refusal"] = json!(format!("{refusal:?}"));
+                        require(
+                            run.transport_admission == "accepted"
+                                && retained.bytes_received as usize == length
+                                && retained.bytes_retained as usize == kept
+                                && retained.truncated == (length > REPLY_CAPTURE_BYTES)
+                                && retained.data == input[..kept],
+                            format!("{name}: counts, marker or retained prefix differ"),
+                        );
+                        // The payload is not a host frame, so the reply at the
+                        // maximum is admitted capture bytes without a host result.
+                        require(
+                            refusal
+                                == Some(if name == "at_maximum" {
+                                    ReplyRefusal::Malformed
+                                } else {
+                                    ReplyRefusal::Truncated
+                                }),
+                            format!("{name}: host reply refusal {refusal:?}"),
+                        );
+                    }
+                    _ => require(false, format!("{name}: unexpected transport capture")),
+                }
+                drop((run, input));
+                let observed =
+                    observe_capture(&app, None, &[request], &|| test_parse_client_stdout(&raw));
+                drop(raw);
+                let (wire, exit_code) = envelope_of(&observed.output);
+                let outcome = wire["result"]["normalized_outcome"].clone();
+                record["outcome"] = outcome.clone();
+                record["exit_code"] = json!(exit_code);
+                record["envelope_bytes"] = json!(observed.output.text.len());
+                record["envelope_sha256"] = json!(sha256_hex(&observed.output.text));
+                require(
+                    exit_code == 1
+                        && wire["result"]["exit_code"] == 1
+                        && wire["data"]["runner_result"].is_null()
+                        && outcome
+                            == match name {
+                                "at_maximum" => "malformed_runner_response",
+                                "over_by_one" => "runner_reply_truncated",
+                                _ => "malformed_runner_client",
+                            },
+                    format!("{name}: outcome {outcome} with exit {exit_code}"),
+                );
+                drop(wire);
+                let mut child = Command::new(&python)
+                    .arg("-B")
+                    .arg(&script)
+                    .arg(name)
+                    .arg(length.to_string())
+                    .stdin(Stdio::piped())
+                    .stdout(Stdio::piped())
+                    .stderr(Stdio::piped())
+                    .spawn()
+                    .unwrap();
+                child
+                    .stdin
+                    .take()
+                    .unwrap()
+                    .write_all(observed.output.text.as_bytes())
+                    .unwrap();
+                let output = child.wait_with_output().unwrap();
+                record["python"] = serde_json::from_slice(&output.stdout).unwrap_or(Value::Null);
+                record["python_exit"] = json!(output.status.code());
+                require(
+                    output.status.success(),
+                    format!(
+                        "{name}: Python reader: {}",
+                        String::from_utf8_lossy(&output.stderr)
+                    ),
+                );
+                rows.push(record);
+            }
+            let report = json!({
+                "scope": "constructed Swift client captures through production stdout admission, \
+                          orchestration and the independent reader; not XPC deliveries",
+                "controller_maximum": REPLY_CAPTURE_BYTES, "frame_limit_bytes": crate::porcelain::LIMIT,
+                "stdout_capture_bytes": crate::utils::RUNNER_CAPTURE_BYTES, "maximal_capture": maximal,
+                "captures": rows, "problems": problems});
+            fs::write(
+                receipts.join("readers.json"),
+                serde_json::to_vec_pretty(&report).unwrap(),
+            )
+            .unwrap();
+            fs::remove_dir_all(&root).unwrap();
+            assert!(problems.is_empty(), "{}", problems.join("\n"));
+        }
+
         /// Every class of the result relation through production
         /// orchestration. The expectations are spelled here: the envelope's
         /// fields, the returned process status, and the line the stored

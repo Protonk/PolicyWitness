@@ -38,7 +38,9 @@ from its authored-span pass, preserving each generator's ownership.
 ## Editing limits and the published guide
 
 Edit [limits.json](limits.json) for limit records, then run
-`tests/lib/python.sh docs/generate_limits.py`. The generator renders the
+`tests/lib/python.sh docs/generate_limits.py`. The client reply retention is
+the exception: edit `PWRunnerTransportLimits.runnerReplyBytes` in the Swift
+transport source and run `make refresh`, which writes its manifest value. The generator renders the
 technical tables, comparison matrix and authored limit spans. The standalone
 [guide](PolicyWitness.md) contains worked cases, internal links and the
 generated public stamp table. Edit its prose directly. Keep technical

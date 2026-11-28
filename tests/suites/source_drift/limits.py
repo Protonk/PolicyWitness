@@ -220,6 +220,56 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
             with self.assertRaises(ValueError):
                 generator.update_document(broken, limits)
 
+    def test_reply_retention_projection_refuses_stale_or_malformed_declarations_without_writing(self):
+        import reply_retention
+        root = self.checkout()
+        source = root / reply_retention.SWIFT
+        original = source.read_text()
+        value = reply_retention.maximum(original)
+        declaration = f'    static let runnerReplyBytes = {value:_}'
+        self.assertEqual(original.count(declaration + '\n'), 1)
+        for replacement, diagnostic in [
+            (f'    static let runnerReplyBytes = {value + 1:_}', 'stale client reply retention in'),
+            ('', 'has no declaration'),
+            (declaration + '\n' + declaration, '2 declarations'),
+            ('    static let runnerReplyBytes = 92 * 1024 * 1024', 'one decimal integer literal'),
+            (f'    static var runnerReplyBytes = {value}', 'one decimal integer literal'),
+            ('    static let runnerReplyBytes = 0x5C00000', 'one decimal integer literal'),
+            ('    static let runnerReplyBytes = 0', 'a retained byte count must be 1 through'),
+            ('    static let runnerReplyBytes = 4_294_967_296', 'a retained byte count must be 1 through'),
+        ]:
+            with self.subTest(replacement=replacement):
+                source.write_text(original.replace(declaration, replacement, 1))
+                before = fixture_inputs.snapshot(root)
+                result = self.command(root, '--check')
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertIn('run make refresh' if diagnostic.startswith('stale') else 'runnerReplyBytes', result.stderr)
+                self.assertEqual(fixture_inputs.snapshot(root), before)
+        # Refresh writes the three copies and nothing else, and a second run writes nothing.
+        source.write_text(original.replace(declaration, '    static let runnerReplyBytes = 100_000_000', 1))
+        before = fixture_inputs.snapshot(root)
+        script = [sys.executable, '-B', '-S', str(root / 'docs/reply_retention.py')]
+        self.assertEqual(self.run_command(script, cwd=root, capture_output=True, text=True, timeout=10).returncode, 0)
+        after = fixture_inputs.snapshot(root)
+        changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
+        self.assertEqual(changed, sorted([reply_retention.RUST, reply_retention.PYTHON, reply_retention.MANIFEST]))
+        manifest = json.loads(after[reply_retention.MANIFEST])
+        self.assertEqual([row['value'] for row in manifest['limits'] if row['id'] == reply_retention.ROW], [100_000_000])
+        self.assertIn(b'pub(crate) const REPLY_CAPTURE_BYTES: usize = 100_000_000;\n', after[reply_retention.RUST])
+        self.assertIn(b'\nREPLY_BYTES = 100_000_000\n', after[reply_retention.PYTHON])
+        for name in before:
+            if name not in changed:
+                continue
+            lines = [(a, b) for a, b in zip(before[name].splitlines(), after[name].splitlines()) if a != b]
+            self.assertEqual(len(lines), 1, name)
+            self.assertEqual(len(before[name].splitlines()), len(after[name].splitlines()), name)
+        modified = {name: (root / name).stat().st_mtime_ns for name in after}
+        self.assertEqual(self.run_command(script + ['--check'], cwd=root, capture_output=True, text=True, timeout=10).returncode, 0)
+        self.assertEqual(self.run_command(script, cwd=root, capture_output=True, text=True, timeout=10).returncode, 0)
+        self.assertEqual(fixture_inputs.snapshot(root), after)
+        self.assertEqual({name: (root / name).stat().st_mtime_ns for name in after}, modified)
+
     def test_manifest_rejects_invalid_metadata_and_dangling_owners(self):
         mutations = [
             lambda d: d.update(schema_version=1),

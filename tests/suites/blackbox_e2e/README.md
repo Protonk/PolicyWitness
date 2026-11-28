@@ -187,6 +187,14 @@ fields and a `query_first` claim without its chain are rejected; a missing
 service produces a client capture with no invocation or host reply; and the ordering of a successful unlink against
 its query is read from `order` alone.
 
+The client capture reader takes the retention maximum from its projected
+`REPLY_BYTES`. `checker_controls` gives it public captures at that maximum, one
+byte over with its prefix, a retained count above the maximum with agreeing
+counts and marker, the same count with a contradicting marker, and a short
+prefix of an over-length reply. It requires exactly the maximum, marker and
+count diagnostics that apply to each, and a truncated envelope that withholds
+the host result. These are constructed captures, not observed deliveries.
+
 The consumer binds an envelope's result to the reply its own evidence admits:
 `result.normalized_outcome` is that reply's outcome, `result.ok` is true exactly
 for `finished`, and `result.exit_code` is 0 for `finished` and 1 otherwise.

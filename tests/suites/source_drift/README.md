@@ -352,7 +352,12 @@ tests/lib/python.sh docs/generate_contract_stamps.py
 ```
 
 The first command updates authored spans, the second reads them for the field
-exports and inventory, and the third presents the contract statements. If a
+exports and inventory, and the third presents the contract statements.
+`make refresh` runs this order after writing the client reply retention's
+copies from its Swift declaration, then refreshes worker identity and checks
+each owner. The limits check refuses a stale retention copy and names that
+target; the limits case exercises its refusals of a missing, duplicate,
+expression, `var` or out-of-range declaration and its idempotent refresh. If a
 Swift source under `runner/Sources` changes, refresh worker identity after
 its final edit. Check each affected owner again after the last writer.
 Contract shape changes require an explicit `--refresh-shapes` and review of

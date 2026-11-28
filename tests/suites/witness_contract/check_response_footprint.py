@@ -18,6 +18,8 @@ from footprint_observer import FootprintObserver, GenerationExitObserver, genera
 from run_capture import RunCapture
 import check_max_target_reply as maximum
 import porcelain
+# The host retention this build retains, from its independent reader.
+from runner_client_capture import REPLY_BYTES
 
 # Source ownership is a declaration, not an instrumented decoder-stage receipt.
 REPRESENTATIONS = [
@@ -27,7 +29,7 @@ REPRESENTATIONS = [
     dict(name='public_output', representation='JSON presentation text', owner='controller stdout writer', source='controller/src/json_contract.rs'),
 ]
 OWNERSHIP_BOUNDS = dict(frame_bytes=128 * 1024 * 1024, decoded_storage_bytes=128 * 1024 * 1024,
-                        nesting=32, host_retention_bytes=92 * 1024 * 1024)
+                        nesting=32, host_retention_bytes=REPLY_BYTES)
 
 
 def source_ownership(repo):
@@ -68,7 +70,7 @@ def check_sizes(sizes, reply, client, host_artifact, envelope_artifact):
     assert sizes['hash_scope'] == 'computed transport artifact; no producer hash supplied'
     assert reply['truncated'] is False
     assert sizes['host_received_bytes'] == reply['bytes_received'] == reply['bytes_retained'] == sizes['host_retained_bytes'] == len(decoded)
-    assert sizes['host_received_bytes'] <= sizes['host_retention_bytes'] == 92 * 1024 * 1024
+    assert sizes['host_received_bytes'] <= sizes['host_retention_bytes'] == REPLY_BYTES
     assert sizes['host_received_bytes'] <= sizes['binary_frame_limit_bytes'] == 128 * 1024 * 1024
     assert sizes['host_format'] == 'PWP1 typed binary'
     assert sizes['base64_scope'] == 'public JSON projection of retained raw host bytes'

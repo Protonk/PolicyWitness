@@ -36,6 +36,7 @@ def load(name):
 
 generator = load('generate_contract_stamps')
 identity_generator = load('generate_worker_identity')
+retention = load('reply_retention')
 limits_generator = load('generate_limits')
 # The build's environment: the knobs and an inherited lock claim never leak into a control build.
 BUILD_ENV_EXCLUDED = ('BUILD_XPC', 'PW_INSPECTION', 'PW_FRESH_BUILD', 'PW_CHECKOUT_LOCK_FD', 'PW_CHECKOUT_LOCK_ROOT',
@@ -151,6 +152,28 @@ class BuildEntryTests(receipts.TestCase):
         self.assertIn('Checking host/worker identity', result.stdout)
         self.assertIn('stale tests/lib/contract.py; run tests/lib/python.sh docs/generate_worker_identity.py', result.stderr)
         self.assertNotIn('Build stamp', result.stdout)
+        self.assertNotIn('Building Rust', result.stdout)
+        self.assertEqual({name: (root / name).read_bytes() for name in before}, before)
+        self.assertFalse(destination.exists())
+        self.assertFalse((root / 'builddir').exists())
+
+    def test_build_refuses_a_stale_reply_retention_copy_before_compiling_and_writes_nothing(self):
+        """A changed Swift retention literal leaves its three copies stale. The first documentation check names make
+        refresh before any contract check or compilation, and the build repairs nothing itself."""
+        root = self.build_checkout()
+        source = root / retention.SWIFT
+        text = source.read_text()
+        value = retention.maximum(text)
+        changed = text.replace(f'runnerReplyBytes = {value:_}', f'runnerReplyBytes = {value + 1:_}', 1)
+        self.assertNotEqual(changed, text)
+        source.write_text(changed)
+        before = {name: (root / name).read_bytes() for name in retention.CHECK_INPUTS}
+        result, destination = self.build(root, {'IDENTITY': ''})
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('Checking limits documentation', result.stdout)
+        self.assertIn(f'stale client reply retention in {retention.RUST}, {retention.PYTHON}, {retention.MANIFEST}; '
+                      'run make refresh', result.stderr)
+        self.assertNotIn('Checking public contract stamps', result.stdout)
         self.assertNotIn('Building Rust', result.stdout)
         self.assertEqual({name: (root / name).read_bytes() for name in before}, before)
         self.assertFalse(destination.exists())

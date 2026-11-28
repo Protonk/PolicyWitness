@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-from check_response_footprint import REPRESENTATIONS, OWNERSHIP_BOUNDS, source_ownership, check_internal, check_sizes, check_observation, actor_geometry, check_geometry, check_terminal_resolution
+from check_response_footprint import REPLY_BYTES, REPRESENTATIONS, OWNERSHIP_BOUNDS, source_ownership, check_internal, check_sizes, check_observation, actor_geometry, check_geometry, check_terminal_resolution
 
 
 def rejected(check, value):
@@ -224,7 +224,7 @@ def main():
                 stdout_bytes_received=512,stdout_bytes_retained=512,stderr_bytes_received=5,stderr_bytes_retained=5,capture_limit_bytes=1024)
     sizes=dict(host_received_bytes=len(host),host_retained_bytes=len(host),computed_transport_artifact_sha256=hashlib.sha256(host).hexdigest(),
                hash_scope='computed transport artifact; no producer hash supplied',
-               host_retention_bytes=92 * 1024 * 1024, binary_frame_limit_bytes=128 * 1024 * 1024,
+               host_retention_bytes=REPLY_BYTES, binary_frame_limit_bytes=128 * 1024 * 1024,
                host_format='PWP1 typed binary', base64_scope='public JSON projection of retained raw host bytes',
                base64_characters=len(encoded),client_stdout_received_bytes=512,client_stdout_retained_bytes=512,
                client_stderr_received_bytes=5,client_stderr_retained_bytes=5,client_allowance_bytes=1024,

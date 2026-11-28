@@ -74,8 +74,9 @@ def span_documents(root=ROOT):
 def input_paths(root):
     """Every path a run reads under root; discovery only, so a malformed manifest still reaches load_limits."""
     root = Path(root)
-    return sorted({*INPUTS, *span_documents(root), CONTRACT_NAME, MATRIX_NAME, *markdown_reader.source_files(root),
-                   *cited_paths(root / "docs/limits.json")})
+    from reply_retention import CHECK_INPUTS as RETENTION_INPUTS
+    return sorted({*INPUTS, *RETENTION_INPUTS, *span_documents(root), CONTRACT_NAME, MATRIX_NAME,
+                   *markdown_reader.source_files(root), *cited_paths(root / "docs/limits.json")})
 
 
 def load_limits(path: Path, root: Path = ROOT):
@@ -309,6 +310,9 @@ def main():
             publication.frozen_guide(ROOT)
         if args.stage_guide is not None and (publication.WITHHELD or not args.publication):
             raise ValueError('publication withheld: --stage-guide requires strict --publication checking')
+        # A projected manifest value is current before anything renders from it.
+        from reply_retention import check as check_reply_retention
+        check_reply_retention(ROOT)
         limits = load_limits(ROOT / "docs/limits.json")
         rows = load_matrix(ROOT / MATRIX_NAME)
         before = path.read_text()

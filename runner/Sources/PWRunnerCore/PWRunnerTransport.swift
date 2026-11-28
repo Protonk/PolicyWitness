@@ -12,7 +12,9 @@ enum PWRunnerTransportLimits {
     static let controlBytes = 64 * 1024
     static let errorMessageBytes = 1024
     static let errorDomainBytes = 128
-    static let runnerReplyBytes = 92 * 1024 * 1024
+    /// Host reply bytes a capture retains. One integer literal: `make refresh`
+    /// projects it into the controller, the independent reader and the manifest.
+    static let runnerReplyBytes = 96_468_992
 }
 
 enum PWContinuousClock {

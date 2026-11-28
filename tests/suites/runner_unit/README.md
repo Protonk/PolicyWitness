@@ -23,6 +23,29 @@ their public projection and records its size separately from conservative actor
 component allowances. Those constructed populations do not establish a maximum
 for every binary reply or a native execution footprint.
 
+`ReservationAdmissionTests` sizes its reply-retention controls from the compiled
+`PWRunnerTransportLimits.runnerReplyBytes`. The producer boundary captures
+distinguishable payloads one byte under, at and one byte over the maximum and
+requires the retained bytes to be the input prefix. Three client captures are
+then written to case scratch through the production reply capture and binary
+encoder: one at the maximum, one a byte over, and one constructed with a
+retained count a byte above the maximum that agrees with its received count and
+marker. `reply-retention/swift.json` records their lengths and digests, and
+`maximal-capture.json` the encoded size of the field-complete capture. The
+registered Rust replay admits each frame through production stdout admission,
+assembles its envelope through orchestration and writes it to the independent
+reader, one frame at a time. Expectations come from each reader's own constant
+and a regenerated payload. Both readers admit the capture at the maximum and
+withhold a host result, because the payload is not a host frame; the large
+valid host frames are the dense receipts above. One byte over, both readers
+admit the prefix with distinct counts, the outcome is `runner_reply_truncated`
+with exit 1 and the prefix remains in the capture. Both readers reject the
+retained count above the maximum with only the maximum diagnostic.
+`reply-retention/readers.json` records each disposition and compares the
+maximal capture with the controller's frame and stdout budgets. These are
+constructed captures between the retention maximum and the frame limit; they
+are not XPC deliveries, and the frames are removed after the replay passes.
+
 `ReaderCorpusTests` retains constructed typed replies and a host judgment before
 encoding, including refused neighbours. The registered Rust replay reads those
 same frames, preserves the reply through envelope assembly, and records semantic

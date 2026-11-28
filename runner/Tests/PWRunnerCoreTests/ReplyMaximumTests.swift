@@ -168,7 +168,7 @@ func runReplyMaximumTests(_ tk: TestKit) {
                             ("exec-replaced", try encodeAllExecReply(reply, streamText: replaced)),
                             ("fresh-write", try encodeAllFreshWriteReply(reply))]
             for (name, data) in receipts {
-                try expectTrue(data.count < 96_468_992, "dense fixture exceeds host-reply retention")
+                try expectTrue(data.count < PWRunnerTransportLimits.runnerReplyBytes, "dense fixture exceeds host-reply retention")
                 try expectTrue(data.count <= pwPorcelainByteLimit, "writer exceeded full frame cap")
                 try data.write(to: directory.appendingPathComponent(name + ".pwp"))
             }
