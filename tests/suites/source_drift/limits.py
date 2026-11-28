@@ -251,6 +251,34 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
                 self.assertIn(diagnostic, result.stderr)
                 self.assertEqual(fixture_inputs.snapshot(root), before)
 
+    def test_cli_timeout_changes_are_independent_and_checks_preserve_inputs(self):
+        import cli_timeouts as timeouts
+        root = self.checkout()
+        source = root / timeouts.RUST
+        original = source.read_text()
+        values = timeouts.defaults(original)
+        for command in ('Run', 'Verify'):
+            declaration = f'Self::{command} => {values[command]:_},'
+            changed = 2 if values[command] == 1 else values[command] - 1
+            for literal, diagnostic in [(str(changed), 'make refresh'), ('0', 'positive'),
+                                        ('1\n + 1', 'decimal literal'), (str(2**63), 'representable')]:
+                with self.subTest(command=command, literal=literal):
+                    source.write_text(original.replace(declaration, f'Self::{command} => {literal},', 1))
+                    before = fixture_inputs.snapshot(root)
+                    result = self.command(root, '--check')
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertIn(diagnostic, result.stderr)
+                    self.assertEqual(before, fixture_inputs.snapshot(root))
+            source.write_text(original.replace(declaration, f'Self::{command} => {changed},', 1))
+            projected = timeouts.projections(root)
+            def cases(text):
+                return {case['id']: case for case in json.loads(text)['cases']}
+            old = cases((root / timeouts.CASES).read_text())
+            new = cases(projected[timeouts.CASES])
+            self.assertEqual([key for key in old if old[key] != new[key]], ['help.runner'] if command == 'Verify'
+                             else ['help.run', 'run.no_arguments', 'test_input.run.no_arguments'])
+            self.assertEqual(projected[timeouts.SWIFT] != (root / timeouts.SWIFT).read_text(), command == 'Run')
+
     def test_reply_retention_projection_refuses_stale_or_malformed_declarations_without_writing(self):
         import reply_retention
         root = self.checkout()

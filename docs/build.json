@@ -296,7 +296,7 @@
         "full",
         "partial"
       ],
-      "reads": "the C policy payload and Swift reply retention declarations, their Swift, Rust, Python and inventory copies, the policy storage row in the ABI golden, docs/limits.json and the documents it renders. A stale capacity projection names make refresh",
+      "reads": "the C policy payload, Swift reply retention and Rust CLI timeout defaults, their language and inventory copies, the policy storage row in the ABI golden, the CLI timeout corpus expectations, docs/limits.json and the documents it renders. A stale projection names make refresh",
       "writes": "nothing",
       "refusals": [
         "stale_limits"

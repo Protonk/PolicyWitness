@@ -353,14 +353,15 @@ tests/lib/python.sh docs/generate_contract_stamps.py
 
 The first command updates authored spans, the second reads them for the field
 exports and inventory, and the third presents the contract statements.
-`make refresh` first projects the worker's C policy payload maximum and the
-client's Swift reply retention. The limits check refuses a stale projection and
-names this target. The limits case mutates both declarations and checks that
+`make refresh` first projects the worker's C policy payload maximum, the client's Swift
+reply retention and the two Rust CLI timeout defaults. The limits check refuses a stale projection and
+names this target. The limits case mutates the declarations and checks that
 refusal preserves the inputs. After refreshing the spans, exports and contract,
 the target refreshes worker identity and checks all four consumers. If a
 Swift source under `runner/Sources` changes, refresh worker identity after
 its final edit. Check each affected owner again after the last writer.
-Contract shape changes require an explicit `--refresh-shapes` and review of
+Refresh accepts a change to the run timeout value alone in the two reservation
+surface goldens. Other contract shape changes require an explicit `--refresh-shapes` and review of
 the diff. A compiled ABI layout mismatch produces a separate candidate for
 review at the layout check. [Field export inputs](../../../docs/request_fields.py) · [Contract generation](../../../docs/contract/README.md) · [Worker identity](../../../docs/generate_worker_identity.py) · [ABI layout check](../runner_abi_layout/README.md)
 

@@ -89,7 +89,9 @@ def main():
     parser.add_argument('--release')
     parser.add_argument('--publication', action='store_true', help='derive current guide stamps for publication')
     parser.add_argument('--require-history', action='store_true', help='refuse incomplete stamp verification')
-    parser.add_argument('--refresh-shapes', action='store_true', help='recollect surface shape goldens for review')
+    shapes = parser.add_mutually_exclusive_group()
+    shapes.add_argument('--refresh-shapes', action='store_true', help='recollect surface shape goldens for review')
+    shapes.add_argument('--refresh-run-timeout', action='store_true', help='project only the client_rpc_wait value in the two reservation surfaces')
     parser.add_argument('--preview', metavar='PATH', help='render the draft tree separately from the public contract')
     parser.add_argument('--tree-check', action='store_true', help='require complete definitions and support in the draft tree')
     parser.add_argument('--interface-report', action='store_true',
@@ -101,7 +103,7 @@ def main():
             print(json.dumps(contract_module('interface_join').check(ROOT, tree), indent=2, sort_keys=True))
             return
         if args.preview or args.tree_check:
-            if args.check or args.release or args.refresh_shapes or args.require_history:
+            if args.check or args.release or args.refresh_shapes or args.refresh_run_timeout or args.require_history:
                 raise ValueError('draft tree modes cannot change or check release stamps')
             model = contract_module('tree')
             tree = model.load_tree(ROOT, strict=args.tree_check)
@@ -116,7 +118,7 @@ def main():
                 output.write_text(body)
             print(json.dumps(model.statistics(tree, body), indent=2, sort_keys=True))
             return
-        if args.check and args.refresh_shapes:
+        if args.check and (args.refresh_shapes or args.refresh_run_timeout):
             raise ValueError('--check cannot refresh goldens')
         if args.check:
             complete = check(ROOT, args.require_history, publication=args.publication)
@@ -125,7 +127,8 @@ def main():
             return
         if args.require_history and not release_tags(ROOT):
             raise ValueError('release history unavailable; fetch annotated release tags')
-        results = render(ROOT, args.release, refresh_shapes=args.refresh_shapes, publication=args.publication)
+        results = render(ROOT, args.release, refresh_shapes=args.refresh_shapes, publication=args.publication,
+                         run_timeout=args.refresh_run_timeout)
         stale = [name for name, before, after in results if before != after]
         if args.check and stale:
             raise ValueError('stale contract stamps: ' + ', '.join(stale) + '; run tests/lib/python.sh docs/generate_contract_stamps.py')

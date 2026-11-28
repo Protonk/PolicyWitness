@@ -635,6 +635,22 @@ class SurfaceStampTests(PublicBuildContractTests):
         stamps.check_shapes(root)
         self.assertEqual(stamps.stamps(root)['request']['stamp'], 'unreleased')
 
+    def test_run_timeout_refresh_refuses_mixed_shape_drift(self):
+        import generate_contract_stamps as stamps
+        root = self.release_fixture()
+        path = root / 'docs/limits.json'
+        manifest = json.loads(path.read_text())
+        row = next(row for row in manifest['limits'] if row['id'] == 'client_rpc_wait')
+        row['value'] += 1
+        path.write_text(json.dumps(manifest))
+        shapes = stamps.check_shapes(root, run_timeout=True)
+        changed = {name for name, body in shapes.items() if (root / name).read_text() != body}
+        self.assertEqual({Path(name).stem for name in changed}, {'installation', 'transport'})
+        row['effect'] += ' Changed independently.'
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, 'stale surface shape goldens'):
+            stamps.check_shapes(root, run_timeout=True)
+
     def test_reservation_limits_and_host_wire_declarations_move_their_surfaces(self):
         import generate_contract_stamps as stamps
         import generate_porcelain

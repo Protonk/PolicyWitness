@@ -170,10 +170,32 @@ def collected_shapes(root, tree=None):
             for ident, value in values.items()}
 
 
-def check_shapes(root, refresh=False, tree=None):
+def run_timeout_change(root, name, expected):
+    """Allow one reviewed integer in each of the two reservation surfaces."""
+    if name not in ('tests/fixtures/contract/surfaces/transport.json',
+                    'tests/fixtures/contract/surfaces/installation.json') or not (root / name).is_file():
+        return False
+    original = read(root, name)
+    value = json.loads(original)
+    if original != canonical(value):
+        return False
+    try:
+        old = value['reservation_limits']['client_rpc_wait']
+        new = json.loads(expected)['reservation_limits']['client_rpc_wait']['value']
+        if type(old['value']) is not int or type(new) is not int or new <= 0:
+            return False
+    except (KeyError, TypeError):
+        return False
+    old['value'] = new
+    return canonical(value) == expected
+
+
+def check_shapes(root, refresh=False, tree=None, *, run_timeout=False):
     values = collected_shapes(root, tree)
     stale = [name for name, body in values.items()
              if not (root / name).exists() or read(root, name) != body]
+    if run_timeout:
+        stale = [name for name in stale if not run_timeout_change(root, name, values[name])]
     if stale and not refresh:
         raise ValueError('stale surface shape goldens: ' + ', '.join(stale) +
                          '; run tests/lib/python.sh docs/generate_contract_stamps.py --refresh-shapes and review the diff')
@@ -244,7 +266,7 @@ def assemble(tree, body):
     return values
 
 
-def render(root, release=None, refresh_shapes=False, tree=None, *, publication=True):
+def render(root, release=None, refresh_shapes=False, tree=None, *, publication=True, run_timeout=False):
     if release and not publication:
         raise ValueError('release preparation requires strict publication mode')
     if not publication and publication_boundary.WITHHELD:
@@ -254,7 +276,7 @@ def render(root, release=None, refresh_shapes=False, tree=None, *, publication=T
     tags = release_tags(root)
     require_available_history(root, tags, release)
     check_ratchet(root, tree)
-    shapes = check_shapes(root, refresh_shapes, tree)
+    shapes = check_shapes(root, refresh_shapes, tree, run_timeout=run_timeout)
     state = stamps(root, release, tree, shapes)
     body = stamp_table(state)
     selected = [tag for tag, _ in history(root, tags)]
@@ -264,7 +286,7 @@ def render(root, release=None, refresh_shapes=False, tree=None, *, publication=T
     values = {**assemble(tree, body),
               GUIDE: _replace_table(read(root, GUIDE), GUIDE, body) if publication or not publication_boundary.WITHHELD else read(root, GUIDE),
               history_v1.SNAPSHOT: canonical(snapshot), BASELINE: canonical(tree.free_counts)}
-    if refresh_shapes:
+    if refresh_shapes or run_timeout:
         values.update(shapes)
     return [(name, read(root, name) if (root / name).exists() else '', value)
             for name, value in values.items()]

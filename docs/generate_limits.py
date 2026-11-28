@@ -76,7 +76,8 @@ def input_paths(root):
     root = Path(root)
     from policy_source import CHECK_INPUTS as POLICY_INPUTS
     from reply_retention import CHECK_INPUTS as RETENTION_INPUTS
-    return sorted({*INPUTS, *POLICY_INPUTS, *RETENTION_INPUTS, *span_documents(root), CONTRACT_NAME, MATRIX_NAME,
+    from cli_timeouts import CHECK_INPUTS as TIMEOUT_INPUTS
+    return sorted({*INPUTS, *POLICY_INPUTS, *RETENTION_INPUTS, *TIMEOUT_INPUTS, *span_documents(root), CONTRACT_NAME, MATRIX_NAME,
                    *markdown_reader.source_files(root), *cited_paths(root / "docs/limits.json")})
 
 
@@ -314,8 +315,10 @@ def main():
         # A projected manifest value is current before anything renders from it.
         from policy_source import check as check_policy_source
         from reply_retention import check as check_reply_retention
+        from cli_timeouts import check as check_cli_timeouts
         check_policy_source(ROOT)
         check_reply_retention(ROOT)
+        check_cli_timeouts(ROOT)
         limits = load_limits(ROOT / "docs/limits.json")
         rows = load_matrix(ROOT / MATRIX_NAME)
         before = path.read_text()
