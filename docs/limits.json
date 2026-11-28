@@ -1569,6 +1569,7 @@
       "section": "execution",
       "title": "Exec attempt budget",
       "value": 115000,
+      "margin_ms": 5000,
       "unit": "milliseconds",
       "counting": "Continuous time from each worker origin before setup, shared by that worker's exec steps. Includes setup and intervening work; excludes acknowledged release waits and, for actors, accepted parked activation waits. This per-worker budget is separate from the global actor schedule allowance.",
       "effect": "Exhaustion refuses a later spawn with `exec_failed` and `ETIMEDOUT`, no `child_pid` and no sandbox attribution. An unusable sample refuses spawn with no errno, or after spawn records a local timing fault beside any native error; after a rejected sample, later spawns are refused. Blocking spawn and non-exec operations may outlast this allowance.",
@@ -1604,7 +1605,7 @@
           "form": "test"
         }
       ],
-      "behavior": "pw_clock_start records the worker origin before setup; pw_timing_setup converts the allowance to a ceiling tick count before policy reading or application and refuses an invalid timebase or unrepresentable duration with exit 12. wait_for_proceed adds each phase's measured wait once with checked addition. Exec attempts receive an absolute cutoff independent of the host polling clock. A local timing fault after spawn triggers cleanup. Blocking spawn and non-exec operations are not preemptible here. The production default sits a nominal 5,000 ms below worker_sentinel_wait; test equipment may shorten it independently and the specimen worker_timeout_ms override does not move it. Compiled values agree with the host configuration. Deterministic native controls vary spawn latency, release exclusion, intervening work, exact exhaustion, every timing stage, arithmetic refusals and cleanup. Real short-budget plans preserve completed prefix and trailing file effects through host assembly and serialization. wait_for_activation also adds the accepted parked interval once; that actor exclusion is source-inspected, not established by the legacy short-budget control."
+      "behavior": "pw_clock_start records the worker origin before setup; pw_timing_setup converts the allowance to a ceiling tick count before policy reading or application and refuses an invalid timebase or unrepresentable duration with exit 12. wait_for_proceed adds each phase's measured wait once with checked addition. Exec attempts receive an absolute cutoff independent of the host polling clock. A local timing fault after spawn triggers cleanup. Blocking spawn and non-exec operations are not preemptible here. The production default sits a nominal {margin_ms} ms below worker_sentinel_wait; test equipment may shorten it independently and the specimen worker_timeout_ms override does not move it. Compiled values agree with the host configuration. Deterministic native controls vary spawn latency, release exclusion, intervening work, exact exhaustion, every timing stage, arithmetic refusals and cleanup. Real short-budget plans preserve completed prefix and trailing file effects through host assembly and serialization. wait_for_activation also adds the accepted parked interval once; that actor exclusion is source-inspected, not established by the legacy short-budget control."
     },
     {
       "id": "exec_reap_grace",

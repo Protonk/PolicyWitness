@@ -97,6 +97,8 @@ def load_limits(path: Path, root: Path = ROOT):
         # go from `admission_failure.field` to the row. Other sections have no
         # specimen-admission lookup, so they must not carry one.
         expected_fields = fields.copy()
+        if item.get("id") == "exec_attempt_budget":
+            expected_fields.add("margin_ms")
         if item.get("section") == "admission":
             expected_fields.add("refusal_fields")
             if "refusal_context" in item:
@@ -116,6 +118,11 @@ def load_limits(path: Path, root: Path = ROOT):
         for key in ("title", "counting", "effect", "control", "behavior") + (("refusal_context",) if "refusal_context" in item else ()):
             if not isinstance(item[key], str) or not item[key].strip():
                 raise ValueError(f"{ident}: empty {key}")
+        if ident == "exec_attempt_budget":
+            margin = item["margin_ms"]
+            if type(margin) is not int or margin < 0 or "{margin_ms}" not in item["behavior"]:
+                raise ValueError(f"{ident}: behavior must reference the nonnegative margin_ms as {{margin_ms}}")
+            item["behavior"] = item["behavior"].replace("{margin_ms}", f"{margin:,}")
         # The Control column uses four words the guide defines; dev-only
         # remarks belong in `behavior`, which only LIMITS.md renders.
         if not item["control"].startswith(CONTROL_WORDS):
@@ -373,19 +380,17 @@ def main():
                 if not args.stage_guide.is_file() or args.stage_guide.read_bytes() != guide_bytes:
                     args.stage_guide.write_bytes(guide_bytes)
         else:
-            if before != after:
-                path.write_text(after)
-            if contract_before != contract_after:
-                contract_path.write_text(contract_after)
-            if guide_before != guide_after:
-                guide_path.write_text(guide_after)
-            for name, (old, new) in span_only.items():
+            outputs = {path: (before, after), contract_path: (contract_before, contract_after),
+                       guide_path: (guide_before, guide_after)}
+            outputs.update({ROOT / name: pair for name, pair in span_only.items()})
+            for destination, (old, new) in outputs.items():
                 if old != new:
-                    (ROOT / name).write_text(new)
+                    destination.write_text(new)
+                    print(f"wrote {destination.relative_to(ROOT)}", flush=True)
         print(f"ok: {len(limits)} limits, {len(rows)} matrix rows; " +
               (f"guide staged at {args.stage_guide}" if args.stage_guide is not None else
                "documents current; publication withheld" if publication.WITHHELD else
-               "documents current" if args.check else "LIMITS.md and the matrix table generated; guide spans updated"))
+               "documents current"))
         return 0
     except (ValueError, OSError, TypeError, KeyError) as error:
         print(f"limits: {error}", file=sys.stderr)

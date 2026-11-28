@@ -64,16 +64,13 @@ def projections(root):
     changed = False
     for name, value in rows.items():
         row, = [row for row in manifest['limits'] if row['id'] == name]
-        if type(row['value']) is not int or row['value'] != value:
-            row['value'] = value
-            changed = True
-    budget, = [row for row in manifest['limits'] if row['id'] == 'exec_attempt_budget']
-    account = replace_value(budget['behavior'],
-                            r'The production default sits a nominal ([0-9,]+) ms below worker_sentinel_wait;',
-                            f'{margin:,}')
-    if account != budget['behavior']:
-        budget['behavior'] = account
-        changed = True
+        fields = {'value': value}
+        if name == 'exec_attempt_budget':
+            fields['margin_ms'] = margin
+        for key, expected in fields.items():
+            if type(row.get(key)) is not int or row[key] != expected:
+                row[key] = expected
+                changed = True
     return rows, {
         MANIFEST: json.dumps(manifest, indent=2, ensure_ascii=False) + '\n' if changed else manifest_text,
         SWIFT_TEST: replace_value((root / SWIFT_TEST).read_text(),
@@ -106,6 +103,7 @@ def project(root, *, write):
                          'check where each definition is visible before refreshing')
     for name in stale:
         (root / name).write_text(outputs[name])
+        print(f'wrote {name}', flush=True)
 
 
 def check(root):

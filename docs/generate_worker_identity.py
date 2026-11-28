@@ -88,6 +88,7 @@ def main():
             for name, before, after in results:
                 if before != after:
                     (ROOT / name).write_text(after)
+                    print(f'wrote {name}', flush=True)
         print(f"ok: worker identity {value}; " +
               ("all generated copies current" if args.check else f"{len(stale)} file(s) regenerated"))
         return 0

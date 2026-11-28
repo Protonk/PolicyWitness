@@ -85,6 +85,7 @@ def refresh(root):
         path = root / name
         if path.read_text() != after:
             path.write_text(after)
+            print(f'wrote {name}', flush=True)
 
 
 if __name__ == '__main__':

@@ -110,6 +110,11 @@ Run `make refresh` after editing one of these declarations.
 | Exec child deadline, attempt budget and reap grace | [`PW_EXEC_CHILD_DEADLINE_MS_DEFAULT`](../controller/tools/pw_probe_runner/pw_worker_timing.h), [`PW_EXEC_ATTEMPT_BUDGET_MARGIN_MS`](../controller/tools/pw_probe_runner/pw_worker_timing.h) below `PW_WORKER_WINDOW_MS`, and [`PW_EXEC_REAP_GRACE_MS`](../controller/tools/pw_probe_runner/pw_worker_timing.h) in the worker timing header supply three rows of the limits inventory. The margin also reaches the attempt-budget account and the Swift check that compares the budget with the host's own publication wait. Refresh compiles the [worker limits printer](../tests/suites/runner_abi_layout/worker_limits.c) and writes nothing unless its values equal the header's definitions. A changed `PW_WORKER_WINDOW_MS` moves the budget and leaves the host wait for separate review. The [exec call-policy fixture](../tests/suites/runner_c_worker_harness/README.md#artifacts) supplies the original reap allowance when comparing native call sequences with its reviewed golden. |
 | Run and runner verify timeouts | `Timeout::default_ms` in the [command declarations](../controller/src/interface/run_args.rs) supplies the two omitted operands to the cards, invocations, limits inventory and the numeric expectations in the CLI corpus. Run also supplies the direct Swift client's fallback and the `client_rpc_wait.value` in the transport and installation shape goldens. Other shape differences require separate review. |
 
+Each generator prints `wrote <repository-relative path>` after it changes a
+tracked copy. If a later step refuses, these lines identify the earlier writes
+from this invocation, even in a working tree with edits of your own. Resolve
+the refusal at the named owner, rerun refresh and review the combined diff.
+
 The projections finish before the generators read the inventory. Refresh then
 updates the limit spans, interface exports, contract statements, architecture
 figures (including the verify wait in the BYOXPC diagram) and worker

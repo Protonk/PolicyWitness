@@ -90,6 +90,7 @@ def project(root, *, write):
         raise ValueError(f'stale CLI timeout defaults in {", ".join(stale)}; run make refresh')
     for name in stale:
         (root / name).write_text(outputs[name])
+        print(f'wrote {name}', flush=True)
 
 
 def check(root):

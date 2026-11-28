@@ -112,6 +112,8 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
             self.assertEqual({p: p.read_bytes() for p in before}, before)
         result = self.command(root)
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual([line for line in result.stdout.splitlines() if line.startswith('wrote ')],
+                         [f'wrote {name}'])
         value = next(row['value'] for row in self.manifest['limits'] if row['id'] == 'step_id')
         expected = text.replace('STALE_PUBLIC', str(value)).replace('STALE_FREE', str(value))
         self.assertEqual(path.read_text(), expected)
@@ -119,7 +121,9 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
         result = self.command(root, '--check')
         self.assertEqual(result.returncode, 0, result.stderr)
         original_mtime = path.stat().st_mtime_ns
-        self.assertEqual(self.command(root).returncode, 0)
+        repeated = self.command(root)
+        self.assertEqual(repeated.returncode, 0, repeated.stderr)
+        self.assertFalse(any(line.startswith('wrote ') for line in repeated.stdout.splitlines()))
         self.assertEqual(path.stat().st_mtime_ns, original_mtime)
 
         path.write_text(expected.replace('limits.step_id.value', 'limits.unknown', 1))
@@ -328,8 +332,18 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
                 self.assertEqual(before, fixture_inputs.snapshot(root))
 
         def values(text):
-            return {row['id']: (row['value'], row['behavior']) for row in json.loads(text)['limits']}
-        current = values((root / exec_timing.MANIFEST).read_text())
+            return {row['id']: (row['value'], row.get('margin_ms')) for row in json.loads(text)['limits']}
+        manifest = root / exec_timing.MANIFEST
+        data = json.loads(manifest.read_text())
+        budget_row, = [row for row in data['limits'] if row['id'] == 'exec_attempt_budget']
+        wording = 'Between these two defaults the nominal margin is {margin_ms} ms.'
+        budget_row['behavior'] = wording
+        manifest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+        current = values(manifest.read_text())
+        header.write_text(original)
+        self.assertEqual(exec_timing.projections(root)[1][exec_timing.MANIFEST], manifest.read_text())
+        self.assertIn(wording.replace('{margin_ms}', f'{margin:,}'),
+                      generator.render_coverage(generator.load_limits(manifest, root)))
         swift = (root / exec_timing.SWIFT_TEST).read_text()
         for name, body, moved, moves_swift in [
             (child, f"{rows['exec_child_wait'] + 1}L", 'exec_child_wait', False),
@@ -344,6 +358,11 @@ An authored source still has <!-- span limits.step_id.value -->STALE_PUBLIC<!-- 
                 self.assertEqual(after[moved][0], expected[moved])
                 self.assertEqual(after[moved][1] != current[moved][1], moves_swift)
                 self.assertEqual(projected[exec_timing.SWIFT_TEST] != swift, moves_swift)
+                if moves_swift:
+                    self.assertEqual(after[moved][1], margin + 1)
+                    self.assertIn(wording, projected[exec_timing.MANIFEST])
+                    rendered = generator.render_coverage(self.load(json.loads(projected[exec_timing.MANIFEST])))
+                    self.assertIn(wording.replace('{margin_ms}', f'{margin + 1:,}'), rendered)
         # The window is the host's to own: the budget row moves, the margin's two copies stay.
         header.write_text(define('PW_WORKER_WINDOW_MS', f'{window + 1}L'))
         expected, projected = exec_timing.projections(root)

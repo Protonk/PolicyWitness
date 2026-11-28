@@ -579,6 +579,7 @@ def write(root: Path, skip_svg: bool):
     # Finish validation and rendering before publishing any changed copy.
     for path, content in pending.items():
         path.write_text(content)
+        print(f'wrote {path.relative_to(root)}', flush=True)
     return list(pending)
 
 
@@ -600,8 +601,7 @@ def main():
             print(f"ok: {summary}")
             return 0
         written = write(ROOT, args.skip_svg)
-        names = ", ".join(str(p.relative_to(ROOT)) for p in written) or "nothing"
-        print(f"ok: wrote {names}")
+        print(f"ok: {len(written)} file(s) regenerated" if written else "ok: wrote nothing")
         return 0
     except (ValueError, RuntimeError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)

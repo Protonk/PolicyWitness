@@ -607,9 +607,9 @@ def main():
         else:
             for name in stale:
                 (root / name).write_text(values[name])
+                print(f'wrote {name}', flush=True)
         print(f'ok: interface inventory: {len(all_ids(inventory))} identifiers, {len(inventory["cards"])} cards, '
-              f'{len(report["cases"])} cases, {len(report["mutations"])} mutations; '
-              + ('committed copies current' if args.check or not stale else 'wrote ' + ', '.join(stale)))
+              f'{len(report["cases"])} cases, {len(report["mutations"])} mutations; committed copies current')
     except (ValueError, OSError, KeyError) as error:
         parser.exit(1, f'interface: {error}\n')
 

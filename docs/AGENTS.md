@@ -42,6 +42,8 @@ For client reply retention, edit `PWRunnerTransportLimits.runnerReplyBytes` in
 the Swift transport source. For the run and runner verify defaults, edit
 `Timeout::default_ms` in the controller command declarations. For the exec
 child deadline, budget margin and reap grace, edit the worker timing header.
+The exec budget's coverage sentence refers to its projected `margin_ms` field
+as `{margin_ms}`. Keep that reference when rewording the sentence.
 Run `make refresh` after changing any of these values. For other
 limits, edit [limits.json](limits.json) and run
 `tests/lib/python.sh docs/generate_limits.py`. The generator renders the
