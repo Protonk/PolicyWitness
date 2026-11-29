@@ -129,7 +129,7 @@ pub static FIELDS: &[Admission] = &[
 #[rustfmt::skip]
 pub const SOURCE_DIGESTS: &[(&str, &str)] = &[
     ("docs/contract/12-probes.surface.md", "735ce71d6bd47a45219d777679c638085f01a69b36738eb361b544017ecc7f61"),
-    ("docs/contract/14-extensions.surface.md", "0a3896ba36117593c467d230b5dbbba0f7c0151f4a5cf866d0ebe2dcc44fe451"),
+    ("docs/contract/14-extensions.surface.md", "e1129824b140a829117be1fe3c02ace7d7f215548f901173037b44231fb78182"),
     ("docs/contract/presentation.json", "6b7efc53dd53c5b83fa88ccc1d80cce5801916baa171b90d7f2931395d8578ef"),
     ("docs/contract/record_definitions.py", "cbc58620781debff5806fe71d3a6e6d0f608b0d303b55b00e759123e2a8777fb"),
     ("docs/contract/tree.py", "ef3e280e6a23882c5f4ebbe469be8851ada372e923e0cfae2cc0152bef1558f4"),
