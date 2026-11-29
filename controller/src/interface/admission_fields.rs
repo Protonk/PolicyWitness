@@ -134,7 +134,7 @@ pub const SOURCE_DIGESTS: &[(&str, &str)] = &[
     ("docs/contract/record_definitions.py", "cbc58620781debff5806fe71d3a6e6d0f608b0d303b55b00e759123e2a8777fb"),
     ("docs/contract/tree.py", "ef3e280e6a23882c5f4ebbe469be8851ada372e923e0cfae2cc0152bef1558f4"),
     ("docs/generator_common.py", "1b3544e4cf1d262ea076de634756b689497902fe2ea82603f0675c13d824ecab"),
-    ("docs/limits.json", "5696bc52d75c9c262d4dd43cec43abf7ceb1b8bb0f48d057040c43b37a14c3f3"),
+    ("docs/limits.json", "4d346106e8be63c9c402d2c2f1edcca6a8d3301d7b6cfed851ecdbf73b3b2089"),
     ("docs/markdown_reader.py", "5e9165fd77a98a35514a27b07d1094df6ed8dd23819a53ef456eb319face4023"),
     ("docs/request_fields.py", "0e27041e1fa9d1e34d94cb908959a754267f932d1e779da2045f829fa31170cc"),
 ];

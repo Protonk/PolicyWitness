@@ -4,8 +4,9 @@
 
 Reads docs/limits.json at REVISION (default HEAD) and the tables under
 "## Evidence-loss inventory" in ../evidence-loss.md. Every manifest ID must
-appear exactly once in the first column. In the loss-kind tables, the second
-column lists "value unit" per ID, separated by semicolons, in the same order.
+appear exactly once across the five loss kinds and the remaining-ID table.
+Each loss-kind row lists IDs followed by their values and units in order.
+The remaining-ID table lists IDs by reason and has no numerical column.
 Exits 1 and names each discrepancy.
 """
 import json

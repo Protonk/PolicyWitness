@@ -4016,7 +4016,7 @@
           "form": "test"
         }
       ],
-      "behavior": "Value calibration reads the compiled constant. Constructed controls keep a 1,024-byte multibyte message, shorten one more byte at the production constructor and refuse a carried 1,025-byte message at the host reader. No registered check reads the saved fields of an exact fit beside a shortened message."
+      "behavior": "Value calibration reads the compiled constant. Constructed controls keep a 1,024-byte multibyte message, shorten one more byte at the production constructor and refuse a carried 1,025-byte message at the host reader. A constructor control compares a complete short diagnostic against one followed by a character too large to retain. Their message and domain fields are identical."
     },
     {
       "id": "equipment_metadata_bytes",
@@ -4238,7 +4238,7 @@
           "form": "test"
         }
       ],
-      "behavior": "Value calibration observes the domain returned by the production error constructor for a longer NSError domain. Independent multibyte cases preserve the exact boundary and shorten the next byte; a constructed overlong report exercises the separate reader predicate. No registered check compares two domains that share the retained prefix."
+      "behavior": "Value calibration observes the domain returned by the production error constructor for a longer NSError domain. Multibyte cases exercise an exact fit and a cut. A short complete domain and one followed by a character too large to retain produce the same equipment error. A carried overlong domain exercises the separate reader predicate."
     },
     {
       "id": "authority_cleanup_name",
