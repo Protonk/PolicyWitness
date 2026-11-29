@@ -1,0 +1,166 @@
+{
+ "app": "dist/PolicyWitness.app",
+ "build": {
+  "commit": "968b58240987ee86c674fd793e80698a8ab2bc7f",
+  "contract": "development:062ff59ac9537973ef1c9df88c1b8211ce3b614f3e62707e6aaa52b9dce93702",
+  "describe": "v0.3.8-63-g968b5824",
+  "number": "1739",
+  "version": "0.3.8"
+ },
+ "cases": [
+  {
+   "disposition_integrity": null,
+   "disposition_issues": [],
+   "entitlements": [],
+   "envelope_sha256": "4029d6736380c28c73a6022069339c89093b8c938563a51f566ac0d91b2c4079",
+   "error": {
+    "code": 513,
+    "domain": "NSCocoaErrorDomain",
+    "message": {
+     "text": "You don’t have permission to save the file “uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu” in the folder “signed3”.",
+     "utf8_bytes": 280
+    },
+    "operation": "worker_hash"
+   },
+   "exit_code": 1,
+   "id": "unreadable",
+   "override_binding": {
+    "reason": "inspection_failed",
+    "role": "selected",
+    "signature_osstatus": null,
+    "status": "refused"
+   },
+   "override_binding_path": "data.runner_result.equipment_bindings[2]",
+   "override_path_utf8_bytes": 326,
+   "packaged_bindings": [
+    {
+     "role": "selected",
+     "status": "bound"
+    },
+    {
+     "role": "unentitled",
+     "status": "bound"
+    }
+   ],
+   "preparation_failure": {
+    "binding_ref": 2,
+    "code": "equipment_binding_refused",
+    "reason": "inspection_failed",
+    "stage": "equipment"
+   },
+   "result": {
+    "exit_code": 1,
+    "normalized_outcome": "runner_failed",
+    "ok": false
+   },
+   "runner_normalized_outcome": "runner_failed"
+  },
+  {
+   "disposition_integrity": null,
+   "disposition_issues": [],
+   "entitlements": [],
+   "envelope_sha256": "63d3fdb3cab43c15e8b21062e660903f1e3a0033894fc2e7298319ec7e21ca48",
+   "error": {
+    "code": 2,
+    "domain": "NSPOSIXErrorDomain",
+    "message": null,
+    "operation": "worker_path"
+   },
+   "exit_code": 1,
+   "id": "missing",
+   "override_binding": {
+    "reason": "missing",
+    "role": "selected",
+    "signature_osstatus": null,
+    "status": "refused"
+   },
+   "override_binding_path": "data.runner_result.equipment_bindings[2]",
+   "override_path_utf8_bytes": 139,
+   "packaged_bindings": [
+    {
+     "role": "selected",
+     "status": "bound"
+    },
+    {
+     "role": "unentitled",
+     "status": "bound"
+    }
+   ],
+   "preparation_failure": {
+    "binding_ref": 2,
+    "code": "equipment_binding_refused",
+    "reason": "missing",
+    "stage": "equipment"
+   },
+   "result": {
+    "exit_code": 1,
+    "normalized_outcome": "runner_failed",
+    "ok": false
+   },
+   "runner_normalized_outcome": "runner_failed"
+  },
+  {
+   "disposition_integrity": null,
+   "disposition_issues": [],
+   "entitlements": [
+    {
+     "binding_ref": 2,
+     "error": {
+      "message": {
+       "text": "observation_limit or invalid signature metadata",
+       "utf8_bytes": 47
+      },
+      "operation": "signing_information"
+     },
+     "source": "binding",
+     "status": "failed"
+    }
+   ],
+   "envelope_sha256": "a8f8d0d8afb462922eeaff2d4066f23eb3666cffafca6dd1a3d686f401dadda5",
+   "error": {
+    "message": {
+     "text": "observation_limit or invalid signature metadata",
+     "utf8_bytes": 47
+    },
+    "operation": "signing_information"
+   },
+   "exit_code": 1,
+   "id": "long-identifier",
+   "override_binding": {
+    "reason": "entitlements_unreadable",
+    "role": "selected",
+    "signature_osstatus": 0,
+    "status": "refused"
+   },
+   "override_binding_path": "data.runner_result.equipment_bindings[2]",
+   "override_path_utf8_bytes": 141,
+   "packaged_bindings": [
+    {
+     "role": "selected",
+     "status": "bound"
+    },
+    {
+     "role": "unentitled",
+     "status": "bound"
+    }
+   ],
+   "preparation_failure": {
+    "binding_ref": 2,
+    "code": "equipment_binding_refused",
+    "reason": "entitlements_unreadable",
+    "stage": "equipment"
+   },
+   "result": {
+    "exit_code": 1,
+    "normalized_outcome": "runner_failed",
+    "ok": false
+   },
+   "runner_normalized_outcome": "runner_failed"
+  }
+ ],
+ "codesign_identifier_readback": [
+  "Identifier=iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii"
+ ],
+ "contract": "development:062ff59ac9537973ef1c9df88c1b8211ce3b614f3e62707e6aaa52b9dce93702",
+ "macos": "26.7.1"
+}

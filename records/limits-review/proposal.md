@@ -1,6 +1,6 @@
 # Proposed destinations for the limits inventory
 
-This draft collects the 111 reviewed rows by the place a reader would encounter them. The worksheet assigns proposed work to 82 IDs, including 29 timing candidates for one 0.3.9 guide section. The technical inventory is the proposed sole destination for 20, including the best-effort host retirement delay. Nine have a named investigation with the destination decision still open. No ID was closed solely on an existing user route outside the inventory. The tables count each ID at its primary destination. Shared entries and cross-references describe one change even when several IDs lead there. Release placement is a separate decision.
+This draft collects the 111 reviewed rows by the place a reader would encounter them. The worksheet assigns proposed work to 82 IDs, including 29 timing candidates for one 0.3.9 guide section. The technical inventory is the proposed sole destination for 22, including the best-effort host retirement delay and the two equipment diagnostic bounds. Seven have a named investigation with the destination decision still open. No ID was closed solely on an existing user route outside the inventory. The tables count each ID at its primary destination. Shared entries and cross-references describe one change even when several IDs lead there. Release placement is a separate decision.
 
 ## Request lookups on `help run`
 
@@ -155,6 +155,7 @@ Keep each row’s counting rule, consequence, controls and support in the genera
 | `validator_release_margin` | Timing implementation detail | Check the 5,000 ms nominal margin against the production budget inequality in the timing review. No timer expires at this margin. |
 | `validator_query_payload`, `validator_reply_frame`, `validator_records_per_query`, `validator_reply_step_id`, `validator_reply_operation`, `validator_reply_filter_type`, `validator_reply_filter_value`, `validator_reply_outcome`, `validator_reply_error` | Validator protocol | Keep the exact query-line, response-frame, count and field ceilings in LIMITS. Compare the validator draining an overlong input line with the host stopping at its first invalid reply frame. Use the existing field-specific diagnostics and association evidence. |
 | `porcelain_frame_bytes`, `porcelain_decoded_storage_bytes`, `porcelain_nesting` | Binary response reader | Keep the 128 MiB encoded and logical decoded-storage ceilings and the 32-level nesting check together. Read a short header, a compact frame that exhausts typed slot storage, and a 33-level constructed frame. |
+| `equipment_diagnostic_bytes`, `equipment_error_domain` | The `message` and `domain` statements of an equipment error in RESPONSE | Inventory only. The field statements say that the host keeps a prefix of complete characters with no marker. Two domains sharing the 128-byte prefix and code then read alike, and a message-only error's text is its only specific explanation. Compare an exact-fit message with a longer one, and two such domains, in the saved result. [Evidence-loss review](evidence-loss.md) |
 
 ## Decisions reserved for follow-up
 
@@ -164,8 +165,6 @@ The implementation owners supply the comparisons below. The worksheet and workin
 | --- | --- | --- |
 | `helper_import_depth`, `helper_import_count`, `policy_helper_output` | Import helper investigation | Compare deep and wide import walks in the helper and dossier. Check whether an 8 MiB truncated fallback stream supports any complete helper result. Choose the routes after comparing what survived. |
 | `equipment_signing_text`, `equipment_entitlement_bytes`, `equipment_entitlement_records` | Signing investigation | Trace a signer-chosen identifier and assigned Team ID through their producers and readers. Compare the inventory and host entitlement XML for the same dictionary, then follow one shared static binding into two live actor readbacks. Choose a route for each distinction that its producer can support. |
-| `equipment_diagnostic_bytes` | 0.3.9 classification alongside `equipment_error_domain` | Compare exact-fit and shortened messages that look identical, including a multibyte boundary. Trace native and message-only errors to the reader and compare transport’s `message_truncated` field. Record what the release can say about lost text. The destination remains open. |
-| `equipment_error_domain` | Decision due in 0.3.9 | Compare distinct native domains that share the retained 128-byte prefix and numeric code. Check an overlong supplied domain at the receiver. Decide how to classify the row. |
 | `validator_fault_context` | Classification due in 0.4.0 | Compare 256- and 257-byte invalid frames sharing their first 256 bytes. Read `frame_bytes`, `retained_bytes`, `context_truncated` and the earlier verdicts. Decide what the diagnostic prefix represents and where to publish it. |
 
 ## Finding the whole inventory from a release

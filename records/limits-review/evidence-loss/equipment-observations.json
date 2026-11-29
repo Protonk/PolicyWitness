@@ -1,0 +1,2176 @@
+{
+ "cases": [
+  {
+   "client_stdout_sha256": "61b6e2611eee065813189832907c926f0b904cbf61bb1fb89eea7fd6989bf956",
+   "constructed_binding_errors": [],
+   "constructed_inventory_error": {
+    "code": null,
+    "domain": null,
+    "domain_utf8_bytes": null,
+    "message_sha256": "dc300b57720166c6b8df921cd772dfaa6ca5aa48986b6d9d392868b86e38b781",
+    "message_utf8_bytes": 1024,
+    "operation": "inventory_decode"
+   },
+   "form": "message-only",
+   "host_frame_bytes": 2430,
+   "host_frame_sha256": "cd891ccb91d162f27641d817547d85795192ca984d8afff5666550654c4e7db5",
+   "host_validation": null,
+   "id": "message-only-decoder-exact",
+   "input": {
+    "description_bytes_1020_to_1027_hex": "6c295d29",
+    "description_first_1024_sha256": "dc300b57720166c6b8df921cd772dfaa6ca5aa48986b6d9d392868b86e38b781",
+    "description_sha256": "dc300b57720166c6b8df921cd772dfaa6ca5aa48986b6d9d392868b86e38b781",
+    "description_utf8_bytes": 1024,
+    "key_utf8_bytes": 966,
+    "path": "actual inventory decoder, unknown top-level key"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [],
+     "equipment_entitlements": [],
+     "equipment_inventory": {
+      "error": {
+       "message": {
+        "last_24": "kkkkk\", intValue: nil)])",
+        "sha256": "dc300b57720166c6b8df921cd772dfaa6ca5aa48986b6d9d392868b86e38b781",
+        "utf8_bytes": 1024
+       },
+       "operation": "inventory_decode"
+      },
+      "reason": "worker_identity_mismatch",
+      "status": "refused"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "code": "equipment_binding_refused",
+      "reason": "worker_identity_mismatch",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "b236290daf2ea593987f362636edcd6750de46aefd3668bb6bff70bb0bef92bf",
+   "constructed_binding_errors": [],
+   "constructed_inventory_error": {
+    "code": null,
+    "domain": null,
+    "domain_utf8_bytes": null,
+    "message_sha256": "83fe0db9ce64c4217d2da033f2c8a937774f8daab878110e379d456e210beb2f",
+    "message_utf8_bytes": 1024,
+    "operation": "inventory_decode"
+   },
+   "form": "message-only",
+   "host_frame_bytes": 2430,
+   "host_frame_sha256": "960bbb585be3c0d471f31ca6df40fe067e62191d3c6b1be8ab900c0fba65313f",
+   "host_validation": null,
+   "id": "message-only-decoder-longer",
+   "input": {
+    "description_bytes_1020_to_1027_hex": "6b6b6b6b6b6b6b6b",
+    "description_first_1024_sha256": "83fe0db9ce64c4217d2da033f2c8a937774f8daab878110e379d456e210beb2f",
+    "description_sha256": "dd46b987cbae11285fe8d76d0020ff586a8255a276fe668f715b88683826e256",
+    "description_utf8_bytes": 2106,
+    "key_utf8_bytes": 2048,
+    "path": "actual inventory decoder, unknown top-level key"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [],
+     "equipment_entitlements": [],
+     "equipment_inventory": {
+      "error": {
+       "message": {
+        "last_24": "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "sha256": "83fe0db9ce64c4217d2da033f2c8a937774f8daab878110e379d456e210beb2f",
+        "utf8_bytes": 1024
+       },
+       "operation": "inventory_decode"
+      },
+      "reason": "worker_identity_mismatch",
+      "status": "refused"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "code": "equipment_binding_refused",
+      "reason": "worker_identity_mismatch",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "6afbdf4adfaace6ff0503f6e45ed2595cdc4d82642d5b1c8f5289c116cb4475b",
+   "constructed_binding_errors": [],
+   "constructed_inventory_error": {
+    "code": null,
+    "domain": null,
+    "domain_utf8_bytes": null,
+    "message_sha256": "b0cd20f00a5305f1c1467b42337febff423f54d18d7495aff1d6fa7dd311eb5e",
+    "message_utf8_bytes": 1023,
+    "operation": "inventory_decode"
+   },
+   "form": "message-only",
+   "host_frame_bytes": 2429,
+   "host_frame_sha256": "2c38d3ccb1882e396478a5aa42c94f5f507938bdee6b270fd855e95e68cc8565",
+   "host_validation": null,
+   "id": "message-only-decoder-multibyte",
+   "input": {
+    "description_bytes_1020_to_1027_hex": "6b6b6bc3a96b6b6b",
+    "description_first_1024_sha256": "e34fee2f06808848fae29e94fad690f13835afbd557d421498c44c03fb5aabe2",
+    "description_sha256": "f4ac242ff162d88c54a0bac9473a425438b0b4d818a74676fc83f92caed4bd06",
+    "description_utf8_bytes": 1060,
+    "key_utf8_bytes": 1002,
+    "path": "actual inventory decoder, unknown top-level key"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [],
+     "equipment_entitlements": [],
+     "equipment_inventory": {
+      "error": {
+       "message": {
+        "last_24": "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "sha256": "b0cd20f00a5305f1c1467b42337febff423f54d18d7495aff1d6fa7dd311eb5e",
+        "utf8_bytes": 1023
+       },
+       "operation": "inventory_decode"
+      },
+      "reason": "worker_identity_mismatch",
+      "status": "refused"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "code": "equipment_binding_refused",
+      "reason": "worker_identity_mismatch",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "11fbb8bb865b607e9e2c86e8cceec8eb5e6e53b723f259b78a00fead77995310",
+   "constructed_binding_errors": [],
+   "constructed_inventory_error": {
+    "code": null,
+    "domain": null,
+    "domain_utf8_bytes": null,
+    "message_sha256": "789dfbfa23930abe15f7e701e57726c95b9896484481071abec0a87d7a30d0a5",
+    "message_utf8_bytes": 1024,
+    "operation": "inventory_decode"
+   },
+   "form": "message-only",
+   "host_frame_bytes": 2430,
+   "host_frame_sha256": "e7cc1b9c1a7f3f21cf706f3ba091c4330a75c56b1f8a0f83569789f81a8f5fec",
+   "host_validation": null,
+   "id": "message-only-constructor-exact",
+   "input": {
+    "description_sha256": "789dfbfa23930abe15f7e701e57726c95b9896484481071abec0a87d7a30d0a5",
+    "description_utf8_bytes": 1024,
+    "path": "production constructor at inventory_decode, replacing the decoder error"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [],
+     "equipment_entitlements": [],
+     "equipment_inventory": {
+      "error": {
+       "message": {
+        "last_24": "mmmmmmmmmmmmmmmmmmmmmmmm",
+        "sha256": "789dfbfa23930abe15f7e701e57726c95b9896484481071abec0a87d7a30d0a5",
+        "utf8_bytes": 1024
+       },
+       "operation": "inventory_decode"
+      },
+      "reason": "worker_identity_mismatch",
+      "status": "refused"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "code": "equipment_binding_refused",
+      "reason": "worker_identity_mismatch",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "27f63d266335aa529695ba491154ca642f12e9b674d98a0d7545e3d265e87322",
+   "constructed_binding_errors": [],
+   "constructed_inventory_error": {
+    "code": null,
+    "domain": null,
+    "domain_utf8_bytes": null,
+    "message_sha256": "789dfbfa23930abe15f7e701e57726c95b9896484481071abec0a87d7a30d0a5",
+    "message_utf8_bytes": 1024,
+    "operation": "inventory_decode"
+   },
+   "form": "message-only",
+   "host_frame_bytes": 2430,
+   "host_frame_sha256": "79a0a8e2565c6239630190ce44b15b515b38c35df63f4f2fa1c951b503f1e9c1",
+   "host_validation": null,
+   "id": "message-only-constructor-longer",
+   "input": {
+    "description_sha256": "2ccc6c3657125457dfd55a4d96c562253419d1c7cb365a2e20dfbbb8dc2a3015",
+    "description_utf8_bytes": 1060,
+    "path": "production constructor at inventory_decode, replacing the decoder error"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [],
+     "equipment_entitlements": [],
+     "equipment_inventory": {
+      "error": {
+       "message": {
+        "last_24": "mmmmmmmmmmmmmmmmmmmmmmmm",
+        "sha256": "789dfbfa23930abe15f7e701e57726c95b9896484481071abec0a87d7a30d0a5",
+        "utf8_bytes": 1024
+       },
+       "operation": "inventory_decode"
+      },
+      "reason": "worker_identity_mismatch",
+      "status": "refused"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "code": "equipment_binding_refused",
+      "reason": "worker_identity_mismatch",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "9ea86283dc437a4026bb2b2668ab627d27ae039df59517bff0002cd4f05ae14e",
+   "constructed_binding_errors": [
+    {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_utf8_bytes": 20,
+     "message_sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+     "message_utf8_bytes": 1024,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "native",
+   "host_frame_bytes": 4869,
+   "host_frame_sha256": "dd2711c950aea05d0b61c03685761d352bdc66756a1d473901f1b0d9bc3ed95d",
+   "host_validation": null,
+   "id": "native-exact",
+   "input": {
+    "code": 4,
+    "description_sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+    "description_tail_hex": "41414141",
+    "description_utf8_bytes": 1024,
+    "domain": "PWEvidenceLossDomain",
+    "path": "controlled static inspection, production constructor"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "7979d76b2a844d906f5f26a45c8ae94917e0ae4c48e9b411045efbc0d987ee25",
+   "constructed_transport_error": {
+    "code": 4,
+    "domain": "PWEvidenceLossDomain",
+    "domain_truncated": false,
+    "message_sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+    "message_truncated": false,
+    "message_utf8_bytes": 1024
+   },
+   "form": "transport",
+   "id": "transport-exact",
+   "input": {
+    "code": 4,
+    "description_sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+    "description_utf8_bytes": 1024,
+    "domain": "PWEvidenceLossDomain"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "xpc_error",
+     "ok": false
+    },
+    "result_error": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "transport_error": {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_truncated": false,
+     "message": {
+      "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "utf8_bytes": 1024
+     },
+     "message_truncated": false,
+     "path": "data.runner_client.transport.error",
+     "reason": "xpc_error",
+     "stage": "submission"
+    }
+   },
+   "writer": "client"
+  },
+  {
+   "client_stdout_sha256": "ef632a1ded0755343d72e9f890e4b608a39e4f943bb4a198fbd5a076d2f93659",
+   "constructed_binding_errors": [
+    {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_utf8_bytes": 20,
+     "message_sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+     "message_utf8_bytes": 1024,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "native",
+   "host_frame_bytes": 4869,
+   "host_frame_sha256": "7cad4a9bc748b0b9de550e7ba1e1e8609cf8110bcb927afa0066e7fe52d311ba",
+   "host_validation": null,
+   "id": "native-longer",
+   "input": {
+    "code": 4,
+    "description_sha256": "36184f9ef4f01243cd3fe61c60f528edf1524101b10f19e1af4cabde22d5cdf9",
+    "description_tail_hex": "4141414120616e642061207461696c2074686520686f737420646f6573206e6f742072657461696e",
+    "description_utf8_bytes": 1060,
+    "domain": "PWEvidenceLossDomain",
+    "path": "controlled static inspection, production constructor"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "1a1f81df64d3e008846308c1fc6e90d3122d43719b77c6464f826351a8f995d6",
+   "constructed_transport_error": {
+    "code": 4,
+    "domain": "PWEvidenceLossDomain",
+    "domain_truncated": false,
+    "message_sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+    "message_truncated": true,
+    "message_utf8_bytes": 1024
+   },
+   "form": "transport",
+   "id": "transport-longer",
+   "input": {
+    "code": 4,
+    "description_sha256": "36184f9ef4f01243cd3fe61c60f528edf1524101b10f19e1af4cabde22d5cdf9",
+    "description_utf8_bytes": 1060,
+    "domain": "PWEvidenceLossDomain"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "xpc_error",
+     "ok": false
+    },
+    "result_error": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "transport_error": {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_truncated": false,
+     "message": {
+      "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "utf8_bytes": 1024
+     },
+     "message_truncated": true,
+     "path": "data.runner_client.transport.error",
+     "reason": "xpc_error",
+     "stage": "submission"
+    }
+   },
+   "writer": "client"
+  },
+  {
+   "client_stdout_sha256": "005f23caa057414dbf42f4255b7587641c3c2879f3173cf9747392aecbbd86df",
+   "constructed_binding_errors": [
+    {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_utf8_bytes": 20,
+     "message_sha256": "fc189cc673eef6d7ecee4da629f1ed1386479b238dba2ba444e1c7cdde5419b6",
+     "message_utf8_bytes": 1023,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "native",
+   "host_frame_bytes": 4867,
+   "host_frame_sha256": "75e8b7477bae2b0233b3edba6157e299f3fff28340c61dbe7c2bd4fcaea1609b",
+   "host_validation": null,
+   "id": "native-multibyte",
+   "input": {
+    "code": 4,
+    "description_sha256": "b1ec62ea857518d1ddc2e1c5d9d8e6efa00da81f72571281eca2fb5c773c692b",
+    "description_tail_hex": "414141c3a941414141414141414141414141414141",
+    "description_utf8_bytes": 1041,
+    "domain": "PWEvidenceLossDomain",
+    "path": "controlled static inspection, production constructor"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "fc189cc673eef6d7ecee4da629f1ed1386479b238dba2ba444e1c7cdde5419b6",
+         "utf8_bytes": 1023
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "fc189cc673eef6d7ecee4da629f1ed1386479b238dba2ba444e1c7cdde5419b6",
+         "utf8_bytes": 1023
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "2d0cceaf261a87bdc1996f9a9e48a12eb7196cadb8cf1932fcf680a6d317ae92",
+   "constructed_transport_error": {
+    "code": 4,
+    "domain": "PWEvidenceLossDomain",
+    "domain_truncated": false,
+    "message_sha256": "fc189cc673eef6d7ecee4da629f1ed1386479b238dba2ba444e1c7cdde5419b6",
+    "message_truncated": true,
+    "message_utf8_bytes": 1023
+   },
+   "form": "transport",
+   "id": "transport-multibyte",
+   "input": {
+    "code": 4,
+    "description_sha256": "b1ec62ea857518d1ddc2e1c5d9d8e6efa00da81f72571281eca2fb5c773c692b",
+    "description_utf8_bytes": 1041,
+    "domain": "PWEvidenceLossDomain"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "xpc_error",
+     "ok": false
+    },
+    "result_error": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "transport_error": {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_truncated": false,
+     "message": {
+      "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "sha256": "fc189cc673eef6d7ecee4da629f1ed1386479b238dba2ba444e1c7cdde5419b6",
+      "utf8_bytes": 1023
+     },
+     "message_truncated": true,
+     "path": "data.runner_client.transport.error",
+     "reason": "xpc_error",
+     "stage": "submission"
+    }
+   },
+   "writer": "client"
+  },
+  {
+   "client_stdout_sha256": "9c6c8fd0f4cc2bb3bb96ea8d3919e9c773ee529b0556840a30d43fe44a46063f",
+   "constructed_binding_errors": [
+    {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_utf8_bytes": 20,
+     "message_sha256": "bd36d7581d8ddfb6b726b9a22027879f7a05de8481a3d3bfac6d7cf09401e4e6",
+     "message_utf8_bytes": 1022,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "native",
+   "host_frame_bytes": 4865,
+   "host_frame_sha256": "3ae3354c13927f741a5130cd5746910fd26c75e0fedffdb7ad95ed977a3542a6",
+   "host_validation": null,
+   "id": "native-combining",
+   "input": {
+    "code": 4,
+    "description_sha256": "5ce89810c1f722f84907ea1626e7a1c35e1f2bda224b5509045d0e35d2f7489a",
+    "description_tail_hex": "414165cc8141414141414141414141414141414141",
+    "description_utf8_bytes": 1041,
+    "domain": "PWEvidenceLossDomain",
+    "path": "controlled static inspection, production constructor"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "bd36d7581d8ddfb6b726b9a22027879f7a05de8481a3d3bfac6d7cf09401e4e6",
+         "utf8_bytes": 1022
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "bd36d7581d8ddfb6b726b9a22027879f7a05de8481a3d3bfac6d7cf09401e4e6",
+         "utf8_bytes": 1022
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "c7acba11b2d611fb9af213382c06b9ec4211f29f9dd114aaa9ad3978beda65a2",
+   "constructed_transport_error": {
+    "code": 4,
+    "domain": "PWEvidenceLossDomain",
+    "domain_truncated": false,
+    "message_sha256": "f0a31d878f18761935681e1ac08d03525cc5f74bc3556846ca75e1999a385202",
+    "message_truncated": true,
+    "message_utf8_bytes": 1023
+   },
+   "form": "transport",
+   "id": "transport-combining",
+   "input": {
+    "code": 4,
+    "description_sha256": "5ce89810c1f722f84907ea1626e7a1c35e1f2bda224b5509045d0e35d2f7489a",
+    "description_utf8_bytes": 1041,
+    "domain": "PWEvidenceLossDomain"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "xpc_error",
+     "ok": false
+    },
+    "result_error": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAe",
+    "transport_error": {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_truncated": false,
+     "message": {
+      "last_24": "AAAAAAAAAAAAAAAAAAAAAAAe",
+      "sha256": "f0a31d878f18761935681e1ac08d03525cc5f74bc3556846ca75e1999a385202",
+      "utf8_bytes": 1023
+     },
+     "message_truncated": true,
+     "path": "data.runner_client.transport.error",
+     "reason": "xpc_error",
+     "stage": "submission"
+    }
+   },
+   "writer": "client"
+  },
+  {
+   "client_stdout_sha256": "c0b2f301750cbacfc2b5af19fcf7ad5bd5e7b1493e34723f41197d3372d15e4e",
+   "constructed_binding_errors": [
+    {
+     "code": 17,
+     "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "domain_utf8_bytes": 128,
+     "message_sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+     "message_utf8_bytes": 25,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "native",
+   "host_frame_bytes": 3087,
+   "host_frame_sha256": "5f538ad577020fcefb506dc40d3482568cd846b92ef988647d413f9906be0a56",
+   "host_validation": null,
+   "id": "domain-alpha",
+   "input": {
+    "code": 17,
+    "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.alpha",
+    "domain_utf8_bytes": 134,
+    "localized_description": "constructed fixed message",
+    "path": "controlled static inspection, production constructor"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 17,
+        "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "onstructed fixed message",
+         "sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+         "utf8_bytes": 25
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 17,
+        "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "onstructed fixed message",
+         "sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+         "utf8_bytes": 25
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "24968cc7a4832fe7328b1e56a5ee0970db996ea1f48f6de189fd95222b3cc44a",
+   "constructed_transport_error": {
+    "code": 17,
+    "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "domain_truncated": true,
+    "message_sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+    "message_truncated": false,
+    "message_utf8_bytes": 25
+   },
+   "form": "transport",
+   "id": "transport-domain-alpha",
+   "input": {
+    "code": 17,
+    "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.alpha",
+    "localized_description": "constructed fixed message"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "xpc_error",
+     "ok": false
+    },
+    "result_error": "constructed fixed message",
+    "transport_error": {
+     "code": 17,
+     "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "domain_truncated": true,
+     "message": {
+      "last_24": "onstructed fixed message",
+      "sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+      "utf8_bytes": 25
+     },
+     "message_truncated": false,
+     "path": "data.runner_client.transport.error",
+     "reason": "xpc_error",
+     "stage": "submission"
+    }
+   },
+   "writer": "client"
+  },
+  {
+   "client_stdout_sha256": "1b97c7251fd067d95388de29d7fbe73eee593acb17db67117226978c9ab3eed9",
+   "constructed_binding_errors": [
+    {
+     "code": 17,
+     "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "domain_utf8_bytes": 128,
+     "message_sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+     "message_utf8_bytes": 25,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "native",
+   "host_frame_bytes": 3087,
+   "host_frame_sha256": "aedd235118d9582bb1143dbf42ab830386bdcd3d84ba0b4e74486b76444bb1fb",
+   "host_validation": null,
+   "id": "domain-beta",
+   "input": {
+    "code": 17,
+    "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.beta",
+    "domain_utf8_bytes": 133,
+    "localized_description": "constructed fixed message",
+    "path": "controlled static inspection, production constructor"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 17,
+        "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "onstructed fixed message",
+         "sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+         "utf8_bytes": 25
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 17,
+        "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "onstructed fixed message",
+         "sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+         "utf8_bytes": 25
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "24968cc7a4832fe7328b1e56a5ee0970db996ea1f48f6de189fd95222b3cc44a",
+   "constructed_transport_error": {
+    "code": 17,
+    "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "domain_truncated": true,
+    "message_sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+    "message_truncated": false,
+    "message_utf8_bytes": 25
+   },
+   "form": "transport",
+   "id": "transport-domain-beta",
+   "input": {
+    "code": 17,
+    "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.beta",
+    "localized_description": "constructed fixed message"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "xpc_error",
+     "ok": false
+    },
+    "result_error": "constructed fixed message",
+    "transport_error": {
+     "code": 17,
+     "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "domain_truncated": true,
+     "message": {
+      "last_24": "onstructed fixed message",
+      "sha256": "ee296f7cd21d27c4eba421dc819653f5acaeef577cc998c4acde93f25a656995",
+      "utf8_bytes": 25
+     },
+     "message_truncated": false,
+     "path": "data.runner_client.transport.error",
+     "reason": "xpc_error",
+     "stage": "submission"
+    }
+   },
+   "writer": "client"
+  },
+  {
+   "client_stdout_sha256": "f2b30b7b5d84bfa766ad4e9e1733ef72dc27a587ce6bd1d8ad2841ac692671f6",
+   "constructed_binding_errors": [
+    {
+     "code": 17,
+     "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "domain_utf8_bytes": 128,
+     "message_sha256": "17aebf59be836903956f363622bc6fbff38302202196a1208fda7ba244fbab8f",
+     "message_utf8_bytes": 185,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "native",
+   "host_frame_bytes": 3407,
+   "host_frame_sha256": "4c3690c42ba3b24b8bdecdb64eb8d9ff4223bfc518ee65fdeb72c4bd8d72ab8e",
+   "host_validation": null,
+   "id": "domain-alpha-synthesized",
+   "input": {
+    "code": 17,
+    "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.alpha",
+    "domain_utf8_bytes": 134,
+    "localized_description": null,
+    "path": "controlled static inspection, production constructor"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 17,
+        "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "ddddddd.alpha error 17.)",
+         "sha256": "17aebf59be836903956f363622bc6fbff38302202196a1208fda7ba244fbab8f",
+         "utf8_bytes": 185
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 17,
+        "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "ddddddd.alpha error 17.)",
+         "sha256": "17aebf59be836903956f363622bc6fbff38302202196a1208fda7ba244fbab8f",
+         "utf8_bytes": 185
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "ed3977caf5e6d80cb53032df2cf24500675d5a02ddec8e32f6ce1bb9f921564d",
+   "constructed_binding_errors": [
+    {
+     "code": 17,
+     "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "domain_utf8_bytes": 128,
+     "message_sha256": "2e1db9318a6289132575f3391ba16f7a6144364797c37603a1865ddc98d17948",
+     "message_utf8_bytes": 184,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "native",
+   "host_frame_bytes": 3405,
+   "host_frame_sha256": "9d4ef62564964225e1cd3815d3498666238a6c2691e1778a65e7c73b3a064078",
+   "host_validation": null,
+   "id": "domain-beta-synthesized",
+   "input": {
+    "code": 17,
+    "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.beta",
+    "domain_utf8_bytes": 133,
+    "localized_description": null,
+    "path": "controlled static inspection, production constructor"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 17,
+        "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "dddddddd.beta error 17.)",
+         "sha256": "2e1db9318a6289132575f3391ba16f7a6144364797c37603a1865ddc98d17948",
+         "utf8_bytes": 184
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 17,
+        "domain": "com.example.policywitness.evidence-loss.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "dddddddd.beta error 17.)",
+         "sha256": "2e1db9318a6289132575f3391ba16f7a6144364797c37603a1865ddc98d17948",
+         "utf8_bytes": 184
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "8cf851f4e309f2df1b74abbf4536dd8d08b67fd1f9e41018107ac91c5025faf2",
+   "constructed_binding_errors": [
+    {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_utf8_bytes": 20,
+     "message_sha256": "3e86eb785ddb8469dd20dcc36d5b82a8f3026f18962c1db3ce65f5cdec227bda",
+     "message_utf8_bytes": 1025,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "receiver",
+   "host_frame_bytes": 5063,
+   "host_frame_sha256": "2c565c1f7bb3e7bcee5d31129e0719a5760c2f7cc7761c31100091166b491bc0",
+   "host_validation": "equipment error message bound",
+   "id": "receiver-message-1025",
+   "input": {
+    "domain_utf8_bytes": 20,
+    "message_utf8_bytes": 1025,
+    "path": "native-exact reply with equipment_bindings[0].error replaced"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_reporting_failed",
+     "ok": false
+    },
+    "result_error": "runner host could not encode its result: equipment error message bound",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "3e86eb785ddb8469dd20dcc36d5b82a8f3026f18962c1db3ce65f5cdec227bda",
+         "utf8_bytes": 1025
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "ment error message bound",
+      "sha256": "b11ebb6eaf73f81324ecdc7aa6d4a047207f0456b51eec19bd2eba59c204e16c",
+      "utf8_bytes": 70
+     },
+     "normalized_outcome": "runner_reporting_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": {
+      "diagnostic": "equipment error message bound",
+      "evidence_retained": true,
+      "origin": "runner_host",
+      "original_error": "actor preparation refused: equipment_binding_refused",
+      "original_normalized_outcome": "runner_failed",
+      "original_rc": 1
+     }
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "866de7810205172264b816fac37480b6cdcba961fca311252ca9c9dace55af10",
+   "constructed_binding_errors": [
+    {
+     "code": 4,
+     "domain": "PWEvidenceLossDomain",
+     "domain_utf8_bytes": 20,
+     "message_sha256": "3e86eb785ddb8469dd20dcc36d5b82a8f3026f18962c1db3ce65f5cdec227bda",
+     "message_utf8_bytes": 1025,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "receiver",
+   "host_frame_bytes": 4870,
+   "host_frame_sha256": "7b4140ec2f4404e8a98664eee641800b22f6fcea703ace0260aafe8084628e90",
+   "host_validation": "equipment error message bound",
+   "id": "receiver-message-1025-unvalidated",
+   "input": {
+    "domain_utf8_bytes": 20,
+    "message_utf8_bytes": 1025,
+    "path": "native-exact reply with equipment_bindings[0].error replaced"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "3e86eb785ddb8469dd20dcc36d5b82a8f3026f18962c1db3ce65f5cdec227bda",
+         "utf8_bytes": 1025
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": "invalid",
+     "disposition_issues": [
+      {
+       "detail": "equipment binding path, identity or error bound",
+       "kind": "actor_evidence"
+      }
+     ],
+     "process_disposition": "withheld"
+    }
+   },
+   "writer": "porcelain_encode"
+  },
+  {
+   "client_stdout_sha256": "54bfd3abc431d3a6993154cdea9cac2d654a5a7ec3aa27c396f56c312a54f57a",
+   "constructed_binding_errors": [
+    {
+     "code": 4,
+     "domain": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "domain_utf8_bytes": 129,
+     "message_sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+     "message_utf8_bytes": 1024,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "receiver",
+   "host_frame_bytes": 5169,
+   "host_frame_sha256": "18887d9034850f1327353bf84049878f85f34dd693a322639261a4f55ba4e261",
+   "host_validation": "equipment error domain bound",
+   "id": "receiver-domain-129",
+   "input": {
+    "domain_utf8_bytes": 129,
+    "message_utf8_bytes": 1024,
+    "path": "native-exact reply with equipment_bindings[0].error replaced"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_reporting_failed",
+     "ok": false
+    },
+    "result_error": "runner host could not encode its result: equipment error domain bound",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 4,
+        "domain": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "pment error domain bound",
+      "sha256": "196f34d0a6143f18f56305677caa9907a0b2f003332b1f4676323253e2cb345a",
+      "utf8_bytes": 69
+     },
+     "normalized_outcome": "runner_reporting_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": {
+      "diagnostic": "equipment error domain bound",
+      "evidence_retained": true,
+      "origin": "runner_host",
+      "original_error": "actor preparation refused: equipment_binding_refused",
+      "original_normalized_outcome": "runner_failed",
+      "original_rc": 1
+     }
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "5d5676b6855df8a5e000639d801f4a626c63cf27a16a49321d3426cc3851c94b",
+   "constructed_binding_errors": [
+    {
+     "code": 4,
+     "domain": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "domain_utf8_bytes": 129,
+     "message_sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+     "message_utf8_bytes": 1024,
+     "operation": "signing_information"
+    },
+    null
+   ],
+   "constructed_inventory_error": null,
+   "form": "receiver",
+   "host_frame_bytes": 4978,
+   "host_frame_sha256": "7dc6278b03a648698d5303ebac64192a0fa2e538e35001cda046eed5d5a3326d",
+   "host_validation": "equipment error domain bound",
+   "id": "receiver-domain-129-unvalidated",
+   "input": {
+    "domain_utf8_bytes": 129,
+    "message_utf8_bytes": 1024,
+    "path": "native-exact reply with equipment_bindings[0].error replaced"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [
+      {
+       "error": {
+        "code": 4,
+        "domain": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "reason": "entitlements_unreadable",
+       "role": "selected",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "refused"
+      },
+      {
+       "error": null,
+       "reason": null,
+       "role": "unentitled",
+       "signature_osstatus": 0,
+       "source": "packaged",
+       "status": "bound"
+      }
+     ],
+     "equipment_entitlements": [
+      {
+       "binding_ref": 0,
+       "error": {
+        "code": 4,
+        "domain": "PWEvidenceLossDomain",
+        "message": {
+         "last_24": "AAAAAAAAAAAAAAAAAAAAAAAA",
+         "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+         "utf8_bytes": 1024
+        },
+        "operation": "signing_information"
+       },
+       "source": "binding",
+       "status": "failed"
+      },
+      {
+       "binding_ref": 1,
+       "error": null,
+       "source": "binding",
+       "status": "observed"
+      }
+     ],
+     "equipment_inventory": {
+      "error": null,
+      "reason": null,
+      "status": "verified"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "binding_ref": 0,
+      "code": "equipment_binding_refused",
+      "reason": "entitlements_unreadable",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": "invalid",
+     "disposition_issues": [
+      {
+       "detail": "equipment binding path, identity or error bound",
+       "kind": "actor_evidence"
+      }
+     ],
+     "process_disposition": "withheld"
+    }
+   },
+   "writer": "porcelain_encode"
+  },
+  {
+   "client_stdout_sha256": "219181ac8b33c8b57fa066a7b0cc2d67832d2da9aabc72694f20fe9578d78f60",
+   "constructed_binding_errors": [],
+   "constructed_inventory_error": {
+    "code": null,
+    "domain": null,
+    "domain_utf8_bytes": null,
+    "message_sha256": "74d015c07e6510d2e6766d487fda84b087a447ca020f38be4edd70e920ac3d14",
+    "message_utf8_bytes": 1025,
+    "operation": "inventory_decode"
+   },
+   "form": "receiver",
+   "host_frame_bytes": 2624,
+   "host_frame_sha256": "84d2af49948845620b865bc2229e84d76f80a8772ccf17c309160b43eedacae1",
+   "host_validation": "equipment error message bound",
+   "id": "receiver-inventory-message-1025",
+   "input": {
+    "message_utf8_bytes": 1025,
+    "path": "message-only inventory reply with equipment_inventory.error.message replaced"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_reporting_failed",
+     "ok": false
+    },
+    "result_error": "runner host could not encode its result: equipment error message bound",
+    "runner_result": {
+     "equipment_bindings": [],
+     "equipment_entitlements": [],
+     "equipment_inventory": {
+      "error": {
+       "message": {
+        "last_24": "mmmmmmmmmmmmmmmmmmmmmmmm",
+        "sha256": "74d015c07e6510d2e6766d487fda84b087a447ca020f38be4edd70e920ac3d14",
+        "utf8_bytes": 1025
+       },
+       "operation": "inventory_decode"
+      },
+      "reason": "worker_identity_mismatch",
+      "status": "refused"
+     },
+     "error": {
+      "last_24": "ment error message bound",
+      "sha256": "b11ebb6eaf73f81324ecdc7aa6d4a047207f0456b51eec19bd2eba59c204e16c",
+      "utf8_bytes": 70
+     },
+     "normalized_outcome": "runner_reporting_failed",
+     "preparation_failure": {
+      "code": "equipment_binding_refused",
+      "reason": "worker_identity_mismatch",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": {
+      "diagnostic": "equipment error message bound",
+      "evidence_retained": true,
+      "origin": "runner_host",
+      "original_error": "actor preparation refused: equipment_binding_refused",
+      "original_normalized_outcome": "runner_failed",
+      "original_rc": 1
+     }
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": null,
+     "disposition_issues": [],
+     "process_disposition": "no_worker"
+    }
+   },
+   "writer": "host"
+  },
+  {
+   "client_stdout_sha256": "a3723ded8186fc34181a48a1342851b95748d14c7b0d1ba5f07aa61a37e8d20e",
+   "constructed_binding_errors": [],
+   "constructed_inventory_error": {
+    "code": null,
+    "domain": null,
+    "domain_utf8_bytes": null,
+    "message_sha256": "74d015c07e6510d2e6766d487fda84b087a447ca020f38be4edd70e920ac3d14",
+    "message_utf8_bytes": 1025,
+    "operation": "inventory_decode"
+   },
+   "form": "receiver",
+   "host_frame_bytes": 2431,
+   "host_frame_sha256": "32bd808224fe38846bf708bea017824dd813479828f2c5abffc420b79cdff96f",
+   "host_validation": "equipment error message bound",
+   "id": "receiver-inventory-message-1025-unvalidated",
+   "input": {
+    "message_utf8_bytes": 1025,
+    "path": "message-only inventory reply with equipment_inventory.error.message replaced"
+   },
+   "saved": {
+    "exit_code": 1,
+    "result": {
+     "exit_code": 1,
+     "normalized_outcome": "runner_failed",
+     "ok": false
+    },
+    "result_error": "actor preparation refused: equipment_binding_refused",
+    "runner_result": {
+     "equipment_bindings": [],
+     "equipment_entitlements": [],
+     "equipment_inventory": {
+      "error": {
+       "message": {
+        "last_24": "mmmmmmmmmmmmmmmmmmmmmmmm",
+        "sha256": "74d015c07e6510d2e6766d487fda84b087a447ca020f38be4edd70e920ac3d14",
+        "utf8_bytes": 1025
+       },
+       "operation": "inventory_decode"
+      },
+      "reason": "worker_identity_mismatch",
+      "status": "refused"
+     },
+     "error": {
+      "last_24": "quipment_binding_refused",
+      "sha256": "1c73d459c0067ec233e56730230c86be6cefb2e5aaed7fd7c4f3bb2a0ae08a6f",
+      "utf8_bytes": 52
+     },
+     "normalized_outcome": "runner_failed",
+     "preparation_failure": {
+      "code": "equipment_binding_refused",
+      "reason": "worker_identity_mismatch",
+      "stage": "equipment"
+     },
+     "rc": 1,
+     "reporting_failure": null
+    },
+    "runner_sandbox_diagnostics": {
+     "disposition_integrity": "invalid",
+     "disposition_issues": [
+      {
+       "detail": "equipment inventory path or error",
+       "kind": "actor_evidence"
+      }
+     ],
+     "process_disposition": "withheld"
+    }
+   },
+   "writer": "porcelain_encode"
+  }
+ ],
+ "commands": {
+  "cargo": [
+   "cargo",
+   "test",
+   "--jobs",
+   "4",
+   "--manifest-path",
+   "<work>/tree/controller/Cargo.toml",
+   "--target-dir",
+   "<work>/cargo",
+   "--bin",
+   "policy-witness",
+   "--",
+   "--include-ignored",
+   "--exact",
+   "run_flow::evidence_loss_replay::equipment_text_frames_reach_saved_envelopes"
+  ],
+  "cargo_env": {
+   "PW_EVIDENCE_LOSS_FRAMES": "<frames>"
+  },
+  "swift": [
+   "swift",
+   "run",
+   "-Xswiftc",
+   "-DPW_UNIT_TEST_CONTEXT",
+   "--jobs",
+   "4",
+   "--scratch-path",
+   "<work>/swift-build",
+   "--package-path",
+   "<work>/package",
+   "PWRunnerCoreTests",
+   "<frames>"
+  ]
+ },
+ "comparisons": {
+  "domain_alpha_equals_beta_fixed_message": true,
+  "domain_alpha_equals_beta_synthesized_message": false,
+  "message_only_constructor_exact_equals_longer": true,
+  "message_only_decoder_exact_equals_longer": false,
+  "native_exact_equals_longer": true,
+  "transport_domain_alpha_equals_beta": true,
+  "transport_exact_equals_longer": false
+ },
+ "decoder_key_offset_utf8_bytes": 39,
+ "decoder_overhead_utf8_bytes": 58,
+ "harness_sha256": {
+  "equipment-text.swift": "86979439d3a0bf2ddaf518ff4f58d5f77bc876d4e1449a5ef859c641ed1a01cf",
+  "equipment_replay.rs": "3c84ded8596fc62231e0fd207c19d509a377b4b418309a9d44eb053c97a0c10d",
+  "replay.py": "9790a6e7560edba89dda2f63fd8187584ff2f11d31ebfb792c6551fc84acec97"
+ },
+ "revision": "125a634fca555f30df9b53770886486aa569e14e",
+ "swift_contract": "test:policy-witness",
+ "tools": {
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "macos": "26.7.1",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+ }
+}
