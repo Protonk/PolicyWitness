@@ -345,6 +345,8 @@ policy-witness runner validate
 policy-witness runner reconcile
 ```
 
+Status, verify and remove require exactly one record selector. A second selector is refused before opening the registry.
+
 The [BYOXPC guide](../docs/PolicyWitness.md#use-an-external-runner) gives install
 and signing recipes. The bundle must have `CFBundlePackageType=XPC!`; its Mach
 service equals `CFBundleIdentifier`, and `CFBundleExecutable` selects the host.

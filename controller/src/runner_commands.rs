@@ -487,36 +487,36 @@ fn cmd_runner_list() -> Result<i32, String> {
 }
 
 #[derive(Default)]
-struct RecordSelector {
-    id: Option<String>,
-    service: Option<String>,
-}
+struct RecordSelector(Option<(Selector, String)>);
 
 impl RecordSelector {
     fn consume(&mut self, args: &[OsString], idx: usize) -> Result<bool, String> {
         let Some(selector) = Selector::recognize_selector(&args[idx]) else {
             return Ok(false);
         };
-        let value = flag_value(args, idx, selector.spelling())?
-            .to_string_lossy()
-            .into_owned();
-        match selector {
-            Selector::Id => self.id = Some(value),
-            Selector::ServiceName => self.service = Some(value),
-        }
-        Ok(true)
-    }
-
-    fn required(&self, form: RunnerForm) -> Result<(Option<&str>, Option<&str>), String> {
-        if self.id.is_none() && self.service.is_none() {
+        if self.0.is_some() {
             return Err(format!(
-                "{} requires {} or {}",
-                form.invocation(),
+                "select exactly one record with {} or {}",
                 Selector::Id.spelling(),
                 Selector::ServiceName.spelling()
             ));
         }
-        Ok((self.id.as_deref(), self.service.as_deref()))
+        let value = flag_value(args, idx, selector.spelling())?;
+        self.0 = Some((selector, value.to_string_lossy().into_owned()));
+        Ok(true)
+    }
+
+    fn required(&self, form: RunnerForm) -> Result<(Option<&str>, Option<&str>), String> {
+        match &self.0 {
+            Some((Selector::Id, value)) => Ok((Some(value), None)),
+            Some((Selector::ServiceName, value)) => Ok((None, Some(value))),
+            None => Err(format!(
+                "{} requires {} or {}",
+                form.invocation(),
+                Selector::Id.spelling(),
+                Selector::ServiceName.spelling()
+            )),
+        }
     }
 }
 
@@ -533,8 +533,8 @@ fn cmd_runner_status(args: &[OsString]) -> Result<i32, String> {
         return Err(format!("unknown argument: {arg}"));
     }
 
-    let (_, registry) = load_registry_or_default()?;
     let (runner_id, service_name) = selector.required(RunnerForm::Status)?;
+    let (_, registry) = load_registry_or_default()?;
     let record = registry.find(runner_id, service_name);
 
     let record = match record {
@@ -603,8 +603,8 @@ fn cmd_runner_verify(args: &[OsString]) -> Result<i32, String> {
         idx += 2;
     }
 
-    let (_, registry) = load_registry_or_default()?;
     let (runner_id, service_name) = selector.required(RunnerForm::Verify)?;
+    let (_, registry) = load_registry_or_default()?;
     let record = registry.find(runner_id, service_name);
 
     let record = match record {
@@ -684,8 +684,8 @@ fn cmd_runner_remove(args: &[OsString]) -> Result<i32, String> {
         }
     }
 
-    let (registry_path, _registry_lock, mut registry) = load_registry_locked()?;
     let (runner_id, service_name) = selector.required(RunnerForm::Remove)?;
+    let (registry_path, _registry_lock, mut registry) = load_registry_locked()?;
     let Some(data) = runner_manager::remove_record(
         &registry_path,
         &mut registry,

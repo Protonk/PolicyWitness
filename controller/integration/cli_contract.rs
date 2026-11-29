@@ -2995,6 +2995,24 @@ fn runner_commands_report_ok_or_refuse_on_stderr_without_an_envelope() {
             assert_eq!(stderr, format!("{reason}\n"), "{args:?}");
         }
     }
+    for form in ["status", "verify", "remove"] {
+        for selectors in [
+            ["--id", "second", "--service-name", "first"],
+            ["--service-name", "first", "--id", "second"],
+            ["--id", "first", "--id", "second"],
+            ["--service-name", "first", "--service-name", "first"],
+        ] {
+            let mut args = vec!["runner", form];
+            args.extend(selectors);
+            let output = run_with_registry(&bin, &args, &home, &registry);
+            assert_eq!(output.status.code(), Some(2), "{args:?}");
+            assert!(output.stdout.is_empty(), "{args:?}");
+            assert_eq!(
+                output.stderr,
+                b"select exactly one record with --id or --service-name\n"
+            );
+        }
+    }
     // None of those created a registry, a lock or a directory for them.
     assert!(std::fs::symlink_metadata(directory).is_err());
 
