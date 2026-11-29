@@ -11,6 +11,7 @@ import outcomes
 import pytest_family
 import pytest_packages
 import release_accept
+import release_archive
 import release_runs
 from pytest_support import read, write, value_digest
 from repository import install_runner
@@ -333,9 +334,21 @@ def exercise(control, integration):
     candidate['artifact_integrity'] = dict(valid_before=True, unchanged=True)
     errors = release_accept.battery_problems(candidate, app, expected=expected, evidence=out)
     require(not errors, 'candidate battery refused valid non-gating judgment: ' + repr(errors))
-    acceptance = root.parent / 'portable-source'
-    shutil.copytree(out, acceptance / 'tests')
-    write(acceptance / 'acceptance.json', dict(schema_version=3, ok=True, execution_contract=expected))
+    acceptance = root / 'tests/out/release-acceptance/outcome-control'
+    nested = acceptance / 'tests'
+    shutil.copytree(out, nested)
+    candidate['configuration']['out_dir'] = str(nested)
+    candidate['plan']['configuration'] = candidate['configuration'].copy()
+    candidate['artifact_integrity']['app'] = str(app)
+    write(nested / 'run.json', candidate)
+    write(nested / 'owner.json', dict(read(out / 'owner.json'), out_dir=str(nested)))
+    (nested / 'artifact-integrity').mkdir(exist_ok=True)
+    inventory = {'Contents/MacOS/policy-witness': {'sha256': '1' * 64, 'mode': 0o755}}
+    write(nested / 'artifact-integrity/before.json', inventory)
+    accepted = dict(schema_version=3, ok=True, execution_contract=expected, extraction_dir=str(app.parent))
+    write(acceptance / 'acceptance.json', accepted)
+    bound = release_archive.battery_record(root, acceptance, accepted, inventory)
+    require(bound['run_id'] == result['run_id'], 'archiver bound the wrong mixed-outcome run')
     entry = dict(path='release-acceptance/outcome-control', run_id=result['run_id'], source='0'*40,
                  app_inventory=None, reason='constructed pure/commanded outcome account')
     portable = root.parent / 'portable-valid'
@@ -344,6 +357,12 @@ def exercise(control, integration):
     release_runs.verify_bundle(portable, expected_contract=expected)
     missing = acceptance / 'tests/suites' / FAMILY / 'artifacts/advisory.json'
     missing.unlink()
+    try:
+        release_archive.battery_record(root, acceptance, accepted, inventory)
+    except ValueError as exc:
+        require('advisory.json' in str(exc), 'archive refusal did not identify the missing observation: ' + str(exc))
+    else:
+        raise AssertionError('archiver accepted a missing advisory observation artifact')
     try:
         release_runs.pack(root.parent / 'portable-missing', tag='v0.0.0', source='0'*40,
                           runs={'acceptance':(acceptance, entry)}, battery=('acceptance','tests/run.json'),

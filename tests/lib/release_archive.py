@@ -98,7 +98,11 @@ def battery_record(root, acceptance_run, accepted, final_inventory):
     if expected_contract != current_contract:
         problems.append('acceptance lacks the independently expected producer/selection contract')
     else:
-        problems += execution_contract.problems(run, expected_contract, lambda name: read(contained(path, path / name)))
+        def load_bytes(name):
+            return contained(path, path / name).read_bytes()
+
+        problems += execution_contract.problems(
+            run, expected_contract, lambda name: read(contained(path, path / name)), load_bytes)
     if run.get('ok') is not True or run.get('terminal') is not True:
         problems.append('battery run is not a completed passing run')
     counts, completion = run.get('counts') or {}, run.get('completion') or {}
