@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 use crate::app_layout::{BUNDLE_UNENTITLED_WORKER_REL, BUNDLE_VALIDATOR_REL, BUNDLE_WORKER_REL};
 use crate::bundle::read_bundle_info;
 use crate::interface::run_args::Timeout;
-use crate::interface::runner::{RunnerForm, Selector};
+use crate::interface::runner::{InstallOption, Removal, RunnerForm, Selector};
 use crate::interface::runner_kind::Reader;
 use crate::json_contract;
 use crate::porcelain_records::PWRunnerRunResult;
@@ -92,12 +92,19 @@ fn runner_usage() -> String {
     let mut usage = String::from("usage:\n");
     for &form in RunnerForm::ALL {
         let tail = match form {
-            RunnerForm::Install => format!(
-                " --bundle <path-to-xpc-bundle> [--kind byoxpc] [{service} <name>] [--scope user|system] [--identity <codesign-id>] [--entitlements <plist>] [--allow-adhoc] [--env KEY=VALUE] [--skip-bootstrap]"
-            ),
+            RunnerForm::Install => InstallOption::ALL
+                .iter()
+                .map(|option| {
+                    if *option == InstallOption::Bundle {
+                        format!(" {}", option.usage())
+                    } else {
+                        format!(" [{}]", option.usage())
+                    }
+                })
+                .collect(),
             RunnerForm::Status => format!(" {selection}"),
             RunnerForm::Verify => format!(" {selection} [{}]", Timeout::Verify.usage()),
-            RunnerForm::Remove => format!(" {selection} [--skip-bootout]"),
+            RunnerForm::Remove => format!(" {selection} [{}]", Removal::SKIP_BOOTOUT),
             RunnerForm::List | RunnerForm::Validate | RunnerForm::Reconcile => String::new(),
         };
         usage.push_str(&format!("  policy-witness {}{tail}\n", form.invocation()));
@@ -151,7 +158,19 @@ fn require_bundle_service_path(
     }
 }
 
-fn cmd_runner_install(args: &[OsString]) -> Result<i32, String> {
+struct InstallArguments {
+    bundle_path: PathBuf,
+    service_name: Option<String>,
+    scope: RunnerScope,
+    identity: Option<String>,
+    entitlements_path: Option<PathBuf>,
+    kind_override: Option<RunnerKind>,
+    allow_adhoc: bool,
+    skip_bootstrap: bool,
+    env: BTreeMap<String, String>,
+}
+
+fn parse_install_arguments(args: &[OsString]) -> Result<InstallArguments, String> {
     let mut bundle_path: Option<PathBuf> = None;
     let mut service_name: Option<String> = None;
     let mut scope = RunnerScope::User;
@@ -165,36 +184,39 @@ fn cmd_runner_install(args: &[OsString]) -> Result<i32, String> {
     let mut idx = 0;
     while idx < args.len() {
         let arg = args[idx].to_string_lossy();
-        match arg.as_ref() {
-            "--bundle" => {
-                let path = flag_value(args, idx, "--bundle")?;
+        let option = InstallOption::recognize(&args[idx])
+            .ok_or_else(|| format!("unknown argument: {arg}"))?;
+        let value = || flag_value(args, idx, option.spelling());
+        match option {
+            InstallOption::Bundle => {
+                let path = value()?;
                 bundle_path = Some(PathBuf::from(path));
                 idx += 2;
             }
-            word if word == Selector::ServiceName.spelling() => {
-                let name = flag_value(args, idx, word)?;
+            InstallOption::ServiceName => {
+                let name = value()?;
                 service_name = Some(name.to_string_lossy().to_string());
                 idx += 2;
             }
-            "--scope" => {
-                let value = flag_value(args, idx, "--scope")?;
+            InstallOption::Scope => {
+                let value = value()?;
                 let scope_str = value.to_string_lossy();
                 scope = RunnerScope::parse(scope_str.as_ref())
                     .ok_or_else(|| "invalid value for --scope".to_string())?;
                 idx += 2;
             }
-            "--identity" => {
-                let value = flag_value(args, idx, "--identity")?;
+            InstallOption::Identity => {
+                let value = value()?;
                 identity = Some(value.to_string_lossy().to_string());
                 idx += 2;
             }
-            "--entitlements" => {
-                let path = flag_value(args, idx, "--entitlements")?;
+            InstallOption::Entitlements => {
+                let path = value()?;
                 entitlements_path = Some(PathBuf::from(path));
                 idx += 2;
             }
-            "--kind" => {
-                let value = flag_value(args, idx, "--kind")?;
+            InstallOption::Kind => {
+                let value = value()?;
                 let kind = install_kind(value.to_string_lossy().as_ref())?;
                 if matches!(kind, RunnerKind::Standard) {
                     return Err(format!(
@@ -205,15 +227,15 @@ fn cmd_runner_install(args: &[OsString]) -> Result<i32, String> {
                 kind_override = Some(kind);
                 idx += 2;
             }
-            "--allow-adhoc" => {
+            InstallOption::AllowAdhoc => {
                 allow_adhoc = true;
                 idx += 1;
             }
-            "--env" => {
-                let value = flag_value(args, idx, "--env")?;
+            InstallOption::Env => {
+                let value = value()?;
                 let raw = value.to_string_lossy();
                 let (key, val) = raw
-                    .split_once('=')
+                    .split_once(InstallOption::ENV_SEPARATOR)
                     .ok_or_else(|| "invalid --env (expected KEY=VALUE)".to_string())?;
                 if key.is_empty() {
                     return Err("invalid --env (empty key)".to_string());
@@ -221,15 +243,39 @@ fn cmd_runner_install(args: &[OsString]) -> Result<i32, String> {
                 env.insert(key.to_string(), val.to_string());
                 idx += 2;
             }
-            "--skip-bootstrap" => {
+            InstallOption::SkipBootstrap => {
                 skip_bootstrap = true;
                 idx += 1;
             }
-            _ => return Err(format!("unknown argument: {arg}")),
         }
     }
 
     let bundle_path = bundle_path.ok_or_else(|| "missing --bundle".to_string())?;
+    Ok(InstallArguments {
+        bundle_path,
+        service_name,
+        scope,
+        identity,
+        entitlements_path,
+        kind_override,
+        allow_adhoc,
+        skip_bootstrap,
+        env,
+    })
+}
+
+fn cmd_runner_install(args: &[OsString]) -> Result<i32, String> {
+    let InstallArguments {
+        bundle_path,
+        service_name,
+        scope,
+        identity,
+        entitlements_path,
+        kind_override,
+        allow_adhoc,
+        skip_bootstrap,
+        mut env,
+    } = parse_install_arguments(args)?;
     let bundle_path = std::fs::canonicalize(&bundle_path)
         .map_err(|e| format!("bundle path not found: {}: {e}", bundle_path.display()))?;
     if !bundle_path.exists() {
@@ -676,7 +722,7 @@ fn cmd_runner_remove(args: &[OsString]) -> Result<i32, String> {
         }
         let arg = args[idx].to_string_lossy();
         match arg.as_ref() {
-            "--skip-bootout" => {
+            Removal::SKIP_BOOTOUT => {
                 skip_bootout = true;
                 idx += 1;
             }

@@ -254,7 +254,7 @@ class InterfaceInventoryTests(receipts.TestCase):
         root = self.with_inventory(expand)
         self.refused(root, 'new residue members need --refresh-residue')
         before = fixture_inputs.snapshot(root)
-        for entry, expected in (('tail.runner.install', 'tail.runner.install is still an inventory entry'),
+        for entry, expected in (('tail.runner.install', 'names no unenumerated entry of the baseline'),
                                 ('tail.example', 'names no unenumerated entry of the baseline')):
             result = self.command(root, '--refresh-residue', '--expand', entry)
             self.assertNotEqual(result.returncode, 0)
@@ -267,7 +267,7 @@ class InterfaceInventoryTests(receipts.TestCase):
         residue = json.loads((root / generator.RESIDUE).read_text())
         self.assertEqual(residue['expansions'], recorded + [{
             'replaced': 'tail.test_input.read', 'exposed': ['test_input.read.option.target', 'test_input.read.shape']}])
-        self.assertNotIn('pub fn cmd_test_input', residue['classes']['non_admits']['unenumerated'])
+        self.assertNotIn('pub fn cmd_test_input', residue['classes']['non_admits'].get('unenumerated', {}))
         # The record persists across ordinary runs while an exposed entry remains.
         self.assertEqual(self.command(root).returncode, 0)
         self.assertEqual(json.loads((root / generator.RESIDUE).read_text())['expansions'], residue['expansions'])
@@ -508,6 +508,11 @@ class InterfaceInventoryTests(receipts.TestCase):
         edited('controller/src/run_flow.rs', '        let arg = args[idx].to_string_lossy();\n',
                '        let arg = args[idx].to_string_lossy();\n        if arg == "--help" {\n            break;\n        }\n',
                'fn parse_arguments: compared with a literal: "--help"')
+        for signature in ('fn parse_install_arguments(args: &[OsString]) -> Result<InstallArguments, String> {',
+                          'fn cmd_runner_remove(args: &[OsString]) -> Result<i32, String> {'):
+            edited('controller/src/runner_commands.rs', signature,
+                   signature + '\n    if args[0] == "--unregistered" { unreachable!(); }',
+                   'compared with a literal: "--unregistered"')
         edited('controller/src/cli.rs', 'pub fn run(argv: Vec<OsString>) -> i32 {\n',
                'pub fn run(argv: Vec<OsString>) -> i32 {\n    match argv.first().and_then(|first| first.to_str()) {\n'
                '        Some("-h") => return help::cmd_help(&[]),\n        _ => {}\n    }\n',

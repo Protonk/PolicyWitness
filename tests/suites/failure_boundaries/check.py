@@ -5,6 +5,7 @@ import itertools
 import json
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
@@ -96,12 +97,35 @@ def set_field(request, field, value):
     obj[parts[-1]] = value
 
 
+def admission_lookup_vocabulary(pw, out, contract):
+    manifest = json.loads((ROOT / 'docs/limits.json').read_bytes())
+    base = ('https://github.com/Protonk/PolicyWitness/blob/' + contract.removeprefix('release:') + '/'
+            if contract.startswith('release:') else 'Local: ')
+    answers = {}
+    for name, field in manifest['admission_fields'].items():
+        key = re.sub(r'\{\w+\}', lambda slot: 'role.with.dots' if slot[0] == '{role}' else '0', field['pattern'])
+        answer = subprocess.run([pw, 'help', 'run', key], capture_output=True, text=True)
+        assert answer.returncode == 0 and not answer.stderr, (key, answer)
+        if 'statement' in field:
+            assert base + 'docs/REQUEST.md#' in answer.stdout, key
+        else:
+            lines = answer.stdout.splitlines()
+            assert lines[0] == field['pattern'] and lines[-1].strip() == base + 'docs/LIMITS.md#specimen-admission', key
+            owners = [row for row in manifest['limits'] if name in row.get('refusal_fields', [])]
+            assert owners and len(lines) == len(owners) + 2, key
+            for row in owners:
+                assert any(f"({row['id']}): {row['value']:,} {row['unit']}" in line for line in lines[1:-1]), key
+        answers[key] = answer.stdout
+    (out / 'admission-help.json').write_text(json.dumps(answers, indent=2) + '\n')
+
+
 def extension_field_help(pw, out):
     """Copy each actual refusal into help and follow the repair in the emitted specimen."""
     out.mkdir()
     emitted = subprocess.check_output([pw, 'example', 'extension'])
     (out / 'example.json').write_bytes(emitted)
     example = json.loads(emitted)
+    admission_lookup_vocabulary(pw, out, example['contract'])
 
     def refused(name, request, field, maximum, key=None, path=None):
         directory = out / name
@@ -121,8 +145,8 @@ def extension_field_help(pw, out):
         assert (by_path.returncode, by_path.stdout, by_path.stderr) == (
             answer.returncode, answer.stdout, answer.stderr), by_path
         if key is None:
-            assert answer.returncode == 2 and not answer.stdout, answer
-            assert b'No help entry for this admission field.' in answer.stderr, answer
+            assert answer.returncode == 0 and not answer.stderr, answer
+            assert b'(actor_id)' in answer.stdout and b'docs/LIMITS.md#specimen-admission' in answer.stdout, answer
             return
         expected = subprocess.check_output([pw, 'help', 'run', key])
         assert answer.returncode == 0 and not answer.stderr and answer.stdout == expected, answer
@@ -221,8 +245,9 @@ def inventory_field_help(pw, directory, failure, contract, limit_id, unit):
     answer = subprocess.run([pw, 'help', 'run', failure['field']], capture_output=True)
     (directory / 'help.stderr').write_bytes(answer.stderr)
     (directory / 'help.stdout').write_bytes(answer.stdout)
-    assert answer.returncode == 2 and not answer.stdout, answer
-    destination = answer.stderr.decode().splitlines()[-1].strip()
+    assert answer.returncode == 0 and not answer.stderr, answer
+    assert f"({limit_id})".encode() in answer.stdout, answer
+    destination = answer.stdout.decode().splitlines()[-1].strip()
     release = contract.startswith('release:')
     tag = contract.removeprefix('release:')
     prefix = f'https://github.com/Protonk/PolicyWitness/blob/{tag}/' if release else 'Local: '

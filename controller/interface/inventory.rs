@@ -19,7 +19,7 @@ use crate::interface::run_args::{
     Control, ControlValue, FLAG_PREFIX, Form, RunOption, TERMINATOR, Timeout, Token,
     Value as OptionValue, classify,
 };
-use crate::interface::runner::{Removal, RunnerForm, Selector};
+use crate::interface::runner::{InstallOption, Removal, RunnerForm, Selector};
 use crate::interface::runner_kind::{Reader, Rule, Word};
 
 /// `TimeoutMs` as `timeout_ms`.
@@ -83,6 +83,8 @@ fn reference_id(reference: &Reference) -> String {
     match reference {
         Reference::RequestField(entry) => format!("run.field.{}", entry.id),
         Reference::GuideSection(_) => "guide.timing".into(),
+        Reference::SkipBootout => "runner.remove.option.skip_bootout".into(),
+        Reference::InstallOption(option) => format!("runner.install.option.{}", snake(option)),
         Reference::VerifyTimeout => "runner.verify.option.timeout_ms".into(),
         Reference::FieldLookup => FIELD_LOOKUP.into(),
         Reference::Command(command) => id(command),
@@ -206,8 +208,8 @@ fn command_entries() -> Vec<Value> {
                 continue;
             }
             Tail::Topic => (
-                DISCARDS,
-                json!({"except_first_argument": Topic::ALL.iter().map(id).collect::<Vec<_>>(),
+                REFUSES_ALWAYS,
+                json!({"topics": Topic::ALL.iter().map(id).collect::<Vec<_>>(),
                     "lookup_topic": id(&Topic::Run)}),
             ),
             Tail::RefusesAny => (REFUSES_ALWAYS, json!({})),
@@ -242,7 +244,7 @@ fn command_entries() -> Vec<Value> {
         REFUSES_ALWAYS,
         reader("controller/src/help.rs", "pub fn cmd_help"),
         &[],
-        json!({"topic": id(&Topic::Run), "rule": "no_field_entry_or_invalid_arguments"}),
+        json!({"topic": id(&Topic::Run), "rule": "unknown_field_or_invalid_arguments"}),
     ));
     let select_field = reader(
         "controller/src/interface/field_help.rs",
@@ -254,6 +256,8 @@ fn command_entries() -> Vec<Value> {
         select_field.clone(),
         &[],
         json!({"topic": id(&Topic::Run), "command": id(&Command::Help),
+            "inventory_fields": crate::interface::admission_fields::FIELDS.iter().filter(|f| f.entry.is_none())
+                .map(|f| (f.pattern, f.inventory)).collect::<std::collections::BTreeMap<_,_>>(),
             "operand": crate::interface::field_help::OPERAND}),
     ));
     for field in crate::interface::admission_fields::FIELDS {
@@ -325,18 +329,34 @@ fn runner_entries(command: Command) -> Vec<Value> {
         reader("controller/src/runner_commands.rs", "fn cmd_runner_verify("),
         &[Timeout::SPELLING],
         json!({"form": id(&RunnerForm::Verify), "operand": Timeout::OPERAND,
-            "default_label": Timeout::Verify.default_label(), "default_ms": Timeout::Verify.default_ms(),
+            "range_label": Timeout::Verify.range_label(), "default_label": Timeout::Verify.default_label(), "default_ms": Timeout::Verify.default_ms(),
             "zero_ms": Timeout::Verify.parse(Some(&"0".into()))}),
     ));
+    for &option in InstallOption::ALL {
+        entries.push(entry(
+            reference_id(&Reference::InstallOption(option)),
+            ADMITS,
+            reader(
+                "controller/src/runner_commands.rs",
+                "fn parse_install_arguments(",
+            ),
+            &[option.spelling()],
+            json!({"form": id(&RunnerForm::Install), "operand": option.operand().unwrap_or(""),
+                   "description": option.guidance()}),
+        ));
+    }
+    entries.push(entry(
+        reference_id(&Reference::SkipBootout),
+        ADMITS,
+        reader("controller/src/runner_commands.rs", "fn cmd_runner_remove("),
+        &[Removal::SKIP_BOOTOUT],
+        json!({"form": id(&RunnerForm::Remove), "description": Removal::SKIP_GUIDANCE}),
+    ));
     for &form in RunnerForm::ALL {
-        let tail = if form.takes_arguments() {
-            if form == RunnerForm::Status {
-                "selectors"
-            } else {
-                UNENUMERATED
-            }
-        } else {
-            "refuses_any"
+        let tail = match form {
+            RunnerForm::Status => "selectors",
+            RunnerForm::Verify | RunnerForm::Install | RunnerForm::Remove => "options",
+            _ => "refuses_any",
         };
         entries.push(entry(
             id(&form),
@@ -350,11 +370,7 @@ fn runner_entries(command: Command) -> Vec<Value> {
         ));
         entries.push(entry(
             format!("tail.runner.{}", snake(&form)),
-            if tail == UNENUMERATED {
-                UNENUMERATED
-            } else {
-                REFUSES_ALWAYS
-            },
+            REFUSES_ALWAYS,
             if form == RunnerForm::Status {
                 reader("controller/src/runner_commands.rs", "fn cmd_runner_status(")
             } else {
@@ -411,7 +427,7 @@ fn run_entries() -> Vec<Value> {
         let relationships = match def.value {
             OptionValue::Milliseconds(timeout) => {
                 json!({"command": run, "operand": Timeout::OPERAND,
-                "default_label": timeout.default_label(), "default_ms": timeout.default_ms(),
+                "range_label": timeout.range_label(), "default_label": timeout.default_label(), "default_ms": timeout.default_ms(),
                 "value": {"milliseconds": {"min": timeout.minimum_input()}}})
             }
             OptionValue::Kind(reader_id) => {
@@ -555,12 +571,17 @@ fn result_section() -> Value {
                 }
                 Outcome::HostLabel => json!("host_label"),
             };
-            json!({
+            let mut item = json!({
                 "id": id(&row),
                 "order": order,
                 "inputs": {"class": snake(&def.class), "host_outcome": host},
                 "outputs": {"normalized_outcome": outcome, "ok": def.ok, "exit_code": def.exit},
-            })
+            });
+            if def.host == Host::Present && def.outcome == Outcome::HostLabel {
+                item["label_description"] = json!(Outcome::OTHER_HOST_LABEL);
+                item["destination"] = json!(Outcome::HOST_OUTCOMES);
+            }
+            item
         })
         .collect();
 

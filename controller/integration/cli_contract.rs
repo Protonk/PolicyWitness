@@ -2220,6 +2220,7 @@ fn help_cards_agree_with_execution() {
                 let option: &str = option.expect("a value follows its option");
                 let value = value
                     .strip_prefix("default ")
+                    .or_else(|| value.strip_prefix("minimum "))
                     .and_then(|v| v.strip_suffix(" ms"))
                     .unwrap_or(value);
                 let output = run_pw(&bin, &[command, option, value]);
@@ -2316,8 +2317,7 @@ fn help_cards_agree_with_execution() {
 
 /// Help needs nothing a run needs. The Cargo-built binary, which has no
 /// bundle around it, with no usable home directory, no registry and
-/// malformed tails, prints the bytes the bundled binary prints, with status 0
-/// and an empty stderr. A copy of the bundle's own signed executable cannot
+/// malformed tails, gives the same answers and usage refusals as the bundle. A copy of the bundle's own signed executable cannot
 /// stand in for it: outside its bundle the system refuses to run it.
 #[test]
 fn help_needs_no_app_home_or_registry() {
@@ -2340,13 +2340,14 @@ fn help_needs_no_app_home_or_registry() {
         vec!["run".into()],
         vec!["run".into(), "--bad".into(), non_utf8()],
         vec!["example".into(), "extra".into()],
+        vec!["result".into()],
         vec!["result".into(), "--".into()],
         vec![non_utf8()],
         vec!["bogus".into(), "run".into()],
     ];
     for tail in &tails {
         let reference = Command::new(&bin).arg("help").args(tail).output().unwrap();
-        let refused = tail.len() > 1 && tail[0] == "run";
+        let refused = tail.len() > 1 || tail.first().is_some_and(|word| word.to_str().is_none());
         assert_eq!(
             reference.status.code(),
             Some(if refused { 2 } else { 0 }),
@@ -2380,7 +2381,7 @@ fn help_needs_no_app_home_or_registry() {
                 "{state}: {tail:?}"
             );
             assert_eq!(output.stderr, reference.stderr, "{state}: {tail:?}");
-            let expected = if tail.first().is_some_and(|topic| topic == "result") {
+            let expected = if tail.len() == 1 && tail[0] == "result" {
                 let corpus = interface_corpus();
                 let template = corpus["cases"]
                     .as_array()

@@ -77,21 +77,20 @@ fn documentation_base() -> String {
 fn write_field_help(out: &Path) {
     let base = documentation_base();
     let mut source = String::from("fn field_text(id: &str) -> &'static str { match id {\n");
-    for entry in interface::admission_fields::FIELDS
-        .iter()
-        .filter_map(|f| f.entry)
-    {
-        let text = format!(
-            "{}\n{}  {base}{}\n",
-            entry.key, entry.body, entry.destination
-        );
-        source.push_str(&format!("{:?} => {:?},\n", entry.id, text));
+    for field in interface::admission_fields::FIELDS {
+        let text = match field.entry {
+            Some(entry) => format!(
+                "{}\n{}  {base}{}\n",
+                entry.key, entry.body, entry.destination
+            ),
+            None => format!(
+                "{}\n{}\n  {base}docs/LIMITS.md#specimen-admission\n",
+                field.pattern, field.inventory
+            ),
+        };
+        source.push_str(&format!("{:?} => {:?},\n", field.pattern, text));
     }
-    source.push_str("_ => unreachable!(\"unregistered help entry\"), } }\n");
-    source.push_str(&format!(
-        "const ADMISSION_REFERENCE: &str = {:?};\n",
-        format!("{base}docs/LIMITS.md#specimen-admission")
-    ));
+    source.push_str("_ => unreachable!(\"unregistered help field\"), } }\n");
     write(&out.join("help/fields.rs"), &source);
 }
 

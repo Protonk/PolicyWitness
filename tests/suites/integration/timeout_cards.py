@@ -19,7 +19,10 @@ def guide_reference(pw, app, out, contract):
     topics = invoke(out, 'base-card', [pw, 'help']).decode().splitlines()
     assert 'result' in topics
     card = invoke(out, 'result-card', [pw, 'help', 'result'])
-    assert invoke(out, 'result-tail', [pw, 'help', 'result', 'junk']) == card
+    path = out / 'result-tail'
+    command(path, [pw, 'help', 'result', 'junk'], check=False)
+    assert json.loads((path / 'command.json').read_text())['returncode'] == 2
+    assert not (path / 'stdout').read_bytes() and (path / 'stderr').read_bytes() == b'Usage: help result\n'
     filename, heading = card.decode().splitlines()[-2].strip().split(' — ')
     destination = card.decode().splitlines()[-1].strip()
     path = 'docs/' + filename
@@ -30,6 +33,12 @@ def guide_reference(pw, app, out, contract):
     else:
         prefix = 'Local: '
         document = (ROOT / path).read_bytes()
+    host_path = 'docs/RESPONSE.md'
+    host_anchor = 'contract-reply-record-outcomes'
+    assert (prefix + host_path + '#' + host_anchor).encode() in card
+    response = (subprocess.check_output(['git', 'cat-file', 'blob', f'{tag}:{host_path}'], cwd=ROOT)
+                if contract.startswith('release:') else (ROOT / host_path).read_bytes())
+    assert response.count(f'<a id="{host_anchor}"></a>'.encode()) == 1
     assert destination == prefix + path + '#which-wait-ended'
     assert document.decode().splitlines().count('## ' + heading) == 1
     receipt = json.loads((app / 'Contents/Resources/Evidence/publication.json').read_bytes())

@@ -23,11 +23,17 @@ pub fn card(topic: Option<Topic>) -> &'static str {
     }
 }
 
-/// Only the run topic takes a field selector. Other topics retain their card.
+/// A bare topic shows its card. Only the run topic admits a field operand.
 pub fn cmd_help(tail: &[OsString]) -> i32 {
     let topic = Topic::select(tail);
+    let help = Command::Help.def().spelling;
+    if topic.is_none() && !tail.is_empty() {
+        crate::cli::diagnose(&format!(
+            "Unknown help topic. See {help} for available topics."
+        ));
+        return 2;
+    }
     let card = if topic == Some(Topic::Run) && tail.len() > 1 {
-        let help = Command::Help.def().spelling;
         let run = Topic::Run.address();
         let key = match &tail[1..] {
             [key] => key.to_str(),
@@ -39,15 +45,7 @@ pub fn cmd_help(tail: &[OsString]) -> i32 {
             return 2;
         };
         match crate::interface::field_help::select_field(key) {
-            Some(field) => match field.entry {
-                Some(entry) => field_text(entry.id),
-                None => {
-                    crate::cli::diagnose(&format!(
-                        "No help entry for this admission field. See {help} {run} for available entries.\n{ADMISSION_REFERENCE}"
-                    ));
-                    return 2;
-                }
-            },
+            Some(field) => field_text(field.pattern),
             None => {
                 crate::cli::diagnose(&format!(
                     "Unknown {help} {run} key. See {help} {run} for available entries."
@@ -55,6 +53,9 @@ pub fn cmd_help(tail: &[OsString]) -> i32 {
                 return 2;
             }
         }
+    } else if let Some(address) = topic.filter(|_| tail.len() > 1) {
+        crate::cli::diagnose(&format!("Usage: {help} {}", address.address()));
+        return 2;
     } else {
         card(topic)
     };

@@ -102,7 +102,7 @@ def card_tokens(inventory, name):
         if reference in known:
             definition = known[reference]
             supplied.update(definition['spellings'])
-            for key in ('description', 'operand', 'default_label'):
+            for key in ('description', 'operand', 'default_label', 'range_label'):
                 supplied.update(definition['relationships'].get(key, '').split())
         elif reference == inventory['removal']['id']:
             supplied.add(inventory['removal']['field'])
@@ -111,6 +111,9 @@ def card_tokens(inventory, name):
                 for line in row['guidance']:
                     supplied.update(line.split())
         elif reference in rows:
+            if 'label_description' in rows[reference]:
+                supplied.update(rows[reference]['label_description'].split())
+                supplied.add('{doc_base}' + rows[reference]['destination'])
             outputs = rows[reference]['outputs']
             outcome = outputs['normalized_outcome']
             if isinstance(outcome, dict):
@@ -257,6 +260,21 @@ def validate(inventory):
     return problems
 
 
+def matches_field(pattern, key):
+    pieces = key.split('.')
+    for i, part in enumerate(pattern.split('.')):
+        if i >= len(pieces):
+            return False
+        if part == '{role}':
+            return True
+        if part.startswith('{'):
+            if not re.fullmatch(r'0|[1-9][0-9]{0,18}', pieces[i]) or int(pieces[i]) > 2**63 - 1:
+                return False
+        elif part != pieces[i]:
+            return False
+    return len(pieces) == len(pattern.split('.'))
+
+
 def argument_text(argument, errors='strict'):
     """Decode the corpus's byte arguments with the reader's UTF-8 policy."""
     if isinstance(argument, str):
@@ -359,17 +377,15 @@ def exercised(arguments, inventory):
                 if not entry['id'].startswith('run.field.') or key is None:
                     continue
                 patterns = [entry['relationships']['pattern'], *entry['relationships']['aliases']]
-                actual = key.split('.')
-                if key in entry['spellings'] or any(len(pattern) == len(actual) and all(
-                        (re.fullmatch(r'0|[1-9][0-9]{0,18}', v) and int(v) <= 2**63 - 1)
-                        if p.startswith('{') else v == p for p, v in zip(pattern, actual))
-                        for pattern in map(lambda text: text.split('.'), patterns)):
+                if key in entry['spellings'] or any(matches_field(pattern, key) for pattern in patterns):
                     reached += [e['id'] for e in entries.values() if e['relationships'].get('operand')
                                 and e['relationships'].get('topic') == topics[topic]]
                     reached.append(entry['id'])
                     break
             else:
-                reached.append('tail.run.field')
+                patterns = entries['run.field_lookup']['relationships']['inventory_fields']
+                reached.append('run.field_lookup' if key is not None and any(
+                    matches_field(pattern, key) for pattern in patterns) else 'tail.run.field')
         elif tail:
             reached.append('tail.' + name)
     elif rule == 'run_arguments':
@@ -387,23 +403,33 @@ def exercised(arguments, inventory):
         else:
             reached.append(form['id'])
             rest = tail[1:]
-            if form['relationships']['takes_selector']:
-                selectors = {entry['spellings'][0]: entry['id'] for entry in entries.values()
-                             if entry['id'].startswith('runner.selector.')}
-                options = {entry['spellings'][0]: entry['id'] for entry in entries.values()
-                           if entry['id'].startswith('runner.') and '.option.' in entry['id']
-                           and entry['relationships'].get('form') == form['id']}
-                selectors.update(options)
-                while rest and argument_text(rest[0]) in selectors:
-                    spelling = argument_text(rest[0])
-                    reached.append(selectors[spelling])
-                    if spelling in options:
-                        value = argument_text(rest[1]) if len(rest) > 1 else None
-                        if not admits_milliseconds(value):
-                            rest = []
-                            break
-                    rest = rest[2:]
-            if rest or (form['relationships']['tail'] == 'unenumerated' and not form['relationships']['takes_selector']):
+            selectors = {entry['spellings'][0]: entry for entry in entries.values()
+                         if entry['id'].startswith('runner.selector.') and form['relationships']['takes_selector']}
+            options = {entry['spellings'][0]: entry for entry in entries.values()
+                       if '.option.' in entry['id'] and entry['relationships'].get('form') == form['id']}
+            choices = selectors | options
+            selected = False
+            while rest and (option := choices.get(argument_text(rest[0]))):
+                reached.append(option['id'])
+                if option in selectors.values():
+                    if selected:
+                        break
+                    selected = True
+                if option['id'] == 'runner.install.option.kind':
+                    value = argument_text(rest[1]) if len(rest) > 1 else None
+                    word = next((entry for entry in entries.values() if entry['id'].endswith('@install_option')
+                                 and entry['spellings'] == [value]), None)
+                    if word:
+                        reached.append(word['id'])
+                    if value != option['relationships']['operand']:
+                        rest = []
+                        break
+                if option['id'] == 'runner.verify.option.timeout_ms' and not admits_milliseconds(
+                        argument_text(rest[1]) if len(rest) > 1 else None):
+                    rest = []
+                    break
+                rest = rest[2:] if option['relationships'].get('operand') else rest[1:]
+            if rest:
                 reached.append('tail.runner.' + form['id'].rsplit('.', 1)[1])
     elif rule == 'form':
         forms = {entry['spellings'][0]: entry for entry in entries.values() if entry['id'].startswith(name + '.form.')}

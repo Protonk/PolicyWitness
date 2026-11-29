@@ -262,7 +262,7 @@
       "entries": [
         "command.help",
         "topic.run",
-        "tail.run.field"
+        "run.field_lookup"
       ],
       "test_owned_inputs": false
     },
@@ -348,7 +348,7 @@
       "entries": [
         "command.help",
         "topic.run",
-        "tail.run.field"
+        "run.field_lookup"
       ],
       "test_owned_inputs": false
     },
@@ -358,7 +358,7 @@
       "entries": [
         "command.help",
         "topic.run",
-        "tail.run.field"
+        "run.field_lookup"
       ],
       "test_owned_inputs": false
     },
@@ -368,7 +368,7 @@
       "entries": [
         "command.help",
         "topic.run",
-        "tail.run.field"
+        "run.field_lookup"
       ],
       "test_owned_inputs": false
     },
@@ -440,7 +440,7 @@
       "entries": [
         "command.help",
         "topic.run",
-        "tail.run.field"
+        "run.field_lookup"
       ],
       "test_owned_inputs": false
     },
@@ -535,7 +535,7 @@
       "entries": [
         "command.help",
         "topic.run",
-        "tail.run.field"
+        "run.field_lookup"
       ],
       "test_owned_inputs": false
     },
@@ -1003,13 +1003,11 @@
     },
     "runner.install.kind_byoxpc": {
       "ambiguous_rows": [],
-      "declared": [
-        "runner_kind.byoxpc@install_option"
-      ],
+      "declared": [],
       "entries": [
         "command.runner",
         "runner.form.install",
-        "tail.runner.install",
+        "runner.install.option.kind",
         "runner_kind.byoxpc@install_option"
       ],
       "test_owned_inputs": false
@@ -1020,20 +1018,36 @@
       "entries": [
         "command.runner",
         "runner.form.install",
-        "tail.runner.install"
+        "runner.install.option.kind"
       ],
       "test_owned_inputs": false
     },
     "runner.install.kind_standard": {
       "ambiguous_rows": [],
-      "declared": [
-        "runner_kind.standard@install_option"
-      ],
+      "declared": [],
       "entries": [
         "command.runner",
         "runner.form.install",
-        "tail.runner.install",
+        "runner.install.option.kind",
         "runner_kind.standard@install_option"
+      ],
+      "test_owned_inputs": false
+    },
+    "runner.install.options_before_unknown": {
+      "ambiguous_rows": [],
+      "declared": [],
+      "entries": [
+        "command.runner",
+        "runner.form.install",
+        "runner.install.option.bundle",
+        "runner.install.option.scope",
+        "runner.install.option.identity",
+        "runner.install.option.entitlements",
+        "runner.install.option.env",
+        "runner.install.option.skip_bootstrap",
+        "runner.install.option.allow_adhoc",
+        "runner.install.option.service_name",
+        "tail.runner.install"
       ],
       "test_owned_inputs": false
     },
@@ -1114,6 +1128,17 @@
         "command.runner",
         "runner.form.remove",
         "runner.selector.service_name"
+      ],
+      "test_owned_inputs": false
+    },
+    "runner.remove.skip_before_unknown": {
+      "ambiguous_rows": [],
+      "declared": [],
+      "entries": [
+        "command.runner",
+        "runner.form.remove",
+        "runner.remove.option.skip_bootout",
+        "tail.runner.remove"
       ],
       "test_owned_inputs": false
     },
@@ -1837,7 +1862,17 @@
     "runner.form.status",
     "runner.form.validate",
     "runner.form.verify",
+    "runner.install.option.allow_adhoc",
+    "runner.install.option.bundle",
+    "runner.install.option.entitlements",
+    "runner.install.option.env",
+    "runner.install.option.identity",
+    "runner.install.option.kind",
+    "runner.install.option.scope",
+    "runner.install.option.service_name",
+    "runner.install.option.skip_bootstrap",
     "runner.removal",
+    "runner.remove.option.skip_bootout",
     "runner.selector.service_name",
     "runner.unknown_form",
     "runner_kind.byoxpc@install_option",
@@ -2252,6 +2287,17 @@
       "entry": "runner.verify.option.timeout_ms",
       "id": "verify_timeout_default",
       "not_run": [],
+      "only_cases_moved": false
+    },
+    {
+      "card": "changed",
+      "cases": "failed",
+      "contract": "not_run",
+      "entry": "run.option.timeout_ms",
+      "id": "timeout_minimum_card",
+      "not_run": [
+        "contract"
+      ],
       "only_cases_moved": false
     }
   ]

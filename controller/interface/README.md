@@ -91,7 +91,7 @@ Enumeration covers top-level dispatch, help selection, example names, the forms 
 the runner-kind vocabulary for its four readers. A `run.control` entry is an
 argument of `test-input run` alone: under `run` its spelling is an unknown
 flag, and the inventory writer refuses a definition that classifies otherwise.
-Each runner form shares its spelling with dispatch. Status, verify and remove share the parser for both record selectors. Install's arguments and the extra arguments of verify and remove have unenumerated tails, as does `test-input read`. The runner card shows the form descriptions and selector operands. Its two removal rows describe the disposition used in the cleanup report. The example card references the optional name and its document.
+Each runner form shares its spelling with dispatch. Status, verify and remove share the parser for both record selectors. The runner card shows the install options, the verify timeout and the switch to skip bootout during removal. The arguments to `test-input read` remain unenumerated. Its two removal rows describe the disposition used in the cleanup report. The example card references the optional name and its document.
 
 `result` holds the relation that selects `result.normalized_outcome`,
 `result.ok` and the one exit status that is both `result.exit_code` and the

@@ -26,10 +26,11 @@
         "result.tool_failure",
         "result.admission_refusal",
         "result.admitted_finished",
+        "result.admitted_other",
         "result.admitted_unavailable",
         "guide.timing"
       ],
-      "text": "result\n  normalized_outcome ok exit_code\n  bad_request false 1\n  tool_error false 2\n  missing_runner_client false 1\n  unsupported_runner_client false 1\n  malformed_runner_client false 1\n  runner_reply_truncated false 1\n  unsupported_runner_response false 1\n  malformed_runner_response false 1\n  xpc_error false 1\n  xpc_timeout false 1\n  xpc_acquisition_failed false 1\n  xpc_submission_refused false 1\n  xpc_protocol_error false 1\n  runner_client_error false 1\n  finished true 0\n  runner_response_unavailable false 1\n  PolicyWitness.md — Which wait ended?\n  {doc_base}docs/PolicyWitness.md#which-wait-ended\n"
+      "text": "result\n  normalized_outcome ok exit_code\n  bad_request false 1\n  tool_error false 2\n  missing_runner_client false 1\n  unsupported_runner_client false 1\n  malformed_runner_client false 1\n  runner_reply_truncated false 1\n  unsupported_runner_response false 1\n  malformed_runner_response false 1\n  xpc_error false 1\n  xpc_timeout false 1\n  xpc_acquisition_failed false 1\n  xpc_submission_refused false 1\n  xpc_protocol_error false 1\n  runner_client_error false 1\n  finished true 0\n  any other admitted host outcome false 1\n    {doc_base}docs/RESPONSE.md#contract-reply-record-outcomes\n  runner_response_unavailable false 1\n  PolicyWitness.md — Which wait ended?\n  {doc_base}docs/PolicyWitness.md#which-wait-ended\n"
     },
     "run": {
       "references": [
@@ -48,7 +49,7 @@
         "run.field.target",
         "run.field.filterValue"
       ],
-      "text": "run\n  --runner-mode\n    standard\n    byoxpc\n  --timeout-ms <n>\n    default 240000 ms\n  help run <key>\n    token_ref\n    delivery_ref\n    handle_ref\n    recipient\n    extension.target\n    target\n    sandbox_check.filter.value\n"
+      "text": "run\n  --runner-mode\n    standard\n    byoxpc\n  --timeout-ms <n>\n    default 240000 ms\n    minimum 1 ms\n  help run <key>\n    token_ref\n    delivery_ref\n    handle_ref\n    recipient\n    extension.target\n    target\n    sandbox_check.filter.value\n"
     },
     "runner": {
       "references": [
@@ -61,11 +62,21 @@
         "runner.form.verify",
         "runner.verify.option.timeout_ms",
         "runner.form.install",
+        "runner.install.option.bundle",
+        "runner.install.option.kind",
+        "runner.install.option.service_name",
+        "runner.install.option.scope",
+        "runner.install.option.identity",
+        "runner.install.option.entitlements",
+        "runner.install.option.allow_adhoc",
+        "runner.install.option.env",
+        "runner.install.option.skip_bootstrap",
         "runner.form.validate",
         "runner.form.remove",
+        "runner.remove.option.skip_bootout",
         "runner.removal"
       ],
-      "text": "runner\n  list\n    List registered runners and pending cleanup records.\n  status\n    Read one registered runner.\n    runner status --id <runner-id>\n    runner status --service-name <service-name>\n  reconcile\n    Inspect service and plist presence and ownership without changing them.\n  verify\n    Send a fixed verification request to the selected runner.\n    --timeout-ms <n>\n      default 5000 ms\n    runner verify --id <runner-id>\n    runner verify --service-name <service-name>\n  install\n    Register an XPC bundle and prepare its launchd service.\n  validate\n    Refresh the registry with signature and entitlement observations.\n  remove\n    Remove the selected installation or retry its pending cleanup.\n    data.cleanup_retained false\n      Discard staging. The service and plist were observed absent and cleanup was saved.\n    data.cleanup_retained true\n      Keep the staged bundle and ownership record. Read data.warnings and data.retained_record.\n      Find the pending record and inspect service and plist ownership.\n      Retry with its recorded selector when the remaining resources are owned or absent.\n      runner list\n      runner reconcile\n      runner remove --id <runner-id>\n      runner remove --service-name <service-name>\n"
+      "text": "runner\n  list\n    List registered runners and pending cleanup records.\n  status\n    Read one registered runner.\n    runner status --id <runner-id>\n    runner status --service-name <service-name>\n  reconcile\n    Inspect service and plist presence and ownership without changing them.\n  verify\n    Send a fixed verification request to the selected runner.\n    --timeout-ms <n>\n      default 5000 ms\n      0 uses 1 ms\n    runner verify --id <runner-id>\n    runner verify --service-name <service-name>\n  install\n    Register an XPC bundle and prepare its launchd service.\n    --bundle <path-to-xpc-bundle>\n      Required.\n    --kind byoxpc\n    --service-name <service-name>\n    --scope user|system\n    --identity <codesign-id>\n    --entitlements <plist>\n    --allow-adhoc\n    --env KEY=VALUE\n      Repeat for each environment variable.\n    --skip-bootstrap\n  validate\n    Refresh the registry with signature and entitlement observations.\n  remove\n    Remove the selected installation or retry its pending cleanup.\n    --skip-bootout\n      Skip service bootout. Cleanup can still remove the owned plist.\n    data.cleanup_retained false\n      Discard staging. The service and plist were observed absent and cleanup was saved.\n    data.cleanup_retained true\n      Keep the staged bundle and ownership record. Read data.warnings and data.retained_record.\n      Find the pending record and inspect service and plist ownership.\n      Retry with its recorded selector when the remaining resources are owned or absent.\n      runner list\n      runner reconcile\n      runner remove --id <runner-id>\n      runner remove --service-name <service-name>\n"
     }
   },
   "entries": [
@@ -89,21 +100,21 @@
     {
       "cards": [],
       "id": "tail.help",
-      "kind": "discards",
+      "kind": "refuses_always",
       "reader": {
         "path": "controller/src/cli.rs",
         "symbol": "pub fn run"
       },
       "relationships": {
         "command": "command.help",
-        "except_first_argument": [
+        "lookup_topic": "topic.run",
+        "rule": "topic",
+        "topics": [
           "topic.run",
           "topic.example",
           "topic.result",
           "topic.runner"
-        ],
-        "lookup_topic": "topic.run",
-        "rule": "topic"
+        ]
       },
       "spellings": []
     },
@@ -293,10 +304,200 @@
         "default_ms": 5000,
         "form": "runner.form.verify",
         "operand": "<n>",
+        "range_label": "0 uses 1 ms",
         "zero_ms": 1
       },
       "spellings": [
         "--timeout-ms"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.install.option.bundle",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn parse_install_arguments("
+      },
+      "relationships": {
+        "description": "Required.",
+        "form": "runner.form.install",
+        "operand": "<path-to-xpc-bundle>"
+      },
+      "spellings": [
+        "--bundle"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.install.option.kind",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn parse_install_arguments("
+      },
+      "relationships": {
+        "description": "",
+        "form": "runner.form.install",
+        "operand": "byoxpc"
+      },
+      "spellings": [
+        "--kind"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.install.option.service_name",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn parse_install_arguments("
+      },
+      "relationships": {
+        "description": "",
+        "form": "runner.form.install",
+        "operand": "<service-name>"
+      },
+      "spellings": [
+        "--service-name"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.install.option.scope",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn parse_install_arguments("
+      },
+      "relationships": {
+        "description": "",
+        "form": "runner.form.install",
+        "operand": "user|system"
+      },
+      "spellings": [
+        "--scope"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.install.option.identity",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn parse_install_arguments("
+      },
+      "relationships": {
+        "description": "",
+        "form": "runner.form.install",
+        "operand": "<codesign-id>"
+      },
+      "spellings": [
+        "--identity"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.install.option.entitlements",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn parse_install_arguments("
+      },
+      "relationships": {
+        "description": "",
+        "form": "runner.form.install",
+        "operand": "<plist>"
+      },
+      "spellings": [
+        "--entitlements"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.install.option.allow_adhoc",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn parse_install_arguments("
+      },
+      "relationships": {
+        "description": "",
+        "form": "runner.form.install",
+        "operand": ""
+      },
+      "spellings": [
+        "--allow-adhoc"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.install.option.env",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn parse_install_arguments("
+      },
+      "relationships": {
+        "description": "Repeat for each environment variable.",
+        "form": "runner.form.install",
+        "operand": "KEY=VALUE"
+      },
+      "spellings": [
+        "--env"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.install.option.skip_bootstrap",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn parse_install_arguments("
+      },
+      "relationships": {
+        "description": "",
+        "form": "runner.form.install",
+        "operand": ""
+      },
+      "spellings": [
+        "--skip-bootstrap"
+      ]
+    },
+    {
+      "cards": [
+        "runner"
+      ],
+      "id": "runner.remove.option.skip_bootout",
+      "kind": "admits",
+      "reader": {
+        "path": "controller/src/runner_commands.rs",
+        "symbol": "fn cmd_runner_remove("
+      },
+      "relationships": {
+        "description": "Skip service bootout. Cleanup can still remove the owned plist.",
+        "form": "runner.form.remove"
+      },
+      "spellings": [
+        "--skip-bootout"
       ]
     },
     {
@@ -414,7 +615,7 @@
       "relationships": {
         "command": "command.runner",
         "description": "Send a fixed verification request to the selected runner.",
-        "tail": "unenumerated",
+        "tail": "options",
         "takes_selector": true
       },
       "spellings": [
@@ -424,14 +625,14 @@
     {
       "cards": [],
       "id": "tail.runner.verify",
-      "kind": "unenumerated",
+      "kind": "refuses_always",
       "reader": {
         "path": "controller/src/runner_commands.rs",
         "symbol": "pub fn cmd_runner("
       },
       "relationships": {
         "form": "runner.form.verify",
-        "rule": "unenumerated"
+        "rule": "options"
       },
       "spellings": []
     },
@@ -448,7 +649,7 @@
       "relationships": {
         "command": "command.runner",
         "description": "Register an XPC bundle and prepare its launchd service.",
-        "tail": "unenumerated",
+        "tail": "options",
         "takes_selector": false
       },
       "spellings": [
@@ -458,14 +659,14 @@
     {
       "cards": [],
       "id": "tail.runner.install",
-      "kind": "unenumerated",
+      "kind": "refuses_always",
       "reader": {
         "path": "controller/src/runner_commands.rs",
         "symbol": "pub fn cmd_runner("
       },
       "relationships": {
         "form": "runner.form.install",
-        "rule": "unenumerated"
+        "rule": "options"
       },
       "spellings": []
     },
@@ -516,7 +717,7 @@
       "relationships": {
         "command": "command.runner",
         "description": "Remove the selected installation or retry its pending cleanup.",
-        "tail": "unenumerated",
+        "tail": "options",
         "takes_selector": true
       },
       "spellings": [
@@ -526,14 +727,14 @@
     {
       "cards": [],
       "id": "tail.runner.remove",
-      "kind": "unenumerated",
+      "kind": "refuses_always",
       "reader": {
         "path": "controller/src/runner_commands.rs",
         "symbol": "pub fn cmd_runner("
       },
       "relationships": {
         "form": "runner.form.remove",
-        "rule": "unenumerated"
+        "rule": "options"
       },
       "spellings": []
     },
@@ -717,7 +918,7 @@
         "symbol": "pub fn cmd_help"
       },
       "relationships": {
-        "rule": "no_field_entry_or_invalid_arguments",
+        "rule": "unknown_field_or_invalid_arguments",
         "topic": "topic.run"
       },
       "spellings": []
@@ -734,6 +935,47 @@
       },
       "relationships": {
         "command": "command.help",
+        "inventory_fields": {
+          "_test_overrides.actor_equipment_executable_paths.{role}": "  Test-seam executable paths (test_override_path): 1,023 UTF-8 bytes",
+          "_test_overrides.validator_executable_path": "  Test-seam executable paths (test_override_path): 1,023 UTF-8 bytes",
+          "_test_overrides.worker_executable_path": "  Test-seam executable paths (test_override_path): 1,023 UTF-8 bytes",
+          "actors": "  Specimen actors (actors): 8 items",
+          "actors.{actor}.actor_id": "  Actor identifier (actor_id): 63 UTF-8 bytes",
+          "actors.{actor}.required_entitlements": "  Actor entitlement requirements (actor_required_entitlements): 64 items",
+          "actors.{actor}.required_entitlements.{key}": "  Actor entitlement requirement key (actor_entitlement_key): 255 UTF-8 bytes",
+          "actors.{actor}.sandbox.mode": "  Request labels (request_label): 63 UTF-8 bytes",
+          "actors.{actor}.sandbox.policy.format": "  Request labels (request_label): 63 UTF-8 bytes",
+          "actors.{actor}.sandbox.policy.params": "  Policy parameters (policy_parameters): 1,024 items",
+          "actors.{actor}.sandbox.policy.sbpl_source": "  Policy source (policy_source): 262,143 UTF-8 bytes",
+          "actors.{actor}.sandbox.policy.value": "  Parameter value (parameter_value): 383 UTF-8 bytes",
+          "args": "  Supplied exec arguments (exec_arguments): 15 items\n  Each supplied exec argument (exec_argument): 127 UTF-8 bytes",
+          "attempt.action": "  Probe filter and attempt labels (probe_plan_label): 127 UTF-8 bytes",
+          "attempt.kind": "  Probe filter and attempt labels (probe_plan_label): 127 UTF-8 bytes",
+          "extension.consume": "  Extension consumes (actor_handles): 64 items",
+          "extension.issue": "  Extension issues (actor_issues): 32 items",
+          "extension.release": "  Extension releases (actor_releases): 64 items",
+          "extension.transfer": "  Extension transfers (actor_deliveries): 64 items",
+          "key": "  Parameter key (parameter_key): 127 UTF-8 bytes",
+          "phase_id": "  Phase identity (phase_id): 63 UTF-8 bytes",
+          "phases": "  Ordinary phases (phase_count): 8 items\n  Actor-form phases (actor_phases): 16 items",
+          "phases.actions": "  Total actions and queries (probe_steps): 256 items",
+          "phases.{phase}.actions.{action}.extension.authority": "  Request labels (request_label): 63 UTF-8 bytes",
+          "phases.{phase}.actions.{action}.extension.family": "  Request labels (request_label): 63 UTF-8 bytes",
+          "phases.{phase}.actions.{action}.extension.operation": "  Request labels (request_label): 63 UTF-8 bytes",
+          "phases.{phase}.actions.{action}.step_id": "  Step ID (step_id): 63 UTF-8 bytes",
+          "phases.{phase}.actor_id": "  Actor identifier (actor_id): 63 UTF-8 bytes",
+          "phases.{phase}.after_termination.actor_id": "  Actor identifier (actor_id): 63 UTF-8 bytes",
+          "policy.format": "  Request labels (request_label): 63 UTF-8 bytes",
+          "policy.params": "  Policy parameters (policy_parameters): 1,024 items",
+          "policy.sbpl_source": "  Policy source (policy_source): 262,143 UTF-8 bytes",
+          "probe_plan": "  Total actions and queries (probe_steps): 256 items",
+          "run_kind": "  Request labels (request_label): 63 UTF-8 bytes",
+          "sandbox_check.filter.kind": "  Probe filter and attempt labels (probe_plan_label): 127 UTF-8 bytes",
+          "sandbox_check.operation": "  Query operation (query_operation): 127 UTF-8 bytes",
+          "specimen_id": "  Specimen ID (specimen_id): 255 UTF-8 bytes",
+          "step_id": "  Step ID (step_id): 63 UTF-8 bytes",
+          "value": "  Parameter value (parameter_value): 383 UTF-8 bytes"
+        },
         "operand": "<key>",
         "topic": "topic.run"
       },
@@ -969,6 +1211,7 @@
         "default_label": "default 240000 ms",
         "default_ms": 240000,
         "operand": "<n>",
+        "range_label": "minimum 1 ms",
         "value": {
           "milliseconds": {
             "min": 1
@@ -1847,12 +2090,16 @@
         }
       },
       {
-        "cards": [],
+        "cards": [
+          "result"
+        ],
+        "destination": "docs/RESPONSE.md#contract-reply-record-outcomes",
         "id": "result.admitted_other",
         "inputs": {
           "class": "admitted",
           "host_outcome": "present"
         },
+        "label_description": "any other admitted host outcome",
         "order": 4,
         "outputs": {
           "exit_code": 1,

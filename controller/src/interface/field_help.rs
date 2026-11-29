@@ -13,6 +13,8 @@ pub struct Entry {
 
 pub struct Admission {
     pub pattern: &'static str,
+    #[allow(dead_code)] // Embedded in field help by the build script.
+    pub inventory: &'static str,
     /// Lookup spellings no refusal emits: the field's place in a step and
     /// its joined `request_failure.path`.
     pub aliases: &'static [&'static str],

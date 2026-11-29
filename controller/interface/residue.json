@@ -34,12 +34,6 @@
           "members": [
             "run.terminator"
           ]
-        },
-        "pub fn run": {
-          "count": 1,
-          "members": [
-            "tail.help"
-          ]
         }
       },
       "refuses_always": {
@@ -62,12 +56,15 @@
           ]
         },
         "pub fn cmd_runner(": {
-          "count": 4,
+          "count": 7,
           "members": [
             "runner.unknown_form",
+            "tail.runner.install",
             "tail.runner.list",
             "tail.runner.reconcile",
-            "tail.runner.validate"
+            "tail.runner.remove",
+            "tail.runner.validate",
+            "tail.runner.verify"
           ]
         },
         "pub fn cmd_test_input": {
@@ -83,22 +80,15 @@
           ]
         },
         "pub fn run": {
-          "count": 2,
+          "count": 3,
           "members": [
+            "tail.help",
             "tail.version",
             "tail.version_flag"
           ]
         }
       },
       "unenumerated": {
-        "pub fn cmd_runner(": {
-          "count": 3,
-          "members": [
-            "tail.runner.install",
-            "tail.runner.remove",
-            "tail.runner.verify"
-          ]
-        },
         "pub fn cmd_test_input": {
           "count": 1,
           "members": [
@@ -116,12 +106,11 @@
       ]
     },
     "referenced_by_no_card": {
-      "count": 40,
+      "count": 39,
       "members": [
         "command.test_input",
         "command.version",
         "command.version_flag",
-        "result.admitted_other",
         "run.control.validator_executable_path",
         "run.control.validator_io_timeout_ms",
         "run.control.validator_total_timeout_ms",
@@ -246,7 +235,17 @@
     "runner.form.status",
     "runner.form.validate",
     "runner.form.verify",
+    "runner.install.option.allow_adhoc",
+    "runner.install.option.bundle",
+    "runner.install.option.entitlements",
+    "runner.install.option.env",
+    "runner.install.option.identity",
+    "runner.install.option.kind",
+    "runner.install.option.scope",
+    "runner.install.option.service_name",
+    "runner.install.option.skip_bootstrap",
     "runner.removal",
+    "runner.remove.option.skip_bootout",
     "runner.selector.id",
     "runner.selector.service_name",
     "runner.unknown_form",

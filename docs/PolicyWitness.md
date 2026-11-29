@@ -30,7 +30,7 @@ For those six bytes the answer is `66697273740a`. To try your own policy, edit `
 
 | Question | Where to look |
 | --- | --- |
-| Did PW finish the experiment? | Read `result.normalized_outcome`. A `finished` run can contain a failed open. `policy-witness help result` lists the command outcomes and exit codes. |
+| Did PW finish the experiment? | Read `result.normalized_outcome`. A `finished` run can contain a failed open. `policy-witness help result` shows how the command selects its outcome and exit code, and links to the host outcome definitions. |
 | What did the worker do? | Find the `step_id` in `data.runner_result.steps`. Read `attempt.lifecycle`, `result_source`, `outcome` and the operation's own fields. A completed fresh read carries the bytes it sampled. A synthetic `no_completed_result` leaves the call's return unknown. |
 | What did the validator answer? | Read that step's `sandbox_check` for the operation, filter, operand and source. Read `comparison` for their relationship to the attempt and the order PW could establish. A `query_first` answer can survive even when the worker never reached the step. |
 | Which conclusion can I use? | Read the controller's `data.runner_sandbox_diagnostics` when present. Inspect its integrity findings before relying on a derived conclusion. For an effect outside the process, compare your own observations of the affected file, service or child. |
@@ -93,7 +93,7 @@ ls "$PW_WORK/notes"
 
 PW refuses the specimen with `duplicate_step_id` at the second step's `step_id`, and `notes` is absent. Give the create its own ID and submit again.
 
-A refusal for size also carries `data.runner_result.admission_failure`, with the field, the count PW found, the maximum and the unit. `"$PW" help run` lists the fields it can explain. Give one to `"$PW" help run <key>` to read its rule. For a listed field, `data.request_failure.path` joined with dots selects the same entry.
+A refusal for size also carries `data.runner_result.admission_failure`, with the field, the count PW found, the maximum and the unit. Copy `admission_failure.field` into `"$PW" help run <key>`. Fields listed on the run card open their rule. Other capacity fields show the matching limits and their inventory address. If two rows appear, use the unit and specimen form to choose the applicable bound. For a listed field, `data.request_failure.path` joined with dots selects the same entry.
 
 ```sh
 /usr/bin/jq '.probe_plan[0].step_id = "create-target"' "$PW_WORK/create.json" > "$PW_WORK/create-repaired.json" &&

@@ -139,6 +139,12 @@ pub struct RowDef {
     pub exit: i32,
 }
 
+#[allow(dead_code)] // Used by the build-time card and inventory.
+impl Outcome {
+    pub const OTHER_HOST_LABEL: &'static str = "any other admitted host outcome";
+    pub const HOST_OUTCOMES: &'static str = "docs/RESPONSE.md#contract-reply-record-outcomes";
+}
+
 impl Row {
     pub const fn def(self) -> RowDef {
         let (class, host, outcome, ok, exit) = match self {

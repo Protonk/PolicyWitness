@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use crate::interface::commands::{Address, Command, Example, Topic};
 use crate::interface::result::{Disposition, Label, Outcome, Refusal, Row, select};
 use crate::interface::run_args::{RunOption, Timeout, Value};
-use crate::interface::runner::{Removal, RunnerForm, Selector};
+use crate::interface::runner::{InstallOption, Removal, RunnerForm, Selector};
 use crate::interface::runner_kind::{Reader, Rule, Word};
 use crate::json_contract::JsonResult;
 use crate::run_result::run_result;
@@ -50,6 +50,8 @@ pub enum Reference {
     FieldLookup,
     GuideSection(GuideSection),
     VerifyTimeout,
+    InstallOption(InstallOption),
+    SkipBootout,
     Command(Command),
     Topic(Topic),
     Option(RunOption),
@@ -216,9 +218,9 @@ pub fn result_key(field: ResultField) -> Result<String, String> {
     }
 }
 
-/// The dispositions whose selected label is fixed by the relation, in row
+/// The dispositions shown by the relation, in row
 /// order, each with the row that selects it.
-pub fn fixed_dispositions() -> Vec<(Row, Disposition<'static>)> {
+pub fn card_dispositions() -> Vec<(Row, Disposition<'static>)> {
     let mut samples = Vec::new();
     for row in Row::ALL.iter().copied() {
         let def = row.def();
@@ -237,8 +239,13 @@ pub fn fixed_dispositions() -> Vec<(Row, Disposition<'static>)> {
                     integrity_issues: 0,
                 },
             )),
-            // An open host label: no fixed line.
-            (Row::AdmittedOther, Outcome::HostLabel) => {}
+            (Row::AdmittedOther, Outcome::HostLabel) => samples.push((
+                row,
+                Disposition::Admitted {
+                    host_outcome: Some(Outcome::OTHER_HOST_LABEL),
+                    integrity_issues: 0,
+                },
+            )),
             (Row::AdmittedOther, _) => samples.push((
                 row,
                 Disposition::Admitted {
@@ -279,6 +286,7 @@ impl Output {
     fn timeout(&mut self, depth: usize, timeout: Timeout, reference: Reference) {
         self.line(depth, &timeout.usage());
         self.line(depth + 1, &timeout.default_label());
+        self.line(depth + 1, &timeout.range_label());
         self.references.push(reference);
     }
 
@@ -384,7 +392,19 @@ pub fn render(card: Option<Topic>, documentation_base: &str) -> Result<Rendered,
                 if form == RunnerForm::Verify {
                     out.timeout(2, Timeout::Verify, Reference::VerifyTimeout);
                 }
+                if form == RunnerForm::Install {
+                    for &option in InstallOption::ALL {
+                        out.references.push(Reference::InstallOption(option));
+                        out.line(2, &option.usage());
+                        if !option.guidance().is_empty() {
+                            out.line(3, option.guidance());
+                        }
+                    }
+                }
                 if form == RunnerForm::Remove {
+                    out.references.push(Reference::SkipBootout);
+                    out.line(2, Removal::SKIP_BOOTOUT);
+                    out.line(3, Removal::SKIP_GUIDANCE);
                     out.references.push(Reference::Removal);
                     for &decision in Removal::ALL {
                         out.line(2, &format!("{} {}", Removal::FIELD, decision.retained()));
@@ -412,7 +432,7 @@ pub fn render(card: Option<Topic>, documentation_base: &str) -> Result<Rendered,
                 .collect::<Result<Vec<_>, _>>()?;
             out.line(1, &names.join(" "));
             out.references.push(Reference::ResultFields);
-            for (row, disposition) in fixed_dispositions() {
+            for (row, disposition) in card_dispositions() {
                 let selection = select(&disposition);
                 if selection.row != row {
                     return Err(format!("{row:?} does not select its own disposition"));
@@ -424,6 +444,12 @@ pub fn render(card: Option<Topic>, documentation_base: &str) -> Result<Rendered,
                     cells.push(scalar(&result[name])?);
                 }
                 out.line(1, &cells.join(" "));
+                if selection.outcome == Outcome::OTHER_HOST_LABEL {
+                    out.line(
+                        2,
+                        &format!("{documentation_base}{}", Outcome::HOST_OUTCOMES),
+                    );
+                }
                 let reference = Reference::ResultRow(row);
                 if !out.references.contains(&reference) {
                     out.references.push(reference);

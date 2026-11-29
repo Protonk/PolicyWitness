@@ -35,9 +35,21 @@ impl Timeout {
         }
     }
 
+    const EFFECTIVE_MINIMUM: u64 = 1;
+
     pub fn parse(self, argument: Option<&std::ffi::OsString>) -> Option<u64> {
         let value = argument?.to_str()?.parse::<u64>().ok()?;
-        (value >= self.minimum_input()).then(|| value.max(1))
+        (value >= self.minimum_input()).then(|| value.max(Self::EFFECTIVE_MINIMUM))
+    }
+
+    #[allow(dead_code)] // Used by the build-time card and inventory.
+    pub fn range_label(self) -> String {
+        let minimum = self.minimum_input();
+        if minimum < Self::EFFECTIVE_MINIMUM {
+            format!("{minimum} uses {} ms", Self::EFFECTIVE_MINIMUM)
+        } else {
+            format!("minimum {minimum} ms")
+        }
     }
 
     pub fn usage(self) -> String {

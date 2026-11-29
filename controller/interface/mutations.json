@@ -1248,6 +1248,25 @@
           "direct_client": 240000
         }
       }
+    },
+    {
+      "id": "timeout_minimum_card",
+      "entry": "run.option.timeout_ms",
+      "mutation": "Lower Timeout::Run.minimum_input from 1 to 0 in a standalone Cargo package. Compare its help run, help runner and run --timeout-ms 0 before and after the edit.",
+      "checks": {
+        "card": "changed",
+        "contract": "not_run",
+        "cases": "failed"
+      },
+      "first_build": "stale_inventory",
+      "cards_changed": [
+        "run"
+      ],
+      "cases_newly_failing": [
+        "help.run",
+        "run.timeout_zero"
+      ],
+      "observation": "After regenerating the build output, the run card changed minimum 1 ms to 0 uses 1 ms. The zero invocation advanced from invalid value for --timeout-ms to missing <request.json>. The verify card stayed byte-identical. These two corpus expectations were compared directly on the unbundled debug binaries."
     }
   ],
   "declared_associations": [
@@ -1280,16 +1299,6 @@
       "case": "run.runner_mode_differs_from_request_mode",
       "entry": "result.local_request_refusal",
       "reason": "The required fields bad_request, false and 1 are also what an admitted host bad_request selects; the case's refusal is the controller's because no client is invoked for a refused selector."
-    },
-    {
-      "case": "runner.install.kind_standard",
-      "entry": "runner_kind.standard@install_option",
-      "reason": "The install form reads this kind value in its unenumerated argument tail."
-    },
-    {
-      "case": "runner.install.kind_byoxpc",
-      "entry": "runner_kind.byoxpc@install_option",
-      "reason": "The install form reads this kind value in its unenumerated argument tail."
     }
   ],
   "observed_on": {

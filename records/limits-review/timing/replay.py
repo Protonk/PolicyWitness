@@ -130,7 +130,8 @@ def replay(app, guide, out, actor_result, policy_only):
     base = subprocess.check_output([pw, 'help']).decode().splitlines()
     assert 'result' in base
     card = subprocess.check_output([pw, 'help', 'result'])
-    assert card == subprocess.check_output([pw, 'help', 'result', 'junk'])
+    miss = subprocess.run([pw, 'help', 'result', 'junk'], capture_output=True)
+    assert (miss.returncode, miss.stdout, miss.stderr) == (2, b'', b'Usage: help result\n')
     label, link = [s.strip() for s in card.decode().splitlines()[-2:]]
     filename, heading = label.split(' — ')
     assert filename == guide.name and doc.section(heading)

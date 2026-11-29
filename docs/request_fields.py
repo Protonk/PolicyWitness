@@ -63,7 +63,10 @@ def outputs(root):
         aliases = ', '.join(json.dumps(alias) for alias in field.get('aliases', []))
         rust.append(f'    Admission {{ pattern: "{pattern}", aliases: &[{aliases}],')
         if 'statement' not in field:
-            rust.append('        entry: None },')
+            rows = [f"{row['title']} ({row['id']}): {generator_common.format_value(row['value'], row['unit'])}"
+                    for row in owners[ident]]
+            rust.append('        inventory: ' + json.dumps('\n'.join('  ' + row for row in rows), ensure_ascii=False)
+                        + ', entry: None },')
             continue
         node = nodes[field['statement']]
         if node.kind != 'field' or homes.get(node.parent.id) != 'docs/REQUEST.md':
@@ -81,7 +84,7 @@ def outputs(root):
             raise ValueError(f'{ident}: expected its applicable bound exactly once')
         body = ''.join('  '+line+'\n' for line in paragraphs)
         anchor = homes[subject]+'#'+contract_tree._anchor(node)
-        rust += ['        entry: Some(Entry {',
+        rust += ['        inventory: "", entry: Some(Entry {',
                  f'            id: "{ident}", key: "{key}", node: "{node.id}", limit: "{limit["id"]}",',
                  f'            body: {json.dumps(body, ensure_ascii=False)},',
                  f'            destination: "{anchor}",', '        }) },']

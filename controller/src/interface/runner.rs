@@ -68,6 +68,74 @@ impl RunnerForm {
     }
 }
 
+enumerated!(InstallOption {
+    Bundle,
+    Kind,
+    ServiceName,
+    Scope,
+    Identity,
+    Entitlements,
+    AllowAdhoc,
+    Env,
+    SkipBootstrap
+});
+
+impl InstallOption {
+    pub const fn spelling(self) -> &'static str {
+        match self {
+            Self::Bundle => "--bundle",
+            Self::Kind => "--kind",
+            Self::ServiceName => Selector::ServiceName.spelling(),
+            Self::Scope => "--scope",
+            Self::Identity => "--identity",
+            Self::Entitlements => "--entitlements",
+            Self::AllowAdhoc => "--allow-adhoc",
+            Self::Env => "--env",
+            Self::SkipBootstrap => "--skip-bootstrap",
+        }
+    }
+
+    pub const fn operand(self) -> Option<&'static str> {
+        match self {
+            Self::Bundle => Some("<path-to-xpc-bundle>"),
+            Self::Kind => Some(super::runner_kind::Word::Byoxpc.spelling()),
+            Self::ServiceName => Some(Selector::ServiceName.operand()),
+            Self::Scope => Some("user|system"),
+            Self::Identity => Some("<codesign-id>"),
+            Self::Entitlements => Some("<plist>"),
+            Self::Env => Some("KEY=VALUE"),
+            Self::AllowAdhoc | Self::SkipBootstrap => None,
+        }
+    }
+
+    pub fn recognize(word: &OsStr) -> Option<Self> {
+        Self::ALL
+            .iter()
+            .copied()
+            .find(|option| word == option.spelling())
+    }
+
+    pub fn usage(self) -> String {
+        let mut text = self.spelling().to_owned();
+        if let Some(operand) = self.operand() {
+            text.push(' ');
+            text.push_str(operand);
+        }
+        text
+    }
+
+    #[allow(dead_code)] // Used by the build-time card and inventory.
+    pub const fn guidance(self) -> &'static str {
+        match self {
+            Self::Bundle => "Required.",
+            Self::Env => "Repeat for each environment variable.",
+            _ => "",
+        }
+    }
+
+    pub const ENV_SEPARATOR: char = '=';
+}
+
 enumerated!(Selector { Id, ServiceName });
 
 impl Selector {
@@ -102,6 +170,11 @@ enumerated!(
 impl Removal {
     #[allow(dead_code)] // Read by the build script when it renders the card.
     pub const FIELD: &'static str = "data.cleanup_retained";
+
+    pub const SKIP_BOOTOUT: &'static str = "--skip-bootout";
+    #[allow(dead_code)] // Used by the build-time card and inventory.
+    pub const SKIP_GUIDANCE: &'static str =
+        "Skip service bootout. Cleanup can still remove the owned plist.";
 
     pub fn from_complete(complete: bool) -> Self {
         if complete {

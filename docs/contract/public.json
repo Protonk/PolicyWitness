@@ -515586,7 +515586,7 @@
                 "cli_test_input_run"
               ],
               "free.condition": "The registry file was read and decoded with schema_version 1, or inspecting its path found no entry there.",
-              "free.effect": "Use PW_RUNNER_REGISTRY when nonempty, otherwise HOME/Library/Application Support/PolicyWitness/runners.json. A path with no entry yields schema_version 1 with empty runners and pending_cleanup. For selector commands, prefer a supplied id and otherwise use service_name; an unmatched id remains a miss.",
+              "free.effect": "Use PW_RUNNER_REGISTRY when nonempty, otherwise HOME/Library/Application Support/PolicyWitness/runners.json. A path with no entry yields schema_version 1 with empty runners and pending_cleanup. Status, verify and remove require exactly one record selector before registry access. Specimen selection prefers a supplied id and otherwise uses service_name. An unmatched specimen id remains a miss.",
               "recipient": [
                 "cli_caller"
               ],

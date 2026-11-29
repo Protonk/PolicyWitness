@@ -5229,6 +5229,17 @@ else:
                 table.next_back(),
                 Some("  PolicyWitness.md — Which wait ended?")
             );
+            for label in ["validator_unavailable", "future_host_outcome"] {
+                let (wire, status) = envelope_of(&admitted(reply(label)).output);
+                assert_eq!(wire["result"]["normalized_outcome"], label);
+                assert_eq!(wire["result"]["ok"], false);
+                assert_eq!(wire["result"]["exit_code"], 1);
+                assert_eq!(status, 1);
+            }
+            assert!(card.lines().any(|line| {
+                line.trim()
+                    .ends_with("docs/RESPONSE.md#contract-reply-record-outcomes")
+            }));
             // The remaining table rows are the transport refusals, each false and 1.
             let fixed: Vec<String> = observed
                 .iter()
@@ -5237,6 +5248,7 @@ else:
                 .collect();
             let rest: Vec<&str> = table
                 .skip(2)
+                .filter(|line| !line.starts_with("    "))
                 .filter(|line| !fixed.iter().any(|known| known == line))
                 .collect();
             assert_eq!(
@@ -5247,6 +5259,7 @@ else:
                     "  xpc_submission_refused false 1",
                     "  xpc_protocol_error false 1",
                     "  runner_client_error false 1",
+                    "  any other admitted host outcome false 1",
                 ]
             );
             fs::remove_dir_all(&root).unwrap();
