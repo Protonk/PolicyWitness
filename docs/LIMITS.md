@@ -39,7 +39,7 @@ stands for the submitted dictionary key, including any dots in it.
 **Where users find it** gives a verified route from the CLI when one is listed.
 `help run` also accepts the components of a listed field's `request_failure.path` joined with dots.
 **Inventory only** marks a row whose reference is this inventory by decision.
-An em dash marks a row without a verified destination here. The result card points to the timing section of the guide. Its release link and packaged guide still require staging verification.
+An em dash marks a row without a verified destination here. The result card points to the timing section of the guide. The heading is “Which wait ended?”.
 
 An ordinary request has one worker and no extension actions. Extension
 specimens use the actor form, with

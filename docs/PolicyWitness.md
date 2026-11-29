@@ -61,7 +61,7 @@ On the finished first read there are no such phases. If the missing prediction d
 
 **How far did the worker get?** Under `data.runner_result`, an ordinary run has `runner_subprocess` and actors have their own `subprocess`. At `policy_transfer_timeout`, inspect the host’s accepted write count and the worker’s policy read, if published. An incomplete policy can stop the worker before compilation. A false `ready_byte_received` means the host missed its readiness hint. Look for later worker publications. In an ordinary run, `poll_stop_reason: sentinel_deadline` ends the host’s publication wait, which excludes synchronous validator collection. Read the retained steps. A worker waiting for phase release can report a `worker_proceed_wait` failure before the phase acts. Read its failure and progress alongside the phase’s `ordering.proceed_set` and `ordering.proceed_observed`. Earlier publications survive.
 
-In an actor run, `schedule.setup_wait` covers setup for the group. An actor with `setup_status: setup_timeout` can subsequently publish that it applied its policy and still be ineligible for activation. After setup, serial visits share `schedule.execution_wait`. At `arrival_timeout` or `completion_timeout`, inspect the affected visit and `schedule.cancelled` to see which visits PW reached. The visit’s `visit_timing.arrival_to_release_ms`, when present, ends at the host’s release store. A timed-out `termination_gate` leaves the dependent phase unactivated even if cleanup later reaps the source. All actors also share the `schedule.lifetime_budget_ms` continuous lifetime cutoff that counts time parked, time spent collecting predictions and sleep. The worker checks it at boundaries, so a native call can return later. For an extension transfer, `host_timeout` on the source worker’s event means it stopped waiting for the host. `recipient_timeout` on the host’s receipt means the host stopped waiting for the recipient. Check the receipt and the recipient’s [subsequent read](#which-reader-received-the-file-grant) before inferring access.
+In an actor run, `schedule.setup_wait` covers setup for the group. An actor with `setup_status: setup_timeout` can subsequently publish that it applied its policy and still be ineligible for activation. After setup, serial visits share `schedule.execution_wait`. If `schedule.cancelled` reads `execution_allowance_exhausted`, inspect each phase’s `arrival_observed` and `completion_observed`. They tell you which publications the scheduler saw while the visit was active. The visit’s `visit_timing.arrival_to_release_ms`, when present, ends at the host’s release store. A timed-out `termination_gate` leaves the dependent phase unactivated even if cleanup later reaps the source. All actors also share the `schedule.lifetime_budget_ms` continuous lifetime cutoff that counts time parked, time spent collecting predictions and sleep. The worker checks it at boundaries, so a native call can return later. For an extension transfer, `host_timeout` on the source worker’s event means it stopped waiting for the host. `recipient_timeout` on the host’s receipt means the host stopped waiting for the recipient. Check the receipt and the recipient’s [subsequent read](#which-reader-received-the-file-grant) before inferring access.
 
 **Did a child finish?** For an exec attempt, `exec_observation.collection.deadline_kind` identifies the spawned child’s allowance (`child`) or the remaining per-worker allowance (`plan`). If the worker runs out before spawn, the attempt can report `exec_failed` with `ETIMEDOUT` and no child PID. After spawn, check the observed leader exit and EOF on each pipe separately. Read `exec_observation.reap.stop_reason` and `last_wait` for the final wait. A wait returning the leader PID supplies its exit status. For a worker, `grace_end: exhausted` ends the host’s exit grace. A validator has its own `exit_grace_wait` after collection. Read `termination_request` for the signal requested and `reaped` for whether the host observed that child end. An unconfirmed reap leaves its ending unresolved. Cleanup can take additional time.
 
@@ -291,22 +291,22 @@ The table gives the release that last changed each part of the public contract.
 | Surface | User artifact | Last changed |
 | --- | --- | --- |
 | `actor_evidence` | Actor and phase evidence | v0.3.8 |
-| `actors` | Actors and phases | unreleased |
+| `actors` | Actors and phases | v0.3.9 |
 | `diagnostics` | Controller findings and assessments | v0.3.8 |
 | `dossier` | Specimen dossier | v0.3.8 |
-| `envelope` | The controller envelope | unreleased |
-| `equipment` | Equipment and authority setup | unreleased |
-| `extensions` | Extension actions and authority custody | unreleased |
+| `envelope` | The controller envelope | v0.3.9 |
+| `equipment` | Equipment and authority setup | v0.3.9 |
+| `extensions` | Extension actions and authority custody | v0.3.9 |
 | `identity` | The contract identity | v0.3.8 |
-| `installation` | Managing runners | unreleased |
+| `installation` | Managing runners | v0.3.9 |
 | `lifecycle` | Process and operation observations | v0.3.8 |
 | `policy` | Policy source, parameters and compilation | v0.3.8 |
-| `probes` | Paired probes and attempted operations | unreleased |
+| `probes` | Paired probes and attempted operations | v0.3.9 |
 | `profile` | Compiled-profile receipts | v0.3.8 |
-| `refusals` | Request refusals and retained evidence | unreleased |
-| `reply` | The host report | unreleased |
-| `request` | Saved specimens and runner selection | unreleased |
+| `refusals` | Request refusals and retained evidence | v0.3.9 |
+| `reply` | The host report | v0.3.9 |
+| `request` | Saved specimens and runner selection | v0.3.9 |
 | `steps` | Predictions, attempts and comparison | v0.3.8 |
-| `transport` | Reservation, invocation and client capture | unreleased |
+| `transport` | Reservation, invocation and client capture | v0.3.9 |
 | `wire` | Binary response primitives and validator record transport | v0.3.8 |
 <!-- END GENERATED CONTRACT STAMPS -->

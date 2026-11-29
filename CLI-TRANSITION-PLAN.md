@@ -269,6 +269,10 @@ During 0.4.0, compare the four retained file-open runs, then examine when the ho
 
 The accepted pytest work can proceed independently of both releases. Its archive reader and per-family shared blob store keep collection checks and per-item source observations. The Atlas can read existing evidence without either change. [Pytest evidence plan](tests/PYTEST-EVIDENCE-PLAN.md)
 
+## After 0.4.0: review the timing cards
+
+Use the shipped CLI and the 0.4.0 reader trials to revisit where timing appears on `help run`, `help runner` and `help result`. Start from a timeout option and a saved result. Record which card the reader tried first, whether they could reach “Which wait ended?”, and whether its wording let them distinguish the configured allowance, measured duration and possibility of a later effect. Use those observations to keep, move or reword each reference.
+
 ## Maintainer tooling after 0.5.0
 
 Use changes to the shipped verbs to rehearse a single maintainer command for propagating app declarations and locating repairs. [Make verbs transition plan](MAKE-VERBS-TRANSITION-PLAN.md)

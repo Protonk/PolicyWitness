@@ -510,23 +510,23 @@ the consequence for retained records and supported assessments.
 | Surface | User artifact | Last changed |
 | --- | --- | --- |
 | `actor_evidence` | Actor and phase evidence | v0.3.8 |
-| `actors` | Actors and phases | unreleased |
+| `actors` | Actors and phases | v0.3.9 |
 | `diagnostics` | Controller findings and assessments | v0.3.8 |
 | `dossier` | Specimen dossier | v0.3.8 |
-| `envelope` | The controller envelope | unreleased |
-| `equipment` | Equipment and authority setup | unreleased |
-| `extensions` | Extension actions and authority custody | unreleased |
+| `envelope` | The controller envelope | v0.3.9 |
+| `equipment` | Equipment and authority setup | v0.3.9 |
+| `extensions` | Extension actions and authority custody | v0.3.9 |
 | `identity` | The contract identity | v0.3.8 |
-| `installation` | Managing runners | unreleased |
+| `installation` | Managing runners | v0.3.9 |
 | `lifecycle` | Process and operation observations | v0.3.8 |
 | `policy` | Policy source, parameters and compilation | v0.3.8 |
-| `probes` | Paired probes and attempted operations | unreleased |
+| `probes` | Paired probes and attempted operations | v0.3.9 |
 | `profile` | Compiled-profile receipts | v0.3.8 |
-| `refusals` | Request refusals and retained evidence | unreleased |
-| `reply` | The host report | unreleased |
-| `request` | Saved specimens and runner selection | unreleased |
+| `refusals` | Request refusals and retained evidence | v0.3.9 |
+| `reply` | The host report | v0.3.9 |
+| `request` | Saved specimens and runner selection | v0.3.9 |
 | `steps` | Predictions, attempts and comparison | v0.3.8 |
-| `transport` | Reservation, invocation and client capture | unreleased |
+| `transport` | Reservation, invocation and client capture | v0.3.9 |
 | `wire` | Binary response primitives and validator record transport | v0.3.8 |
 <!-- END GENERATED CONTRACT STAMPS -->
 
@@ -2291,7 +2291,7 @@ Source: [ActorOrchestration.swift](../runner/Sources/PWRunnerCore/ActorOrchestra
 
 [Local support](REQUEST.md#contract-extensions-examples-execution_support).
 
-Source: [pw_probe_runner.c](../controller/tools/pw_probe_runner/pw_probe_runner.c): `attempt_extension_issue`, `attempt_file_read_fresh`; [ActorOrchestration.swift](../runner/Sources/PWRunnerCore/ActorOrchestration.swift): `assembleActorReply`. Check: [check_extensions.py](../tests/suites/witness_contract/check_extensions.py): `run_targets`; [check_extension_redelegation.py](../tests/suites/witness_contract/check_extension_redelegation.py): `chain`; [check_extension_directory.py](../tests/suites/witness_contract/check_extension_directory.py): `run`. Run: `20261111T155411Z_29ef0802; witness_contract/extensions, witness_contract/extension_redelegation and witness_contract/extension_directory`. Build: `Signed candidate build 1335, version 0.3.7, b6ce6d266ff281fafdae44c32061ceff018485bb dirty; development:1445cd80509c983c6894339523f9f13ad08f5e003de4cb29ce1c398527c42f28`.
+Source: [pw_probe_runner.c](../controller/tools/pw_probe_runner/pw_probe_runner.c): `attempt_extension_issue`, `attempt_file_read_fresh`; [ActorOrchestration.swift](../runner/Sources/PWRunnerCore/ActorOrchestration.swift): `assembleActorReply`. Check: [check_extensions.py](../tests/suites/witness_contract/check_extensions.py): `run_targets`; [check_extension_redelegation.py](../tests/suites/witness_contract/check_extension_redelegation.py): `chain`; [check_extension_directory.py](../tests/suites/witness_contract/check_extension_directory.py): `run`. Run: `20261129T020451Z_ff5fb0cb; witness_contract/extensions, witness_contract/extension_redelegation and witness_contract/extension_directory`. Build: `Signed development build 1745, 1d647d91783b2580d8cd1d274ee8674c9a7e2a4b; development:f487b9f1e823a6a960e1470af69115acaf2ec8d82c088cabca13bc5ea04a1849`.
 
 <a id="contract-extensions-examples-support-details"></a>
 ### Extension experiments — Example support

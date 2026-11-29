@@ -1093,9 +1093,9 @@
         "value": 8783,
         "unit": "bytes",
         "limit": null,
-        "behavior": "Binary host reply bytes; binary client stdout 9,383 bytes; final JSON envelope 31,233 bytes. Sampled maximum resident 7,536,640 bytes and physical footprint 1,753,424 bytes; 22 successful samples over 53,384,334 ns, starting 1,476,084\u20134,320,958 ns apart against a requested 1,000,000 ns cadence."
+        "behavior": "Binary host reply bytes; binary client stdout 9,383 bytes; final JSON envelope 31,315 bytes. Sampled maximum resident 6,848,512 bytes and physical footprint 1,540,456 bytes; 31 successful samples over 42,577,708 ns, starting 1,354,917\u20131,511,541 ns apart against a requested 1,000,000 ns cadence."
       },
-      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charged; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
+      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charging; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
       "interval": {
         "starts": "first successful generation-qualified sample",
         "ends": "last successful generation-qualified sample",
@@ -1132,9 +1132,9 @@
         "value": 1843099,
         "unit": "bytes",
         "limit": null,
-        "behavior": "Binary host reply bytes; binary client stdout 1,843,699 bytes; final JSON envelope 4,760,550 bytes. Sampled maximum resident 23,248,896 bytes and physical footprint 17,465,728 bytes; 88 successful samples over 239,226,459 ns, starting 1,319,625\u20135,519,709 ns apart against a requested 1,000,000 ns cadence."
+        "behavior": "Binary host reply bytes; binary client stdout 1,843,699 bytes; final JSON envelope 4,760,378 bytes. Sampled maximum resident 22,904,832 bytes and physical footprint 17,154,456 bytes; 144 successful samples over 195,268,042 ns, starting 1,325,833\u20132,841,500 ns apart against a requested 1,000,000 ns cadence."
       },
-      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charged; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
+      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charging; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
       "interval": {
         "starts": "first successful generation-qualified sample",
         "ends": "last successful generation-qualified sample",
@@ -1171,9 +1171,9 @@
         "value": 1845166,
         "unit": "bytes",
         "limit": null,
-        "behavior": "Binary host reply bytes; binary client stdout 1,845,766 bytes; final JSON envelope 4,771,336 bytes. Sampled maximum resident 23,248,896 bytes and physical footprint 17,465,728 bytes; 143 successful samples over 206,941,250 ns, starting 1,230,792\u20133,583,750 ns apart against a requested 1,000,000 ns cadence."
+        "behavior": "Binary host reply bytes; binary client stdout 1,845,766 bytes; final JSON envelope 4,771,157 bytes. Sampled maximum resident 22,970,368 bytes and physical footprint 17,219,992 bytes; 146 successful samples over 195,793,291 ns, starting 1,302,250\u20131,446,667 ns apart against a requested 1,000,000 ns cadence."
       },
-      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charged; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
+      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charging; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
       "interval": {
         "starts": "first successful generation-qualified sample",
         "ends": "last successful generation-qualified sample",
@@ -1210,9 +1210,9 @@
         "value": 511938,
         "unit": "bytes",
         "limit": null,
-        "behavior": "Binary host reply bytes; binary client stdout 512,538 bytes; final JSON envelope 1,781,154 bytes. Sampled maximum resident 14,794,752 bytes and physical footprint 8,995,200 bytes; 184 successful samples over 300,065,667 ns, starting 1,222,500\u20137,266,000 ns apart against a requested 1,000,000 ns cadence."
+        "behavior": "Binary host reply bytes; binary client stdout 512,538 bytes; final JSON envelope 1,781,111 bytes. Sampled maximum resident 14,843,904 bytes and physical footprint 9,060,760 bytes; 183 successful samples over 255,361,792 ns, starting 1,214,875\u20131,774,584 ns apart against a requested 1,000,000 ns cadence."
       },
-      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charged; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
+      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charging; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
       "interval": {
         "starts": "first successful generation-qualified sample",
         "ends": "last successful generation-qualified sample",
@@ -1246,12 +1246,12 @@
       },
       "quantity": {
         "evidence": "measured",
-        "value": 3012821,
+        "value": 3036373,
         "unit": "bytes",
         "limit": null,
-        "behavior": "Binary host reply bytes; binary client stdout 3,013,421 bytes; final JSON envelope 14,101,956 bytes. Sampled maximum resident 38,944,768 bytes and physical footprint 33,161,600 bytes; 344 successful samples over 976,976,583 ns, starting 1,252,833\u201310,301,209 ns apart against a requested 1,000,000 ns cadence."
+        "behavior": "Binary host reply bytes; binary client stdout 3,036,973 bytes; final JSON envelope 14,214,595 bytes. Sampled maximum resident 39,108,608 bytes and physical footprint 33,325,464 bytes; 770 successful samples over 1,037,894,125 ns, starting 1,224,750\u20131,504,958 ns apart against a requested 1,000,000 ns cadence."
       },
-      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charged; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
+      "conditions": "Single repetition on macOS-26.7.1-arm64-arm-64bit-Mach-O; AC power, charging; no indicated sleep overlap. Worker, host, exec-child and observer demand excluded. No stage attribution or comparative performance claim.",
       "interval": {
         "starts": "first successful generation-qualified sample",
         "ends": "last successful generation-qualified sample",
@@ -1327,7 +1327,7 @@
         "value": 6,
         "unit": "observations",
         "limit": null,
-        "behavior": "Three ordinary and three actor completions: every inventoried host, worker and validator generation had exited in its first post-return snapshot. Snapshot starts 107,958\u2013260,333 ns and ends 6,597,708\u201310,064,084 ns after the recorded CLI-return observation. Repetitions are serial with intervening fixture cleanup; no accumulation or instant-return claim."
+        "behavior": "Three ordinary and three actor completions: every inventoried host, worker and validator generation had exited in its first post-return snapshot. Snapshot starts 70,125\u2013100,166 ns and ends 4,924,917\u20135,949,042 ns after the recorded CLI-return observation. Repetitions are serial with intervening fixture cleanup; no accumulation or instant-return claim."
       },
       "conditions": "Ordinary shipped app; actor disposable instrumented host with unchanged signed workers. Snapshot follows return and precedes fixture cleanup.",
       "interval": {
@@ -1409,9 +1409,9 @@
         "value": 6,
         "unit": "holds",
         "limit": null,
-        "behavior": "Hold class 1: conservative elapsed 1,124,236,958\u20131,140,621,791 ns; worker:0 CPU 1,125,447,833\u20131,137,796,375 ns. Hold class 3: conservative elapsed 3,102,175,292\u20133,140,650,834 ns; worker:0 CPU 3,094,734,000\u20133,125,889,292 ns. Each worker and busy control exceeded its matched sleeping control; no idle-wait claim. Declared accounting quantum 10,000,000 ns."
+        "behavior": "Hold class 1: conservative elapsed 1,110,757,667\u20131,131,162,834 ns; worker:0 CPU 1,109,985,250\u20131,133,779,125 ns. Hold class 3: conservative elapsed 3,115,323,625\u20133,134,833,625 ns; worker:0 CPU 3,122,142,291\u20133,129,585,209 ns. Each worker and busy control exceeded its matched sleeping control; no idle-wait claim. Declared accounting quantum 10,000,000 ns."
       },
-      "conditions": "Two declared duration classes, three repetitions each. Ordinary shipped app; actor instrumented host with unchanged workers. Power observations: AC power, charged.",
+      "conditions": "Two declared duration classes, three repetitions each. Ordinary shipped app; actor instrumented host with unchanged workers. Power observations: AC power, charging.",
       "interval": {
         "starts": "acknowledged gate then first endpoint batch",
         "ends": "second endpoint batch before release",
@@ -1448,9 +1448,9 @@
         "value": 6,
         "unit": "holds",
         "limit": null,
-        "behavior": "Hold class 1: conservative elapsed 1,109,596,125\u20131,136,934,167 ns; worker:0 CPU 1,105,211,416\u20131,138,039,833 ns. Hold class 3: conservative elapsed 3,117,720,375\u20133,131,635,625 ns; worker:0 CPU 3,116,247,875\u20133,119,198,126 ns. Each worker and busy control exceeded its matched sleeping control; no idle-wait claim. Declared accounting quantum 10,000,000 ns."
+        "behavior": "Hold class 1: conservative elapsed 1,123,482,417\u20131,132,871,167 ns; worker:0 CPU 1,116,195,667\u20131,140,932,292 ns. Hold class 3: conservative elapsed 3,118,428,750\u20133,143,891,583 ns; worker:0 CPU 3,110,550,334\u20133,139,200,917 ns. Each worker and busy control exceeded its matched sleeping control; no idle-wait claim. Declared accounting quantum 10,000,000 ns."
       },
-      "conditions": "Two declared duration classes, three repetitions each. Ordinary shipped app; actor instrumented host with unchanged workers. Power observations: AC power, charged.",
+      "conditions": "Two declared duration classes, three repetitions each. Ordinary shipped app; actor instrumented host with unchanged workers. Power observations: AC power, charging.",
       "interval": {
         "starts": "acknowledged gate then first endpoint batch",
         "ends": "second endpoint batch before release",
@@ -1487,9 +1487,9 @@
         "value": 6,
         "unit": "holds",
         "limit": null,
-        "behavior": "Hold class 1: conservative elapsed 1,114,491,208\u20131,127,942,917 ns; worker:0 CPU 1,102,503,334\u20131,124,912,501 ns; worker:1 CPU 1,111,566,708\u20131,123,490,333 ns; worker:2 CPU 1,108,926,167\u20131,118,687,376 ns; worker aggregate 3,322,996,209\u20133,364,327,085 ns. Hold class 3: conservative elapsed 3,133,891,583\u20133,145,513,583 ns; worker:0 CPU 3,120,474,334\u20133,124,273,749 ns; worker:1 CPU 3,117,664,583\u20133,124,071,916 ns; worker:2 CPU 3,124,901,250\u20133,130,088,291 ns; worker aggregate 9,368,309,084\u20139,373,246,915 ns. Each worker and busy control exceeded its matched sleeping control; no idle-wait claim. Declared accounting quantum 10,000,000 ns."
+        "behavior": "Hold class 1: conservative elapsed 1,112,862,459\u20131,123,782,708 ns; worker:0 CPU 1,114,035,834\u20131,120,031,667 ns; worker:1 CPU 1,112,877,707\u20131,126,530,792 ns; worker:2 CPU 1,111,645,792\u20131,120,578,543 ns; worker aggregate 3,338,559,333\u20133,367,141,002 ns. Hold class 3: conservative elapsed 3,107,769,417\u20133,152,497,791 ns; worker:0 CPU 3,108,436,542\u20133,153,832,167 ns; worker:1 CPU 3,110,076,999\u20133,152,145,499 ns; worker:2 CPU 3,109,507,582\u20133,155,767,708 ns; worker aggregate 9,332,146,959\u20139,461,745,374 ns. Each worker and busy control exceeded its matched sleeping control; no idle-wait claim. Declared accounting quantum 10,000,000 ns."
       },
-      "conditions": "Two declared duration classes, three repetitions each. Ordinary shipped app; actor instrumented host with unchanged workers. Power observations: AC power, charged.",
+      "conditions": "Two declared duration classes, three repetitions each. Ordinary shipped app; actor instrumented host with unchanged workers. Power observations: AC power, charging.",
       "interval": {
         "starts": "acknowledged gate then first endpoint batch",
         "ends": "second endpoint batch before release",
@@ -1526,9 +1526,9 @@
         "value": 6,
         "unit": "holds",
         "limit": null,
-        "behavior": "Hold class 1: conservative elapsed 1,118,790,334\u20131,138,754,958 ns; worker:0 CPU 1,111,521,250\u20131,134,225,833 ns; worker:1 CPU 1,109,349,624\u20131,135,093,042 ns; worker aggregate 2,220,870,874\u20132,269,318,875 ns. Hold class 3: conservative elapsed 3,121,746,458\u20133,186,008,375 ns; worker:0 CPU 2,061,428,792\u20133,170,564,000 ns; worker:1 CPU 2,061,220,084\u20133,166,040,541 ns; worker aggregate 4,122,648,876\u20136,336,604,541 ns. Each worker and busy control exceeded its matched sleeping control; no idle-wait claim. Declared accounting quantum 10,000,000 ns."
+        "behavior": "Hold class 1: conservative elapsed 1,115,791,875\u20131,142,120,208 ns; worker:0 CPU 1,115,634,043\u20131,148,678,416 ns; worker:1 CPU 1,119,657,624\u20131,140,844,001 ns; worker aggregate 2,237,282,793\u20132,289,522,417 ns. Hold class 3: conservative elapsed 3,104,085,417\u20133,137,177,750 ns; worker:0 CPU 3,106,928,917\u20133,136,204,291 ns; worker:1 CPU 3,106,356,917\u20133,137,269,167 ns; worker aggregate 6,213,285,834\u20136,273,473,458 ns. Each worker and busy control exceeded its matched sleeping control; no idle-wait claim. Declared accounting quantum 10,000,000 ns."
       },
-      "conditions": "Two declared duration classes, three repetitions each. Ordinary shipped app; actor instrumented host with unchanged workers. Power observations: AC power, charged.",
+      "conditions": "Two declared duration classes, three repetitions each. Ordinary shipped app; actor instrumented host with unchanged workers. Power observations: AC power, charging.",
       "interval": {
         "starts": "acknowledged gate then first endpoint batch",
         "ends": "second endpoint batch before release",
