@@ -514,7 +514,7 @@ the consequence for retained records and supported assessments.
 | `diagnostics` | Controller findings and assessments | v0.3.8 |
 | `dossier` | Specimen dossier | v0.3.8 |
 | `envelope` | The controller envelope | unreleased |
-| `equipment` | Equipment and authority setup | v0.3.8 |
+| `equipment` | Equipment and authority setup | unreleased |
 | `extensions` | Extension actions and authority custody | unreleased |
 | `identity` | The contract identity | v0.3.8 |
 | `installation` | Managing runners | unreleased |
@@ -949,6 +949,7 @@ Declarations own meaning; source and check citations supply the stated support. 
 | `controller/src/porcelain.rs: native_integer_width_and_boolean_values_are_not_coerced` | check support | [Response encoding](ARCHITECTURE.md#contract-wire) |
 | `controller/src/porcelain.rs: ordered_maps_require_unique_ascending_keys_in_actual_frames` | check support | [Frame grammar](ARCHITECTURE.md#contract-wire-frame) |
 | `controller/src/porcelain.rs: pub fn decode<T: WireRead>(data: &[u8])` | source support | [Frame grammar](ARCHITECTURE.md#contract-wire-frame) |
+| `controller/src/porcelain_actor.rs: fn error_valid` | source support | [Equipment and authority setup](RESPONSE.md#contract-equipment) |
 | `controller/src/porcelain_actor.rs: fn gates` | source support | [Actor and phase evidence](RESPONSE.md#contract-actor_evidence) |
 | `controller/src/porcelain_actor.rs: fn gates` | source support | [Integrity finding](RESPONSE.md#contract-diagnostics-issue) |
 | `controller/src/porcelain_actor.rs: fn gates` | source support | [Finding association and effect](RESPONSE.md#contract-diagnostics-issue-subject) |
@@ -1414,6 +1415,7 @@ Declarations own meaning; source and check citations supply the stated support. 
 | `runner/Sources/PWRunnerCore/ActorEquipment.swift: inspect` | source support | [Inspection result eligibility](RESPONSE.md#contract-equipment-execution-eligibility) |
 | `runner/Sources/PWRunnerCore/ActorEquipment.swift: inspect` | source support | [Live-inspection evidence limit](RESPONSE.md#contract-equipment-execution-live_evidence) |
 | `runner/Sources/PWRunnerCore/ActorEquipment.swift: private func prepare` | source support | [Execution overrides](REQUEST.md#contract-request-overrides) |
+| `runner/Sources/PWRunnerCore/ActorEquipment.swift: static func bounded` | source support | [Equipment and authority setup](RESPONSE.md#contract-equipment) |
 | `runner/Sources/PWRunnerCore/ActorEquipment.swift: struct ActorEquipmentManifest` | source support | [Other identities](#contract-identity-other) |
 | `runner/Sources/PWRunnerCore/ActorOrchestration.swift: PWRunnerTransferRecord` | source support | [Host transfer observation](RESPONSE.md#contract-extensions-transfer) |
 | `runner/Sources/PWRunnerCore/ActorOrchestration.swift: actorApplicationAssessment` | source support | [Actor declaration](REQUEST.md#contract-actors-actor) |
@@ -2737,7 +2739,7 @@ Source: [AuthoritySetupRuntime.swift](../runner/Sources/PWRunnerCore/AuthoritySe
 
 [Local support](RESPONSE.md#contract-equipment-support).
 
-Source: [ActorEquipment.swift](../runner/Sources/PWRunnerCore/ActorEquipment.swift): `ActorEquipmentPreparation`; [PWRunnerEquipment.swift](../runner/Sources/PWRunnerCore/PWRunnerEquipment.swift): `pwRunnerEquipmentProblems`; [AuthoritySetupRuntime.swift](../runner/Sources/PWRunnerCore/AuthoritySetupRuntime.swift): `decodeAuthoritySetup`; [PWRunnerAuthoritySetup.swift](../runner/Sources/PWRunnerCore/PWRunnerAuthoritySetup.swift): `authoritySetupIntegrityErrors`; [ActorOrchestration.swift](../runner/Sources/PWRunnerCore/ActorOrchestration.swift): `actorPreparationRefusal`, `inspectionDeadline`; [PWRunnerReply.swift](../runner/Sources/PWRunnerCore/PWRunnerReply.swift): `actorExtensionEvidenceProblem`; [ActorScheduler.swift](../runner/Sources/PWRunnerCore/ActorScheduler.swift): `didSetUp`; [MonotonicDeadline.swift](../runner/Sources/PWRunnerCore/MonotonicDeadline.swift): `static func now`.
+Source: [ActorEquipment.swift](../runner/Sources/PWRunnerCore/ActorEquipment.swift): `ActorEquipmentPreparation`, `static func bounded`; [PWRunnerEquipment.swift](../runner/Sources/PWRunnerCore/PWRunnerEquipment.swift): `pwRunnerEquipmentProblems`; [porcelain_actor.rs](../controller/src/porcelain_actor.rs): `fn error_valid`; [AuthoritySetupRuntime.swift](../runner/Sources/PWRunnerCore/AuthoritySetupRuntime.swift): `decodeAuthoritySetup`; [PWRunnerAuthoritySetup.swift](../runner/Sources/PWRunnerCore/PWRunnerAuthoritySetup.swift): `authoritySetupIntegrityErrors`; [ActorOrchestration.swift](../runner/Sources/PWRunnerCore/ActorOrchestration.swift): `actorPreparationRefusal`, `inspectionDeadline`; [PWRunnerReply.swift](../runner/Sources/PWRunnerCore/PWRunnerReply.swift): `actorExtensionEvidenceProblem`; [ActorScheduler.swift](../runner/Sources/PWRunnerCore/ActorScheduler.swift): `didSetUp`; [MonotonicDeadline.swift](../runner/Sources/PWRunnerCore/MonotonicDeadline.swift): `static func now`.
 
 <a id="contract-profile-receipt-host-support-details"></a>
 ### The host decides capture availability — Source and constructed capture checks

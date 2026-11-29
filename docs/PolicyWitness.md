@@ -295,7 +295,7 @@ The table gives the release that last changed each part of the public contract.
 | `diagnostics` | Controller findings and assessments | v0.3.8 |
 | `dossier` | Specimen dossier | v0.3.8 |
 | `envelope` | The controller envelope | unreleased |
-| `equipment` | Equipment and authority setup | v0.3.8 |
+| `equipment` | Equipment and authority setup | unreleased |
 | `extensions` | Extension actions and authority custody | unreleased |
 | `identity` | The contract identity | v0.3.8 |
 | `installation` | Managing runners | unreleased |

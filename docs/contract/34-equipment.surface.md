@@ -401,7 +401,7 @@ Failing boundary. The host assigns seven names: signing_information, worker_sign
 
 ### domain {domain: field}
 
-Native error domain, bounded to <!-- span limits.equipment_error_domain.value_unit -->128 UTF-8 bytes<!-- /span -->; supplied together with code.
+Native error domain, supplied together with code. The host keeps the longest prefix of complete characters that fits in <!-- span limits.equipment_error_domain.value_unit -->128 UTF-8 bytes<!-- /span --> and records no shortening, so two longer domains that share that prefix are reported as the same domain. The host's own OSStatus and POSIX diagnostics carry Foundation's constant domain names. Host reporting and controller admission each check a carried domain against the bound.
 
 ### code {code: field}
 
@@ -409,7 +409,7 @@ Native error code in domain, such as OSStatus or POSIX errno; absent together wi
 
 ### message {message: field}
 
-Human-readable diagnostic bounded to <!-- span limits.equipment_diagnostic_bytes.value_unit -->1,024 UTF-8 bytes<!-- /span -->, when supplied.
+Human-readable diagnostic, when supplied. The host keeps the longest prefix of complete characters that fits in <!-- span limits.equipment_diagnostic_bytes.value_unit -->1,024 UTF-8 bytes<!-- /span --> and records no shortening, so a message at or near that size can be incomplete. A native error's text is Foundation's localized description; `operation` names the failing boundary. A message-only diagnostic has no domain/code pair, so its text is the only specific explanation. Host reporting and controller admission each check a carried message against the bound.
 
 ## Actor equipment selection {actor: subject}
 
@@ -1052,6 +1052,6 @@ unresolved_manual: recovery must establish current ownership before acting becau
 ```contract
 scope: "subtree"
 grade: "source_read"
-source: [{"path": "runner/Sources/PWRunnerCore/ActorEquipment.swift", "symbol": "ActorEquipmentPreparation"}, {"path": "runner/Sources/PWRunnerCore/PWRunnerEquipment.swift", "symbol": "pwRunnerEquipmentProblems"}, {"path": "runner/Sources/PWRunnerCore/AuthoritySetupRuntime.swift", "symbol": "decodeAuthoritySetup"}, {"path": "runner/Sources/PWRunnerCore/PWRunnerAuthoritySetup.swift", "symbol": "authoritySetupIntegrityErrors"}, {"path": "runner/Sources/PWRunnerCore/ActorOrchestration.swift", "symbol": "actorPreparationRefusal"}, {"path": "runner/Sources/PWRunnerCore/PWRunnerReply.swift", "symbol": "actorExtensionEvidenceProblem"}, {"path": "runner/Sources/PWRunnerCore/ActorScheduler.swift", "symbol": "didSetUp"}, {"path": "runner/Sources/PWRunnerCore/ActorOrchestration.swift", "symbol": "inspectionDeadline"}, {"path": "runner/Sources/PWRunnerCore/MonotonicDeadline.swift", "symbol": "static func now"}]
+source: [{"path": "runner/Sources/PWRunnerCore/ActorEquipment.swift", "symbol": "ActorEquipmentPreparation"}, {"path": "runner/Sources/PWRunnerCore/ActorEquipment.swift", "symbol": "static func bounded"}, {"path": "runner/Sources/PWRunnerCore/PWRunnerEquipment.swift", "symbol": "pwRunnerEquipmentProblems"}, {"path": "controller/src/porcelain_actor.rs", "symbol": "fn error_valid"}, {"path": "runner/Sources/PWRunnerCore/AuthoritySetupRuntime.swift", "symbol": "decodeAuthoritySetup"}, {"path": "runner/Sources/PWRunnerCore/PWRunnerAuthoritySetup.swift", "symbol": "authoritySetupIntegrityErrors"}, {"path": "runner/Sources/PWRunnerCore/ActorOrchestration.swift", "symbol": "actorPreparationRefusal"}, {"path": "runner/Sources/PWRunnerCore/PWRunnerReply.swift", "symbol": "actorExtensionEvidenceProblem"}, {"path": "runner/Sources/PWRunnerCore/ActorScheduler.swift", "symbol": "didSetUp"}, {"path": "runner/Sources/PWRunnerCore/ActorOrchestration.swift", "symbol": "inspectionDeadline"}, {"path": "runner/Sources/PWRunnerCore/MonotonicDeadline.swift", "symbol": "static func now"}]
 pins: "Imported public field definitions joined to producer/decoder/assessment meanings."
 ```
