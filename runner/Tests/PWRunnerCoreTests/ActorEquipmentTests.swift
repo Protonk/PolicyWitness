@@ -577,6 +577,18 @@ func runActorEquipmentTests(_ tk: TestKit) {
                 try expectEqual(detail.domain?.utf8.count, 128)
                 try expectEqual(detail.message?.utf8.count, 1024)
                 try expectEqual(detail.code, 17)
+                // One extended grapheme can exceed both budgets, even after a short prefix.
+                let short = "abc"
+                let character = "e" + String(repeating: "\u{301}", count: ActorEquipmentLimits.diagnosticBytes)
+                try expectEqual(character.count, 1)
+                func diagnostic(_ text: String) -> PWRunnerEquipmentError {
+                    ActorEquipmentSystem.error("worker_path", NSError(domain: text, code: 17,
+                        userInfo: [NSLocalizedDescriptionKey: text]))
+                }
+                let complete = diagnostic(short)
+                try expectEqual(complete.domain, short)
+                try expectEqual(complete.message, short)
+                try expectEqual(diagnostic(short + character), complete)
                 var inventory = PWRunnerEquipmentInventory(path: "/constructed/inventory", status: "refused", error: detail)
                 try expectEqual(pwRunnerEquipmentProblems(inventory: inventory, bindings: [], entitlements: [],
                     actors: [], actorIDs: [], actorPIDs: []), [])

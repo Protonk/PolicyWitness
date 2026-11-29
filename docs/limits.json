@@ -3983,7 +3983,7 @@
       "counting": "UTF-8 bytes in the `message` of each equipment error record. The host keeps the longest prefix of complete Swift Characters that fits.",
       "effect": "A longer message is shortened without a marker, so an exact fit and a shortened message can be identical; `operation` and any domain/code pair remain separate fields. A carried message over the bound makes host reporting fail with diagnostic `equipment error message bound`, retaining the evidence. In a reply without a reporting failure, the controller withholds the execution disposition with an equipment integrity finding.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "inventory",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/PWRunnerEquipment.swift",
@@ -4209,7 +4209,7 @@
       "counting": "UTF-8 bytes of the native NSError domain in an equipment error record. The host keeps the longest prefix of complete Swift Characters that fits. Its OSStatus and POSIX diagnostics carry Foundation's constant domain names.",
       "effect": "A longer domain is shortened without a marker and keeps its numeric code, so two domains sharing the retained prefix read alike. A carried domain over the bound makes host reporting fail with diagnostic `equipment error domain bound`, retaining the evidence. In a reply without a reporting failure, the controller withholds the execution disposition with an equipment integrity finding.",
       "control": "Fixed.",
-      "route": "none",
+      "route": "inventory",
       "sources": [
         {
           "path": "runner/Sources/PWRunnerCore/ActorEquipment.swift",

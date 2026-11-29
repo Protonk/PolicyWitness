@@ -9,10 +9,7 @@ what a caller can invoke today.
 The [limits review](docs/LIMITS-SURFACING-PLAN.md) groups the full inventory
 by caller question. Review the proposed help, guide, example and result
 changes together before selecting any for implementation or release staging.
-Before releasing 0.3.9, classify the bounds on equipment error domains
-and diagnostic messages. Record what survives shortening in each field. Ship one guide section on timing, retire
-“How long does a run take?” from QUESTIONS, and verify the clocks and
-reported outcomes against the implementation and its tests. [Limits review decisions](docs/LIMITS-SURFACING-PLAN.md#record-the-decisions) · [Guide timing work](docs/guide/USER-GUIDE-PLAN.md#timing-in-039)
+The two equipment diagnostic bounds stay in the inventory. The equipment field statements explain which text survives and how to interpret the numeric code. The timing guide now answers “How long did this run take?” and awaits verification on the release package. [Equipment review](docs/EQUIPMENT-EVIDENCE-LOSS-PLAN.md) · [Limits review decisions](docs/LIMITS-SURFACING-PLAN.md#record-the-decisions) · [Guide timing work](docs/guide/USER-GUIDE-PLAN.md#timing-in-039)
 
 ## 0.3.8 (published)
 

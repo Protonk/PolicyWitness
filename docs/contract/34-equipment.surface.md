@@ -401,7 +401,7 @@ Failing boundary. The host assigns seven names: signing_information, worker_sign
 
 ### domain {domain: field}
 
-Native error domain, supplied together with code. The host keeps the longest prefix of complete characters that fits in <!-- span limits.equipment_error_domain.value_unit -->128 UTF-8 bytes<!-- /span --> and records no shortening, so two longer domains that share that prefix are reported as the same domain. The host's own OSStatus and POSIX diagnostics carry Foundation's constant domain names. Host reporting and controller admission each check a carried domain against the bound.
+Native error domain, supplied together with code. The host keeps the longest prefix of complete characters that fits in <!-- span limits.equipment_error_domain.value_unit -->128 UTF-8 bytes<!-- /span -->. There is no truncation flag or original length. Two different domains can therefore be reported with identical domain text and code. The host's own OSStatus and POSIX diagnostics carry Foundation's constant domain names. Ordinary host reporting and controller admission check the carried domain. A reporting-failure reply can retain an overlong domain as evidence.
 
 ### code {code: field}
 
@@ -409,7 +409,7 @@ Native error code in domain, such as OSStatus or POSIX errno; absent together wi
 
 ### message {message: field}
 
-Human-readable diagnostic, when supplied. The host keeps the longest prefix of complete characters that fits in <!-- span limits.equipment_diagnostic_bytes.value_unit -->1,024 UTF-8 bytes<!-- /span --> and records no shortening, so a message at or near that size can be incomplete. A native error's text is Foundation's localized description; `operation` names the failing boundary. A message-only diagnostic has no domain/code pair, so its text is the only specific explanation. Host reporting and controller admission each check a carried message against the bound.
+Human-readable diagnostic, when supplied. The host keeps the longest prefix of complete characters that fits in <!-- span limits.equipment_diagnostic_bytes.value_unit -->1,024 UTF-8 bytes<!-- /span -->. The saved length alone cannot establish completeness because the next character can exceed the remaining space. The record carries no truncation flag. A native error's text is Foundation's localized description; `operation` names the failing boundary. A message-only diagnostic has no domain/code pair, so its text is the only specific explanation. Ordinary host reporting and controller admission check the carried message. A reporting-failure reply can retain an overlong message as evidence.
 
 ## Actor equipment selection {actor: subject}
 
